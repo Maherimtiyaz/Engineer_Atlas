@@ -5,7 +5,7 @@
     "site": "https://maherimtiyaz.github.io/Islamic_Studies_Atlas/",
     "daily_minutes": 90,
     "topic": "fa_aqidah",
-    "day": 4,
+    "day": 5,
     "completed": [],
     "alongside": {
       "quran": "b_tajweed",
@@ -16,9 +16,11 @@
     "site": "https://maherimtiyaz.github.io/Engineer_Atlas/",
     "daily_minutes": 180,
     "track": "ceiling",
-    "topic": "howcomp",
-    "day": 6,
-    "completed": []
+    "topic": "dsa",
+    "day": 2,
+    "completed": [
+      "howcomp"
+    ]
   },
   "log": [
     {
@@ -43,6 +45,11 @@
       "date": "2026-11-28",
       "islamic": "fa_aqidah day 3 (messengers)",
       "ai": "howcomp day 5 (review, memory-hierarchy project)"
+    },
+    {
+      "date": "2026-11-29",
+      "islamic": "fa_aqidah day 4 (the Last Day)",
+      "ai": "dsa day 1 (Big-O, dynamic arrays)"
     }
   ]
 }
