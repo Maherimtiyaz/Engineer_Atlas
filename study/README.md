@@ -6,3 +6,10 @@ advances `state.json`.
 
 To change where you are, edit `state.json` (topic ids are the ones in the site URLs,
 e.g. `#t-howcomp`), or reply to that morning's session with what you finished.
+
+## Folders
+- `plans/` — one plan per day (Islamic + AI)
+- `notes/` — notes from every plan, compiled by topic
+- `reference.md` — long articles moved out of the daily plans, for later reading
+- `preferences.md` — how the daily plans should be written (the morning task follows it)
+- `projects/` — code built during study (first: `mcp-notes-server/`)

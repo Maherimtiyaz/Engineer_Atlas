@@ -1,0 +1,200 @@
+# 0.1 Basic creed: the six pillars of īmān
+
+Compiled from the daily plans. Add your own notes under each day.
+
+## 2026-11-26
+
+```
+# 0.1 Basic creed: the six pillars of īmān
+Date: 2026-11-26
+
+## Source
+Ḥadīth of Jibrīl (Muslim 8; Nawawī's Forty no. 2): Jibrīl asks the Prophet ﷺ
+about islām, īmān, iḥsān and the Hour.
+
+## The six pillars of īmān
+1. Allah  2. His angels  3. His books  4. His messengers
+5. The Last Day  6. Qadar, its good and its bad
+
+## Three levels in the ḥadīth
+- Islām: outward submission (the five pillars)
+- Īmān: inward belief (the six pillars)
+- Iḥsān: worship Allah as though you see Him; and if you do not see Him, He sees you
+
+## How the Sunni schools define īmān
+- Māturīdī / most Ḥanafīs: assent of the heart (with the tongue); deeds are its fruit
+- Ashʿarī: centred on assent; many accept it grows stronger or weaker
+- Atharī / ḥadīth scholars: belief, speech and action; increases and decreases
+- All agree: a Muslim who commits a major sin does not leave Islam
+
+## Farḍ ʿayn
+Required: know and firmly believe these pillars. Not required: mastering kalām.
+
+## Questions for a teacher
+-
+```
+
+## 2026-11-27
+
+```
+# 0.1 Basic creed — Day 2: the angels and the books
+Date: 2026-11-27
+
+## Belief in the angels (pillar 2)
+- Evidence: "The Messenger believes in what was sent down to him from his Lord,
+  as do the believers. All believe in Allah, His angels, His books and His
+  messengers" (al-Baqarah 2:285).
+- What they are: created beings made from light (Muslim 2996); they do not
+  disobey Allah and do what they are commanded (al-Taḥrīm 66:6).
+- Named / described in the sources:
+  - Jibrīl: brings revelation to the prophets
+  - Mīkāʾīl: named in al-Baqarah 2:98
+  - Isrāfīl: blows the Trumpet (from ḥadīth reports)
+  - The angel of death (al-Sajdah 32:11). The name "ʿAzrāʾīl" is common but is
+    not in the Qurʾān or the authentic ḥadīth collections.
+  - Recording angels, "noble scribes" (al-Infiṭār 82:10–12)
+  - Munkar and Nakīr: question the dead in the grave (Tirmidhī 1071)
+- Required: believe they exist, as Allah described them, and in those named.
+  Not required: knowing details beyond what the sources state.
+
+## Belief in the books (pillar 3)
+- Named books: Tawrāh (Mūsā), Zabūr (Dāwūd, al-Nisāʾ 4:163), Injīl (ʿĪsā),
+  the Qurʾān (Muḥammad ﷺ); and the ṣuḥuf of Ibrāhīm and Mūsā (al-Aʿlā 87:18–19).
+- Required: believe Allah revealed these books in their original form.
+- The Qurʾān is the final book, a "guardian" (muhaymin) over earlier
+  scripture (al-Māʾidah 5:48), and Allah has guaranteed its preservation
+  (al-Ḥijr 15:9).
+- All Sunni schools hold the Qurʾān is the speech of Allah, not created
+  (against the Muʿtazilah). They differ on how to describe the relation
+  between the eternal attribute of speech and the recited words — this is
+  covered later (topic 5.x, ʿAqīdah), not needed for farḍ ʿayn.
+
+## Definitions
+- malak (pl. malāʾikah): angel
+- kitāb (pl. kutub): revealed book;  ṣuḥuf: scrolls/pages
+- muhaymin: guardian, witness over
+- taḥrīf: alteration of earlier scripture
+
+## Evidence table (rows done today)
+| Pillar  | Verse | Ḥadīth | What it requires |
+| Angels  | ____  | ______ | ________________ |
+| Books   | ____  | ______ | ________________ |
+
+## Tajwīd (alongside)
+- What lesson 1 covered: ______
+- Letters in al-Fātiḥah I am unsure of: ______
+
+## Questions for a teacher
+-
+```
+
+## 2026-11-28
+
+```
+# 0.1 Basic creed — Day 3: the messengers
+Date: 2026-11-28
+
+## Belief in the messengers (pillar 4)
+- Allah sent a messenger to every nation, calling to worship Him alone
+  (al-Naḥl 16:36). Some are named to us, some are not (al-Nisāʾ 4:164).
+- Believing in some messengers and rejecting others is disbelief; the
+  believers make no distinction among them in belief (al-Nisāʾ 4:150–152).
+- Twenty-five prophets are named in the Qurʾān (e.g. the list in
+  al-Anʿām 6:83–86). The well-known figure of 124,000 prophets comes from a
+  report in Musnad Aḥmad whose authenticity scholars dispute.
+- Muḥammad ﷺ is the Seal of the Prophets: no prophet after him
+  (al-Aḥzāb 33:40; Bukhārī 3535). He was sent to all people, while earlier
+  prophets were sent to their own people (Bukhārī 335).
+- Ulū al-ʿazm ("those of resolve", al-Aḥqāf 46:35): commonly identified as
+  Nūḥ, Ibrāhīm, Mūsā, ʿĪsā and Muḥammad ﷺ (cf. al-Aḥzāb 33:7, al-Shūrā 42:13).
+
+## Nabī and rasūl
+- Every rasūl is a nabī; not every nabī is a rasūl.
+- A common explanation: a rasūl is sent with a message to deliver
+  (often a new law); a nabī receives revelation and may follow an earlier
+  law. Scholars word the distinction differently — note the version your
+  teacher uses.
+
+## What the primers say about messengers
+- Ashʿarī/Māturīdī primers list four necessary qualities:
+  ṣidq (truthfulness), amānah (trustworthiness), tablīgh (conveying the
+  whole message), faṭānah (intelligence). Their opposites are impossible.
+  Ordinary human states (eating, sleeping, illness that does not lower
+  their rank) are possible for them.
+- ʿIṣmah: all Sunni schools agree prophets are protected from lying in what
+  they convey and from major sins. Details beyond this (e.g. minor slips)
+  are discussed at a later level.
+- Muʿjizah (miracle): an extraordinary event that confirms a prophet's
+  claim. The Qurʾān is the lasting miracle of Muḥammad ﷺ.
+
+## Definitions
+- rasūl (pl. rusul): messenger      - nabī (pl. anbiyāʾ): prophet
+- khātam al-nabiyyīn: seal of the prophets
+- ʿiṣmah: protection (from sin/error)   - muʿjizah: miracle
+
+## Evidence table (row done today)
+| Pillar      | Verse | Ḥadīth | What it requires |
+| Messengers  | ____  | ______ | ________________ |
+
+## al-Ghazālī's Foundations — how it presents prophethood
+- Page / section: ______
+- Key sentence copied: ______
+
+## Tajwīd (alongside)
+- What lesson 2 covered: ______
+- Letters in al-Fātiḥah I marked: ______
+
+## Questions for a teacher
+-
+```
+
+## 2026-11-29
+
+```
+# 0.1 Basic creed — Day 4: the Last Day
+Date: 2026-11-29
+
+## Belief in the Last Day (pillar 5)
+Believe in everything the Qurʾān and authentic Sunnah say will happen after
+death. The main stages, in the order the primers usually give them:
+
+1. Signs of the Hour: minor signs, and major signs near the end (Muslim 2901
+   lists ten). The Ḥadīth of Jibrīl mentions some signs (Muslim 8).
+2. Death and the barzakh: the barrier between this life and resurrection
+   (al-Muʾminūn 23:99–100).
+3. The grave: two angels question the dead about their Lord, their religion
+   and their prophet (Bukhārī 1374). The grave holds bliss or punishment.
+   All Sunni schools affirm this; some Muʿtazilah denied it.
+4. The Trumpet: blown, everyone dies, blown again, everyone rises
+   (al-Zumar 39:68; Yā Sīn 36:51–53). Resurrection is bodily.
+5. The Gathering and the Reckoning: each person is given their record
+   (al-Isrāʾ 17:13–14).
+6. The Scales (mīzān): deeds are weighed with complete justice
+   (al-Anbiyāʾ 21:47); even an atom's weight is seen (al-Zalzalah 99:7–8).
+7. The Bridge (ṣirāṭ) over Hell, the Pool (ḥawḍ) of the Prophet ﷺ, and
+   intercession (shafāʿah). Sunni schools affirm intercession, including for
+   believers who committed major sins, against the Muʿtazilah and Khawārij.
+8. Paradise and Hell: real, already created, and the final abodes.
+
+## What al-Uṣūl al-Thalāthah adds
+- It is organised around the three questions of the grave:
+  Who is your Lord? What is your religion? Who is your prophet?
+- Page / section: ______   Key sentence: ______
+
+## Definitions
+- al-yawm al-ākhir: the Last Day     - barzakh: the interval after death
+- al-baʿth: resurrection             - ḥisāb: reckoning
+- mīzān: the Scales                  - ṣirāṭ: the Bridge
+- ḥawḍ: the Pool                     - shafāʿah: intercession
+
+## Evidence table (row done today)
+| Pillar     | Verse | Ḥadīth | What it requires |
+| Last Day   | ____  | ______ | ________________ |
+
+## Tajwīd (alongside)
+- What lesson 3 covered: ______
+- Letters improving / still unsure: ______
+
+## Questions for a teacher
+-
+```
