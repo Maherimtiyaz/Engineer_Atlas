@@ -18,8 +18,8 @@ Updated 2026-11-29 from the learner's feedback.
    solves problems on their own platform.
 6. **Build blocks must be step-by-step:** numbered steps, the exact commands, starter code
    or a link to it, what output to expect, and a GitHub repo to study.
-7. If the learner says they are working on a different topic (for example MCP), plan that
-   topic for the day and ask whether to continue it or return to the path.
+7. **Follow the planned path** (state.json + the site order). Do not insert side topics. MCP is
+   something the learner does separately, outside these plans.
 
 ## Islamic Studies plans
 Going well. Keep the current format (Qurʾān/tajwīd first, lesson video, short reading,

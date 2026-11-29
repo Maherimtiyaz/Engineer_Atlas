@@ -17,15 +17,10 @@
     "daily_minutes": 180,
     "track": "ceiling",
     "topic": "dsa",
-    "day": 1,
+    "day": 2,
     "completed": [
       "howcomp"
-    ],
-    "detour": {
-      "topic": "mcp",
-      "day": 2,
-      "note": "Learner is exploring MCP. Ask in the plan whether to continue MCP or return to dsa day 1. If no answer, plan MCP day 2 with a short dsa warm-up."
-    }
+    ]
   },
   "log": [
     {
@@ -54,7 +49,7 @@
     {
       "date": "2026-11-29",
       "islamic": "fa_aqidah day 4 (the Last Day)",
-      "ai": "MCP day 1 (what MCP is; first MCP server) — learner's choice; dsa day 1 postponed"
+      "ai": "dsa day 1 (Big-O and dynamic arrays); warm-up LC 217 Contains Duplicate"
     }
   ]
 }

@@ -10,6 +10,7 @@ Long articles moved out of the daily plans. Read when you have time, or share wi
 - Gallery of Processor Cache Effects — Igor Ostrovsky: https://igoro.com/archive/gallery-of-processor-cache-effects/
 - CUDA Programming Guide — NVIDIA: https://docs.nvidia.com/cuda/cuda-programming-guide/
 
-## MCP
-- MCP specification 2026-07-28: https://modelcontextprotocol.io/specification/2026-07-28
-- Writing effective tools for agents — Anthropic: https://www.anthropic.com/engineering/writing-tools-for-agents
+## 1.2 Data structures & complexity
+- Big O (interactive) — Sam Rose: https://samwho.dev/big-o/
+- Python TimeComplexity — Python Wiki: https://wiki.python.org/moin/TimeComplexity
+- MIT 6.006 Lecture 2: Data Structures and Dynamic Arrays (full lecture): https://www.youtube.com/watch?v=CHhwJjR0mZA
