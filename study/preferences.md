@@ -3,6 +3,9 @@
 Updated 2026-11-29 from the learner's feedback.
 
 ## AI / Backend plans
+0. **Build-first (from 2026-11-30).** Follow `study/roadmap.md`: the day's goal is a commit to the
+   product (Reddit Pain Radar). Videos cover only the concept that build needs. 30 min DSA warm-up
+   every day (next NeetCode problem from `state.json`). The Atlas site is a reference, not a queue.
 1. **Videos first.** Prefer short, high-quality YouTube explainers (about 2–15 minutes:
    3Blue1Brown, ByteByteGo, IBM Technology, Computerphile, Branch Education, official
    channels) over long articles. Verify every video with YouTube oEmbed.
@@ -18,8 +21,7 @@ Updated 2026-11-29 from the learner's feedback.
    solves problems on their own platform.
 6. **Build blocks must be step-by-step:** numbered steps, the exact commands, starter code
    or a link to it, what output to expect, and a GitHub repo to study.
-7. **Follow the planned path** (state.json + the site order). Do not insert side topics. MCP is
-   something the learner does separately, outside these plans.
+7. MCP is learned inside the product (roadmap Week 4), not as a separate daily topic.
 
 ## Islamic Studies plans
 Going well. Keep the current format (Qurʾān/tajwīd first, lesson video, short reading,

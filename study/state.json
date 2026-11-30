@@ -15,12 +15,25 @@
   "ai": {
     "site": "https://maherimtiyaz.github.io/Engineer_Atlas/",
     "daily_minutes": 180,
-    "track": "ceiling",
-    "topic": "dsa",
-    "day": 3,
-    "completed": [
-      "howcomp"
-    ]
+    "mode": "build-first",
+    "roadmap": "study/roadmap.md",
+    "project": "Reddit Pain Radar (reddit-pain-radar-worker)",
+    "week": 1,
+    "day": 2,
+    "neetcode_next": "1 Two Sum",
+    "neetcode_done": [
+      "217 Contains Duplicate",
+      "242 Valid Anagram"
+    ],
+    "atlas_path_paused": {
+      "track": "ceiling",
+      "topic": "dsa",
+      "day": 2,
+      "completed": [
+        "howcomp"
+      ],
+      "note": "Atlas is now a reference map; topics are pulled in when the build needs them."
+    }
   },
   "log": [
     {
@@ -54,7 +67,7 @@
     {
       "date": "2026-11-30",
       "islamic": "fa_aqidah day 5 (qadar)",
-      "ai": "dsa day 2 (linked lists, stacks, queues, deque); warm-up LC 242 Valid Anagram"
+      "ai": "build-first W1D1: own the pipeline, sampling + labelling guide + label 40; warm-up LC 242 Valid Anagram"
     }
   ]
 }
