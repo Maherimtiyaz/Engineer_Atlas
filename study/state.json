@@ -15,9 +15,9 @@
   "ai": {
     "site": "https://maherimtiyaz.github.io/Engineer_Atlas/",
     "daily_minutes": 180,
-    "mode": "build-first",
+    "mode": "hands-on",
     "roadmap": "study/roadmap.md",
-    "project": "Reddit Pain Radar (reddit-pain-radar-worker)",
+    "project": "Study Buddy, built from scratch in the learner's own repo ai-engineering-lab",
     "week": 1,
     "day": 2,
     "neetcode_next": "1 Two Sum",
@@ -67,7 +67,7 @@
     {
       "date": "2026-11-30",
       "islamic": "fa_aqidah day 5 (qadar)",
-      "ai": "build-first W1D1: own the pipeline, sampling + labelling guide + label 40; warm-up LC 242 Valid Anagram"
+      "ai": "hands-on W1D1: hello.py + chat.py (memory, streaming, tokens, cost); warm-up LC 242 Valid Anagram"
     }
   ]
 }

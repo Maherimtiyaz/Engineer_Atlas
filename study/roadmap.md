@@ -1,42 +1,41 @@
-# Build-first roadmap (AI / Backend)
+# Hands-on roadmap (AI / Backend)
 
-Started 2026-11-30. Replaces the bottom-up Atlas path for the daily AI plans.
-The Atlas site stays as a **reference map**: look topics up when the build needs them.
+Started 2026-11-30. **You write every line yourself**, from an empty folder, and understand it.
+No borrowed products and no AI-generated codebases. The Atlas site stays as a reference map.
 
 ## The rule
-Learn something only when the build needs it. **Every day ends with a commit to a real product.**
-
-## The product: Reddit Pain Radar
-`reddit-pain-radar-worker/` already fetches Reddit, pre-filters with regex, asks DeepSeek for
-a theme + urgency + willingness-to-pay score, groups by theme and writes reports. 36 tests pass.
-**What is missing is proof that it is right, and the AI features that make it stand out.**
+Every day: learn one idea, then build it with your own hands, then commit it to your own repo
+(`ai-engineering-lab` on GitHub, one folder per week).
 
 ## The 3-hour day
 | Time | What |
 |---|---|
-| 30 min | One NeetCode 150 problem, in order (LeetCode 242 on 11-30, then 1, 49, 347, 238, 36, 271, 128, 125, 167, 15, 11, 42, 20, 155, 150, 22, 739, 853, 84, 704, …) |
-| 15–20 min | Short videos: only the concept today's build needs |
-| 110–120 min | Build, in numbered steps, ending in a commit |
-| 15 min | Notes: what I built, what I measured, what I learned, in my own words |
+| 30 min | One NeetCode 150 problem, in order |
+| 15–20 min | Short videos: only the idea you build today |
+| 110–120 min | Build, in numbered steps (type the code, run it, break it on purpose, fix it) |
+| 15 min | Notes in your own words + commit |
 
-## 8 weeks
-| Week | Ship this | You learn |
+## One project that grows: **Study Buddy**, an AI assistant over your own study notes
+It uses your real notes (`study/notes/`), so it is useful to you every day and needs no outside data.
+
+| Week | You build (from scratch) | You learn |
 |---|---|---|
-| 1 | **Evals.** 100 hand-labelled posts; precision/recall of the regex pre-filter and the LLM; error on urgency/WTP scores | Evaluation, labelling guides, precision/recall, why recall of a pre-filter matters |
-| 2 | **Better extraction, chosen with numbers.** Structured outputs; prompt v2; compare DeepSeek with one Claude model on the eval set: quality, cost per 1,000 posts, latency | Structured outputs, prompt iteration, model selection, token cost |
-| 3 | **Embeddings.** Group pains by meaning (embeddings + pgvector) instead of by theme name; compare against the current LLM merge | Embeddings, cosine similarity, vector indexes, clustering |
-| 4 | **Agent + MCP.** A Pain Radar MCP server (`search_pains`, `get_theme_evidence`, `generate_report`) and an agent that writes an opportunity report with cited quotes | Tool use, agent loops, MCP (your side project lands here) |
-| 5 | **Production.** Tracing, retries, cost dashboard, caching, batch calls | Observability, reliability, cost control |
-| 6 | **Real users.** 10 people use it; fix what they hit | Shipping, feedback loops |
-| 7–8 | **Under the hood.** Fine-tune a small classifier on your labels and beat or match the LLM on cost; or build nanoGPT (Karpathy) | Transformers, training, fine-tuning — with a reason |
+| 1 | A terminal chat with Claude: streaming, memory, token cost, errors; then the same thing as a FastAPI endpoint | How LLM APIs work: messages, tokens, statelessness, streaming, cost, HTTP APIs |
+| 2 | Structured output and an agent loop **written by hand** (no framework) with tools: `list_notes`, `read_note`, `search_notes` | JSON schemas, tool calling, the agent loop, why agents fail |
+| 3 | RAG from scratch: split notes into chunks, embed them, cosine similarity in NumPy, then the same in Postgres + pgvector | Embeddings, vector search, chunking, retrieval |
+| 4 | Evals: 30 questions about your notes with answers; measure retrieval hit rate and answer quality (incl. LLM-as-judge) | How to know if an AI feature works |
+| 5 | Make it a real backend: FastAPI + Postgres + Docker + tests + CI, deployed | Backend engineering on your own code |
+| 6 | Expose Study Buddy as an MCP server and use it from Claude Desktop | MCP (your earlier side project fits here) |
+| 7 | Production: caching, cost tracking, logging/tracing, rate limits, background jobs | Running AI in production |
+| 8 | Under the hood: micrograd and a tiny GPT, following Karpathy | Neural networks and transformers, built by hand |
 
 ## Week 1 day by day
-1. **Own the pipeline + start labelling.** Trace one post through the code; sample 100 posts; write a labelling guide; label 40.
-2. **Finish labelling.** Label the other 60; re-label 10 blind to check your own consistency.
-3. **Baseline.** Run `score_labels.py`; write the numbers in the worker README; read every missed post.
-4. **Fix the biggest leak.** Usually the regex pre-filter's recall: test sending all sampled posts to the LLM and compare recall vs cost.
-5. **Prompt v2.** JSON mode / structured output + clearer rules; rerun the eval; keep only if the numbers improve.
-6. **Make it a command.** `radar eval` (or a pytest marker) so every change is measured.
-7. **Review.** Write a short post: "How good is my pain detector? I measured it." No new material.
+1. **First LLM program:** `hello.py`, then `chat.py` (memory, streaming, tokens, cost, errors).
+2. **Messages in depth:** system prompts, temperature-free control via instructions, `max_tokens` and `stop_reason`, multi-turn cost; save chats to a JSON file and reload them.
+3. **Read your notes into the chat:** load one note file into the prompt; ask questions about it; see the token cost of long context.
+4. **HTTP basics + FastAPI:** a `/chat` endpoint; call it with `curl`; request/response, status codes.
+5. **Streaming over HTTP:** stream the answer from FastAPI (server-sent events); a tiny HTML page.
+6. **Tests:** pytest for your endpoint with a fake LLM client (no API cost).
+7. **Review:** rebuild `chat.py` from memory without looking; write a short README.
 
-Starter code: `study/projects/pain-radar-evals/` (tested on a real Postgres with the worker's schema).
+Starter code (tested): `study/projects/chat-cli/`.

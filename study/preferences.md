@@ -3,9 +3,10 @@
 Updated 2026-11-29 from the learner's feedback.
 
 ## AI / Backend plans
-0. **Build-first (from 2026-11-30).** Follow `study/roadmap.md`: the day's goal is a commit to the
-   product (Reddit Pain Radar). Videos cover only the concept that build needs. 30 min DSA warm-up
-   every day (next NeetCode problem from `state.json`). The Atlas site is a reference, not a queue.
+0. **Hands-on, from scratch (from 2026-11-30).** Follow `study/roadmap.md`. The learner writes every
+   line in their own repo `ai-engineering-lab`; never base plans on existing products or
+   AI-generated codebases (Reddit Pain Radar is dropped). Each day: one idea, built by hand, tested,
+   committed. 30 min DSA warm-up every day (next NeetCode problem from `state.json`).
 1. **Videos first.** Prefer short, high-quality YouTube explainers (about 2–15 minutes:
    3Blue1Brown, ByteByteGo, IBM Technology, Computerphile, Branch Education, official
    channels) over long articles. Verify every video with YouTube oEmbed.
