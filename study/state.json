@@ -5,7 +5,7 @@
     "site": "https://maherimtiyaz.github.io/Islamic_Studies_Atlas/",
     "daily_minutes": 90,
     "topic": "fa_aqidah",
-    "day": 5,
+    "day": 6,
     "completed": [],
     "alongside": {
       "quran": "b_tajweed",
@@ -17,7 +17,7 @@
     "daily_minutes": 180,
     "track": "ceiling",
     "topic": "dsa",
-    "day": 2,
+    "day": 3,
     "completed": [
       "howcomp"
     ]
@@ -50,6 +50,11 @@
       "date": "2026-11-29",
       "islamic": "fa_aqidah day 4 (the Last Day)",
       "ai": "dsa day 1 (Big-O and dynamic arrays); warm-up LC 217 Contains Duplicate"
+    },
+    {
+      "date": "2026-11-30",
+      "islamic": "fa_aqidah day 5 (qadar)",
+      "ai": "dsa day 2 (linked lists, stacks, queues, deque); warm-up LC 242 Valid Anagram"
     }
   ]
 }

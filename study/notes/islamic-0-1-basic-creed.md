@@ -198,3 +198,55 @@ death. The main stages, in the order the primers usually give them:
 ## Questions for a teacher
 -
 ```
+
+## 2026-11-30
+
+```
+# 0.1 Basic creed — Day 5: qadar (the decree)
+Date: 2026-11-30
+
+## Belief in qadar (pillar 6)
+- The Ḥadīth of Jibrīl: "...and to believe in qadar, its good and its bad"
+  (Muslim 8). "We created everything according to a measure" (al-Qamar 54:49).
+- Allah wrote the measures of creation fifty thousand years before creating
+  the heavens and the earth (Muslim 2653).
+- Nothing befalls us except what is written (al-Ḥadīd 57:22–23); the purpose
+  given there: not to despair over what is missed, nor exult over what comes.
+
+## The four levels many primers teach
+1. ʿilm — Allah knows everything, before it happens.
+2. kitābah — He wrote it (in the Preserved Tablet, al-Lawḥ al-Maḥfūẓ).
+3. mashīʾah — nothing happens except by His will (al-Takwīr 81:28–29).
+4. khalq — He creates all things, including our acts (al-Ṣāffāt 37:96).
+
+## Human choice and responsibility
+- Humans have real choice and are accountable for it (al-Shams 91:7–10).
+- All Sunni schools reject two extremes:
+  - Qadariyyah: denied that Allah's decree covers human acts.
+  - Jabriyyah: denied real human choice ("compelled like a feather").
+- They explain the link differently: Ashʿarīs speak of kasb (the human
+  "acquires" an act Allah creates); Māturīdīs stress the human's own choice
+  (ikhtiyār) within Allah's creation; Atharīs affirm that humans have will
+  and power, both created by Allah, without going further into how.
+- "Act, for each is eased toward what he was created for" (Muslim 2647):
+  qadar is a reason to act and trust Allah, not an excuse to sin or give up.
+- Speculating deeply about the "how" of qadar is discouraged for beginners;
+  the farḍ ʿayn is to believe it, act, and accept what befalls you.
+
+## Definitions
+- qadar / qaḍāʾ: decree (some scholars distinguish the two; others use them
+  interchangeably)
+- al-Lawḥ al-Maḥfūẓ: the Preserved Tablet
+- mashīʾah: will   - khalq: creation   - kasb: acquisition   - ikhtiyār: choice
+
+## Evidence table (row done today — table complete)
+| Pillar  | Verse | Ḥadīth | What it requires |
+| Qadar   | ____  | ______ | ________________ |
+- Read all 7 rows from memory: done? ___   Rows I missed: ______
+
+## Tajwīd (alongside)
+- What lesson 4 covered: ______
+
+## Questions for a teacher
+-
+```

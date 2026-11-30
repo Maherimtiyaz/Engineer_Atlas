@@ -14,3 +14,6 @@ Long articles moved out of the daily plans. Read when you have time, or share wi
 - Big O (interactive) — Sam Rose: https://samwho.dev/big-o/
 - Python TimeComplexity — Python Wiki: https://wiki.python.org/moin/TimeComplexity
 - MIT 6.006 Lecture 2: Data Structures and Dynamic Arrays (full lecture): https://www.youtube.com/watch?v=CHhwJjR0mZA
+- Open Data Structures, chapter 3 "Linked Lists" — Pat Morin: https://opendatastructures.org/
+- collections.deque documentation — Python Software Foundation: https://docs.python.org/3/library/collections.html#collections.deque
+- VisuAlgo: linked list, stack, queue visualisations — Steven Halim (NUS): https://visualgo.net/en/list
