@@ -1,6 +1,84 @@
 {
  "days": [
   {
+   "date": "2026-11-30",
+   "summary": "Most-upvoted papers on Hugging Face Daily Papers.",
+   "items": [
+    {
+     "kind": "paper",
+     "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
+     "url": "https://huggingface.co/papers/2611.35081",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "safety",
+     "note": "World-action models promise to turn predictive scene representations directly into driving decisions. Deploying these models on real vehicles requires processing multi-camera context and long-horizon dynamics within the onboard computation budget. The planner …"
+    },
+    {
+     "kind": "paper",
+     "title": "BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization",
+     "url": "https://huggingface.co/papers/2611.24578",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "multimodal",
+     "note": "BaseRSI internalizes harness improvements into a base model's weights through training-free, block-wise activation-guided edits, enabling recursive self-improvement that improves vision-language reasoning."
+    },
+    {
+     "kind": "paper",
+     "title": "LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon Interaction",
+     "url": "https://huggingface.co/papers/2611.36088",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "evals",
+     "note": "LongWM-Bench evaluates interactive world models over extended rollouts, revealing that visual consistency does not guarantee reliable control, memory retention, or coherent scene evolution."
+    },
+    {
+     "kind": "paper",
+     "title": "MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve?",
+     "url": "https://huggingface.co/papers/2611.32172",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "multimodal",
+     "note": "MediaStormBench is a multimodal benchmark for real-world film and television production, with each subset drawn from MediaStorm's day-to-day work. We release its first subset, MediaStormBench-CameraLog (CameraLogBench), on a common foundational task in footage…"
+    },
+    {
+     "kind": "paper",
+     "title": "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model",
+     "url": "https://huggingface.co/papers/2611.37375",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "multimodal",
+     "note": "A family of open-vocabulary multimodal decision models produces calibrated probability distributions over natural-language action or answer options in a single forward pass, using permutation-equivariant option scoring and reinforcement-learning-based post-tra…"
+    },
+    {
+     "kind": "paper",
+     "title": "Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning",
+     "url": "https://huggingface.co/papers/2611.34703",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "Maco-RL scales mixed-task reinforcement learning through quota-based asynchronous rollout scheduling and Tri-Buffer Sampling, stabilizing training, allocating compute, and enabling continual domain expansion for stronger general agent capabilities."
+    },
+    {
+     "kind": "paper",
+     "title": "WISER-RL: A Wake-Sleep Learning Mechanism for Robot Reinforcement Learning from One Demonstration",
+     "url": "https://huggingface.co/papers/2611.34043",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "posttrain",
+     "note": "A robot learning from one human demonstration may rarely succeed on its own, leaving reinforcement learning (RL) with little reward feedback. We introduce WISER-RL ({W}ake--sleep policy improvement loop, {I}mitation, and {S}elective {E}xperience {R}eplay), a c…"
+    },
+    {
+     "kind": "paper",
+     "title": "LEAP: Lean as Policy for Verifiable Robot Control",
+     "url": "https://huggingface.co/papers/2611.36564",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "rlbasics",
+     "note": "A language-model agent writes feasible action sets in Lean 4, enabling selection and verification of robot actions before execution, validated on manipulation benchmarks."
+    }
+   ]
+  },
+  {
    "date": "2026-11-28",
    "summary": "Most-upvoted papers on Hugging Face Daily Papers.",
    "items": [
