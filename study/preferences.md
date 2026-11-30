@@ -4,7 +4,8 @@ Updated 2026-11-29 from the learner's feedback.
 
 ## AI / Backend plans
 0. **Two tracks in parallel (from 2026-11-30).** Follow `study/roadmap.md`: Backend (beginner to
-   intermediate, Sriniously lectures + FastAPI builds) and AI Engineering (zero to intermediate,
+   intermediate: the learner ALREADY finished Sriniously, so weeks 1-4 are builds only, weeks 5-12 use
+   CMU 15-445, Hussein Nasser, Hello Interview, ByteByteGo per the roadmap) and AI Engineering (zero to intermediate,
    Anthropic courses + builds), every day: 20 min DSA, 80 min Backend, 80 min AI. Each track = a real
    lecture first, then a build the learner types in their own repo `ai-engineering-lab`. Start every
    plan with a 2–3 line "What we are doing" so the learner always knows where they are and why.

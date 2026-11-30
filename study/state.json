@@ -21,10 +21,10 @@
     "week": 1,
     "day": 2,
     "backend": {
-      "course": "Sriniously, Backend from First Principles (PLui3EUkuMTPgZcV0QhQrOcwMPcBCcd_Q1)",
-      "next": "finish L5 HTTP (a3C1DMswClQ), then L6 Routing (SubuU1iOC2s)",
+      "stage": "weeks 1-4: build what was learned from Sriniously (already completed by the learner, do not assign its lectures except as optional refresh); weeks 5-12: CMU 15-445 F24, Hussein Nasser Intermediate, Hello Interview Deep Dives, ByteByteGo per roadmap",
+      "next": "W1D2: Notes API update/delete, query params, validation",
       "done": [
-        "L3"
+        "W1D1 raw server + FastAPI + first Notes routes"
       ]
     },
     "ai_track": {

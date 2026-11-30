@@ -3,24 +3,26 @@
 Started 2026-11-30. About 12 weeks at 3 hours a day.
 
 ## How it works
-Two tracks run **in parallel, every day**. Each track has a **lecture** (a proper course) and a
-**build** (you type the code yourself in your repo `ai-engineering-lab`).
+Two tracks run **in parallel, every day**, and you type every line yourself in your repo `ai-engineering-lab`.
 
 | Time | Block |
 |---|---|
 | 20 min | DSA: one NeetCode 150 problem |
-| 80 min | **Backend:** lecture (up to 40 min; long lectures continue next day) + build |
-| 80 min | **AI Engineering:** lesson (about 30 min) + build |
+| 80 min | **Backend.** Weeks 1–4: build what you already learned from Sriniously (no rewatching). Weeks 5–12: a new intermediate lecture, then build it |
+| 80 min | **AI Engineering:** lesson (about 30 min), then build |
 
 **The two tracks meet.** The backend track builds a real API (a notes app with a database and
 login). From week 4 the AI track adds AI features *into that API*: flashcards, search by meaning,
 a Q&A assistant over your notes, an MCP server. By the end you have one real product, built by you.
 
 ## Courses
-- **Backend lectures:** *Backend from First Principles*, Sriniously (30 lectures):
-  https://www.youtube.com/playlist?list=PLui3EUkuMTPgZcV0QhQrOcwMPcBCcd_Q1
-- **Backend coding companion:** *Python API Development – Comprehensive Course for Beginners*,
-  freeCodeCamp (FastAPI + Postgres): https://www.youtube.com/watch?v=0sOvCWFmrtA
+- **Backend, weeks 1–4:** no new lectures. You already finished Sriniously's *Backend from First
+  Principles*; if you forget something, rewatch only that lecture (number given in the table).
+- **Backend, weeks 5–12 (new, intermediate):**
+  - CMU *Intro to Database Systems* (15-445, Fall 2024, Andy Pavlo): https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq
+  - Hussein Nasser, *Backend Engineering (Intermediate)*: https://www.youtube.com/playlist?list=PLQnljOFTspQWGuRmwojJ6LiV0ejm6eOcs
+  - Hello Interview, *Deep Dives* (system design): https://www.youtube.com/playlist?list=PL5q3E8eRUieUHnsz0rh0W6AzwdVJBwEK6
+  - ByteByteGo, *System Design Fundamentals*: https://www.youtube.com/playlist?list=PLCRMIe5FDPsd0gVs500xeOewfySTsmEjf
 - **AI lessons:** Anthropic's free courses (hands-on notebooks): https://github.com/anthropics/courses
   — API fundamentals → Prompt engineering tutorial → Real world prompting → Tool use → Prompt evaluations.
   The notebooks use an old model name; replace it with `claude-opus-5-5`.
@@ -29,26 +31,26 @@ a Q&A assistant over your notes, an MCP server. By the end you have one real pro
   https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ
 
 ## Week by week
-"L5" = lecture 5 in the Sriniously playlist.
+"S5" = Sriniously lecture 5 (rewatch only if needed). "CMU #08" = lecture 08 in the CMU playlist.
 
 | Week | Backend lectures | Backend build | AI lessons | AI build |
 |---|---|---|---|---|
-| **Stage 1: Beginner** | | | | |
-| 1 | L3 What is a backend · L5 HTTP · L6 Routing | A web server with no framework, then the same in FastAPI | 3B1B LLMs briefly · API fundamentals 01–05 | `hello.py`, then a terminal chat: memory, streaming, tokens, cost |
-| 2 | L7 Serialization · L9 Validation | Notes API: create/read/update/delete, in memory, Pydantic models | Prompt tutorial ch. 1–5 | Prompt experiments: roles, clear instructions, separating data, output format |
-| 3 | L10 Controllers, services, repositories, middleware · L11 REST API design | Split the API into layers; status codes, pagination, filtering | Prompt tutorial ch. 6–9 · Tool use 03 (structured outputs) | Turn a note into flashcards as JSON, checked by Pydantic |
-| 4 | L12 Postgres | Real database: SQL by hand, then SQLAlchemy + migrations | Real world prompting 01–05 | **Tracks meet:** `POST /notes/{id}/flashcards` in your API |
-| 5 | L8 Authentication and authorization | Sign up, log in, password hashing, tokens; each user sees only their notes | Tool use 01, 02, 04 | An agent loop by hand: Claude calls tools that read your notes |
-| ✅ | **Milestone:** a real API with a database and login | | **Milestone:** LLM features in your own API | |
-| **Stage 2: Intermediate** | | | | |
-| 6 | L16 Error handling · L17 Configuration · L26 Testing | Error handlers, settings from env, a pytest suite | Tool use 05, 06 | Chatbot with several tools over your notes |
-| 7 | L18 Logging & monitoring · L27 Twelve-Factor App · L30 DevOps | Logs, Docker + docker-compose, GitHub Actions CI, deploy | 3B1B Transformers ch. 5 (embeddings) | Search notes by meaning: embeddings + cosine similarity in NumPy |
-| 8 | L13 Caching · L14 Task queues | Redis cache; a background job that embeds new notes | RAG (search, then answer with sources) | pgvector in your Postgres; `/ask` answers with citations |
-| 9 | L22 Concurrency: IO vs CPU · L20 Security | Async endpoints, rate limits, CORS, security headers | Prompt evaluations 01–04 | 30 test questions; measure search hit rate and answer accuracy |
-| 10 | L25 Real-time · L28 OpenAPI · L29 Webhooks | Stream answers to the browser (server-sent events) | Prompt evaluations 05–09 | LLM-as-judge; run your evals in CI |
-| 11 | L21 Scaling & performance (1–2) · L19 Graceful shutdown | Load test, find and fix the slowest endpoint | MCP | Your notes app as an MCP server, used from Claude Desktop |
-| 12 | L23–24 Object storage | Upload PDF notes to storage; process them in the background | Karpathy: micrograd · Let's build GPT | Build both by following along; explain them in your notes |
-| ✅ | **Milestone:** deployed, tested, observable backend | | **Milestone:** RAG + agent + evals + MCP, and you know what's inside an LLM | |
+| **Stage 1: Beginner (build what you know)** | | | | |
+| 1 | — (refresh: S5 HTTP, S6 Routing, S7 Serialization, S9 Validation) | A server with no framework, then FastAPI; Notes API create/read/update/delete with Pydantic | 3B1B LLMs briefly · API fundamentals 01–05 | `hello.py`, then a terminal chat: memory, streaming, tokens, cost |
+| 2 | — (refresh: S10 Controllers/services/repositories, S11 REST design, S16 Errors, S17 Config) | Split into layers; status codes, pagination, filtering; error handlers; settings from env | Prompt tutorial ch. 1–5 | Prompt experiments: roles, clear instructions, separating data, output format |
+| 3 | — (refresh: S12 Postgres) | Real database: SQL by hand, then SQLAlchemy + Alembic migrations | Prompt tutorial ch. 6–9 · Tool use 03 (structured outputs) | Turn a note into flashcards as JSON, checked by Pydantic |
+| 4 | — (refresh: S8 Auth, S26 Testing, S18 Logging) | Sign up, log in, password hashing, tokens; pytest suite; logs | Real world prompting 01–05 | **Tracks meet:** `POST /notes/{id}/flashcards` in your API |
+| ✅ | **Milestone:** a real API with a database, login and tests | | **Milestone:** LLM features in your own API | |
+| **Stage 2: Intermediate (new lectures)** | | | | |
+| 5 | CMU #01 Relational model · CMU #02 Modern SQL | Rewrite your queries in raw SQL: joins, CTEs, window functions | Tool use 01, 02, 04 | An agent loop by hand: Claude calls tools that read your notes |
+| 6 | CMU #08 B+Tree indexes · Hussein *Index Scan vs Index Only Scan* | Load 1M rows; `EXPLAIN ANALYZE`; add indexes and measure the speed-up | Tool use 05, 06 | Chatbot with several tools over your notes |
+| 7 | CMU #16 Concurrency control · CMU #19 MVCC · Hussein *How to Avoid Double Booking and Race Conditions* | Reproduce a race condition in your API, then fix it with transactions and row locks | 3B1B Transformers ch. 5 (embeddings) | Search notes by meaning: embeddings + cosine similarity in NumPy |
+| 8 | Hussein *TCP 3-Way Handshake* · *Connection Pooling* · *Asynchronous vs Multithreading* | Async endpoints, a DB connection pool, load test with Locust | RAG (search, then answer with sources) | pgvector in your Postgres (CMU #09 covers vector indexes); `/ask` with citations |
+| 9 | Hussein *Layer 4 vs Layer 7 Proxying* · *NginX Crash Course* | Nginx in front of 2 copies of your API (docker-compose), load balancing | Prompt evaluations 01–04 | 30 test questions; measure search hit rate and answer accuracy |
+| 10 | Hello Interview *Redis Deep Dive* | Redis cache + a rate limiter you write yourself | Prompt evaluations 05–09 | LLM-as-judge; run your evals in CI |
+| 11 | Hussein *RabbitMQ Crash Course* · Hello Interview *Kafka Deep Dive* | A job queue: new notes are embedded in the background | MCP | Your notes app as an MCP server, used from Claude Desktop |
+| 12 | ByteByteGo *System Design Fundamentals* · Hello Interview *DB Indexing*, *CAP Theorem* | Deploy with CI/CD; write a one-page design doc of your system | Karpathy: micrograd · Let's build GPT | Build both by following along; explain them in your notes |
+| ✅ | **Milestone:** a deployed, tested, load-tested backend you can explain in a system design interview | | **Milestone:** RAG + agent + evals + MCP, and you know what's inside an LLM | |
 
 ## Starter code (tested)
 - `study/projects/backend-basics/`: `raw_server.py` (no framework) and `app.py` (FastAPI)
