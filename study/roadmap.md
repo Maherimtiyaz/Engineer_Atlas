@@ -1,41 +1,55 @@
-# Hands-on roadmap (AI / Backend)
+# Two-track roadmap: Backend (beginner → intermediate) + AI Engineering (zero → intermediate)
 
-Started 2026-11-30. **You write every line yourself**, from an empty folder, and understand it.
-No borrowed products and no AI-generated codebases. The Atlas site stays as a reference map.
+Started 2026-11-30. About 12 weeks at 3 hours a day.
 
-## The rule
-Every day: learn one idea, then build it with your own hands, then commit it to your own repo
-(`ai-engineering-lab` on GitHub, one folder per week).
+## How it works
+Two tracks run **in parallel, every day**. Each track has a **lecture** (a proper course) and a
+**build** (you type the code yourself in your repo `ai-engineering-lab`).
 
-## The 3-hour day
-| Time | What |
+| Time | Block |
 |---|---|
-| 30 min | One NeetCode 150 problem, in order |
-| 15–20 min | Short videos: only the idea you build today |
-| 110–120 min | Build, in numbered steps (type the code, run it, break it on purpose, fix it) |
-| 15 min | Notes in your own words + commit |
+| 20 min | DSA: one NeetCode 150 problem |
+| 80 min | **Backend:** lecture (up to 40 min; long lectures continue next day) + build |
+| 80 min | **AI Engineering:** lesson (about 30 min) + build |
 
-## One project that grows: **Study Buddy**, an AI assistant over your own study notes
-It uses your real notes (`study/notes/`), so it is useful to you every day and needs no outside data.
+**The two tracks meet.** The backend track builds a real API (a notes app with a database and
+login). From week 4 the AI track adds AI features *into that API*: flashcards, search by meaning,
+a Q&A assistant over your notes, an MCP server. By the end you have one real product, built by you.
 
-| Week | You build (from scratch) | You learn |
-|---|---|---|
-| 1 | A terminal chat with Claude: streaming, memory, token cost, errors; then the same thing as a FastAPI endpoint | How LLM APIs work: messages, tokens, statelessness, streaming, cost, HTTP APIs |
-| 2 | Structured output and an agent loop **written by hand** (no framework) with tools: `list_notes`, `read_note`, `search_notes` | JSON schemas, tool calling, the agent loop, why agents fail |
-| 3 | RAG from scratch: split notes into chunks, embed them, cosine similarity in NumPy, then the same in Postgres + pgvector | Embeddings, vector search, chunking, retrieval |
-| 4 | Evals: 30 questions about your notes with answers; measure retrieval hit rate and answer quality (incl. LLM-as-judge) | How to know if an AI feature works |
-| 5 | Make it a real backend: FastAPI + Postgres + Docker + tests + CI, deployed | Backend engineering on your own code |
-| 6 | Expose Study Buddy as an MCP server and use it from Claude Desktop | MCP (your earlier side project fits here) |
-| 7 | Production: caching, cost tracking, logging/tracing, rate limits, background jobs | Running AI in production |
-| 8 | Under the hood: micrograd and a tiny GPT, following Karpathy | Neural networks and transformers, built by hand |
+## Courses
+- **Backend lectures:** *Backend from First Principles*, Sriniously (30 lectures):
+  https://www.youtube.com/playlist?list=PLui3EUkuMTPgZcV0QhQrOcwMPcBCcd_Q1
+- **Backend coding companion:** *Python API Development – Comprehensive Course for Beginners*,
+  freeCodeCamp (FastAPI + Postgres): https://www.youtube.com/watch?v=0sOvCWFmrtA
+- **AI lessons:** Anthropic's free courses (hands-on notebooks): https://github.com/anthropics/courses
+  — API fundamentals → Prompt engineering tutorial → Real world prompting → Tool use → Prompt evaluations.
+  The notebooks use an old model name; replace it with `claude-opus-5-5`.
+- **AI theory:** 3Blue1Brown, *Large Language Models explained briefly* and *Transformers* (ch. 5);
+  Andrej Karpathy, *Neural Networks: Zero to Hero*:
+  https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ
 
-## Week 1 day by day
-1. **First LLM program:** `hello.py`, then `chat.py` (memory, streaming, tokens, cost, errors).
-2. **Messages in depth:** system prompts, temperature-free control via instructions, `max_tokens` and `stop_reason`, multi-turn cost; save chats to a JSON file and reload them.
-3. **Read your notes into the chat:** load one note file into the prompt; ask questions about it; see the token cost of long context.
-4. **HTTP basics + FastAPI:** a `/chat` endpoint; call it with `curl`; request/response, status codes.
-5. **Streaming over HTTP:** stream the answer from FastAPI (server-sent events); a tiny HTML page.
-6. **Tests:** pytest for your endpoint with a fake LLM client (no API cost).
-7. **Review:** rebuild `chat.py` from memory without looking; write a short README.
+## Week by week
+"L5" = lecture 5 in the Sriniously playlist.
 
-Starter code (tested): `study/projects/chat-cli/`.
+| Week | Backend lectures | Backend build | AI lessons | AI build |
+|---|---|---|---|---|
+| **Stage 1: Beginner** | | | | |
+| 1 | L3 What is a backend · L5 HTTP · L6 Routing | A web server with no framework, then the same in FastAPI | 3B1B LLMs briefly · API fundamentals 01–05 | `hello.py`, then a terminal chat: memory, streaming, tokens, cost |
+| 2 | L7 Serialization · L9 Validation | Notes API: create/read/update/delete, in memory, Pydantic models | Prompt tutorial ch. 1–5 | Prompt experiments: roles, clear instructions, separating data, output format |
+| 3 | L10 Controllers, services, repositories, middleware · L11 REST API design | Split the API into layers; status codes, pagination, filtering | Prompt tutorial ch. 6–9 · Tool use 03 (structured outputs) | Turn a note into flashcards as JSON, checked by Pydantic |
+| 4 | L12 Postgres | Real database: SQL by hand, then SQLAlchemy + migrations | Real world prompting 01–05 | **Tracks meet:** `POST /notes/{id}/flashcards` in your API |
+| 5 | L8 Authentication and authorization | Sign up, log in, password hashing, tokens; each user sees only their notes | Tool use 01, 02, 04 | An agent loop by hand: Claude calls tools that read your notes |
+| ✅ | **Milestone:** a real API with a database and login | | **Milestone:** LLM features in your own API | |
+| **Stage 2: Intermediate** | | | | |
+| 6 | L16 Error handling · L17 Configuration · L26 Testing | Error handlers, settings from env, a pytest suite | Tool use 05, 06 | Chatbot with several tools over your notes |
+| 7 | L18 Logging & monitoring · L27 Twelve-Factor App · L30 DevOps | Logs, Docker + docker-compose, GitHub Actions CI, deploy | 3B1B Transformers ch. 5 (embeddings) | Search notes by meaning: embeddings + cosine similarity in NumPy |
+| 8 | L13 Caching · L14 Task queues | Redis cache; a background job that embeds new notes | RAG (search, then answer with sources) | pgvector in your Postgres; `/ask` answers with citations |
+| 9 | L22 Concurrency: IO vs CPU · L20 Security | Async endpoints, rate limits, CORS, security headers | Prompt evaluations 01–04 | 30 test questions; measure search hit rate and answer accuracy |
+| 10 | L25 Real-time · L28 OpenAPI · L29 Webhooks | Stream answers to the browser (server-sent events) | Prompt evaluations 05–09 | LLM-as-judge; run your evals in CI |
+| 11 | L21 Scaling & performance (1–2) · L19 Graceful shutdown | Load test, find and fix the slowest endpoint | MCP | Your notes app as an MCP server, used from Claude Desktop |
+| 12 | L23–24 Object storage | Upload PDF notes to storage; process them in the background | Karpathy: micrograd · Let's build GPT | Build both by following along; explain them in your notes |
+| ✅ | **Milestone:** deployed, tested, observable backend | | **Milestone:** RAG + agent + evals + MCP, and you know what's inside an LLM | |
+
+## Starter code (tested)
+- `study/projects/backend-basics/`: `raw_server.py` (no framework) and `app.py` (FastAPI)
+- `study/projects/chat-cli/`: `hello.py` and `chat.py`
