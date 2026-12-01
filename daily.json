@@ -1,6 +1,84 @@
 {
  "days": [
   {
+   "date": "2026-12-01",
+   "summary": "Most-upvoted papers on Hugging Face Daily Papers.",
+   "items": [
+    {
+     "kind": "paper",
+     "title": "AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?",
+     "url": "https://huggingface.co/papers/2611.38800",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "As Large Language Models (LLMs) advance in programming, complex game generation has emerged as a challenging testbed for spatial reasoning capability. However, evaluating generated games beyond runnability remains difficult: existing benchmarks rely mainly on …"
+    },
+    {
+     "kind": "paper",
+     "title": "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?",
+     "url": "https://huggingface.co/papers/2611.34821",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "moe",
+     "note": "Parameter revisit in looped Mixture-of-Experts provides little intrinsic benefit; observed gains stem mainly from network shape, residual scaling/optimizer effects, and added compute, motivating LoopTitan-Base as a stronger standard MoE baseline."
+    },
+    {
+     "kind": "paper",
+     "title": "EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory",
+     "url": "https://huggingface.co/papers/2611.36464",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "rag",
+     "note": "A configurable 3D benchmark evaluates multimodal large language models as embodied planners across 307 exploration and decision tasks, showing that long-term memory and cross-stage coordination drive success."
+    },
+    {
+     "kind": "paper",
+     "title": "Skill-Venus: Towards Agent-Oriented Skill Search",
+     "url": "https://huggingface.co/papers/2611.38132",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "Skill-Venus enables LLM agents to autonomously search for and load skills during task execution, using synthesized trajectories and a masked contrastive objective to improve end-to-end task scores while reducing skill search calls."
+    },
+    {
+     "kind": "paper",
+     "title": "When Does Temporal Grounding Help Video Reasoning?",
+     "url": "https://huggingface.co/papers/2611.37452",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "reason",
+     "note": "A new benchmark and metric show that temporally grounded reasoning models often underuse their predicted evidence spans, but training with necessary evidence annotations and grounding-focused reinforcement learning improves both reliance and accuracy."
+    },
+    {
+     "kind": "paper",
+     "title": "MarrBench: Can Multimodal Agents Solve Classic Vision Tasks?",
+     "url": "https://huggingface.co/papers/2611.38006",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "Multimodal agents increasingly do visual work, yet their vision is evaluated by answering questions about images or by computing results with operators and pretrained models, which credits a stated answer or the tools rather than the agent's own perception. We…"
+    },
+    {
+     "kind": "paper",
+     "title": "Eidetic Code World Model",
+     "url": "https://huggingface.co/papers/2611.28878",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "Executable code can preserve a world's structural layout, yet video renderers frequently alter the appearance of previously visited places once they leave the camera view. We present Paintress, a code-conditioned world model that couples an executable geometri…"
+    },
+    {
+     "kind": "paper",
+     "title": "DriveStreamBench: Evaluating User-Conditioned Watch-and-Notify in Streaming Driving Video",
+     "url": "https://huggingface.co/papers/2611.40972",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "evals",
+     "note": "Vision-language models (VLMs) have made steady progress as in-vehicle driving assistants, yet existing evaluations largely remain offline, focusing on perception and short-term reasoning over pre-recorded driving scenes. A complementary capability is still und…"
+    }
+   ]
+  },
+  {
    "date": "2026-11-30",
    "summary": "Most-upvoted papers on Hugging Face Daily Papers.",
    "items": [
