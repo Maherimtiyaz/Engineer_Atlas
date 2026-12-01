@@ -17,3 +17,7 @@ Long articles moved out of the daily plans. Read when you have time, or share wi
 - Open Data Structures, chapter 3 "Linked Lists" — Pat Morin: https://opendatastructures.org/
 - collections.deque documentation — Python Software Foundation: https://docs.python.org/3/library/collections.html#collections.deque
 - VisuAlgo: linked list, stack, queue visualisations — Steven Halim (NUS): https://visualgo.net/en/list
+
+## Backend + AI (two-track)
+- FastAPI tutorial: query parameters and string validations — FastAPI docs: https://fastapi.tiangolo.com/tutorial/query-params-str-validations/
+- Messages API reference (parameters and stop_reason) — Anthropic docs: https://docs.anthropic.com/en/api/messages

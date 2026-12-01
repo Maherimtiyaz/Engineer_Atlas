@@ -250,3 +250,44 @@ Date: 2026-11-30
 ## Questions for a teacher
 -
 ```
+
+## 2026-12-01
+
+```
+# 0.1 Basic creed — Day 6: three primers compared (part 1)
+Date: 2026-12-01
+
+## Why compare
+Learn one primer well, then see how much another Sunni school shares
+before looking at where the framing differs (the topic's method note).
+
+## What to look for in each text
+- How it defines īmān (assent of the heart? + statement? + action?)
+- Whether it says īmān increases and decreases
+- How it is organised (necessary/impossible/possible attributes,
+  or the three questions of the grave, or a list of articles)
+
+## Background (from day 1's key idea, to check against the texts)
+- Māturīdīs and most Ḥanafīs: īmān = assent of the heart (with
+  affirmation by the tongue); deeds are its fruit; its essence does not
+  increase or decrease.
+- Ashʿarīs: centred on assent; many accept that it grows stronger or weaker.
+- Atharīs and most ḥadīth scholars: belief, speech and action; it
+  increases and decreases.
+- All three agree a Muslim who commits a major sin does not leave Islam
+  (against the Khawārij and the Muʿtazilah).
+
+## Comparison table (copy from the texts, with references)
+| Primer               | School   | How it presents īmān | Page / section |
+| al-Nasafī, ʿAqāʾid   | Māturīdī | ____________________ | ______ |
+| al-Ghazālī, Qawāʿid  | Ashʿarī  | ____________________ | ______ |
+| al-Uṣūl al-Thalāthah | Atharī   | ____________________ | ______ |
+- What all three share: ______
+- Where the framing differs: ______
+
+## Tajwīd (alongside)
+- What lesson 5 covered: ______
+
+## Questions for a teacher
+-
+```
