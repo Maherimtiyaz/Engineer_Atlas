@@ -19,29 +19,26 @@
     "roadmap": "study/roadmap.md",
     "repo": "ai-engineering-lab (the learner's own)",
     "week": 1,
-    "day": 3,
+    "day": 2,
     "backend": {
       "stage": "weeks 1-4: build what was learned from Sriniously (already completed by the learner, do not assign its lectures except as optional refresh); weeks 5-12: CMU 15-445 F24, Hussein Nasser Intermediate, Hello Interview Deep Dives, ByteByteGo per roadmap",
-      "next": "W1D3: error handling, APIRouter layout, first pytest tests with TestClient",
+      "next": "W1D2: Notes API update/delete, query params, validation (draft ready in study/drafts/w1d2-backend-ai.md)",
       "done": [
-        "W1D1 raw server + FastAPI + first Notes routes",
-        "W1D2 Notes API CRUD, query params, validation"
+        "W1D1 raw server + FastAPI + first Notes routes (done 2026-12-01)"
       ]
     },
     "ai_track": {
       "course": "anthropics/courses",
-      "next": "W1D3: save/reload chat history as JSON; retries on overloaded/network errors",
+      "next": "API fundamentals 03-05; streaming, tokens and cost in chat.py",
       "done": [
         "3B1B LLMs briefly",
-        "API fundamentals 01-02",
-        "API fundamentals 03-05 (params.py, streaming + cost in chat.py)"
+        "API fundamentals 01-02"
       ]
     },
-    "neetcode_next": "49 Group Anagrams",
+    "neetcode_next": "1 Two Sum",
     "neetcode_done": [
       "217 Contains Duplicate",
-      "242 Valid Anagram",
-      "1 Two Sum"
+      "242 Valid Anagram"
     ],
     "atlas_path_paused": {
       "track": "ceiling",
@@ -85,12 +82,12 @@
     {
       "date": "2026-11-30",
       "islamic": "fa_aqidah day 5 (qadar)",
-      "ai": "W1D1: backend L3 + start L5, raw HTTP server + FastAPI; AI 3B1B + API fundamentals 01-02, hello.py + chat memory; LC 242"
+      "ai": "not done (moved to 2026-12-01)"
     },
     {
       "date": "2026-12-01",
       "islamic": "fa_aqidah day 6 (project 2: three primers compared, part 1)",
-      "ai": "W1D2: Notes API CRUD + query params + validation; API fundamentals 03-05, params.py, streaming + cost; LC 1 Two Sum"
+      "ai": "W1D1 (moved from 11-30, learner started today): raw HTTP server + FastAPI + first Notes routes; 3B1B + API fundamentals 01-02, hello.py + chat memory; LC 242"
     }
   ]
 }
