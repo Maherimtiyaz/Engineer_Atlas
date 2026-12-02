@@ -291,3 +291,41 @@ before looking at where the framing differs (the topic's method note).
 ## Questions for a teacher
 -
 ```
+
+## 2026-12-02
+
+```
+# 0.1 Basic creed — Day 7: three primers compared (part 2)
+Date: 2026-12-02
+
+## Writing rules for the comparison
+- Shared content first, differences second.
+- Use each text's own words and give the page/section.
+- Describe each school as its own scholars describe it; no verdicts on
+  which is right.
+
+## Shared by all three (check against your quotes)
+- The six pillars of the Ḥadīth of Jibrīl (Muslim 8).
+- A Muslim who commits a major sin does not leave Islam.
+- ______
+
+## Differences in framing (fill from your table)
+- Definition of īmān:            Nasafī ____ | Ghazālī ____ | Uṣūl ____
+- Increases / decreases?          Nasafī ____ | Ghazālī ____ | Uṣūl ____
+- Organising principle:           Nasafī ____ | Ghazālī ____ | Uṣūl ____
+
+## Definitions
+- taṣdīq: assent (affirming as true)
+- iqrār: affirmation by the tongue
+- ʿamal: action, deeds
+- ziyādah wa-nuqṣān: increase and decrease (of īmān)
+
+## My half-page (paste or summarise here)
+______
+
+## Tajwīd (alongside)
+- What lesson 6 covered: ______
+
+## Questions for a teacher
+-
+```
