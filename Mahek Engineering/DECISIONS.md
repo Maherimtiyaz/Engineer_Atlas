@@ -1,0 +1,57 @@
+# Decisions, assumptions and open questions
+
+Labels: **confirmed** = stated by the learner, with the source; **assumption** = mine, needs confirmation.
+
+## Confirmed decisions (the learner's own words)
+Sources: `inputs/brief-repository-audit-2026-12-02.md` (A), `inputs/brief-phase0-reconciliation-2026-12-02.md` (P),
+and the instructions that created this folder (M, 2026-12-02).
+
+### Product
+| # | Decision | Source |
+|---|---|---|
+| C1 | The product is a browser-based, structured engineering learning platform named Engineering Atlas, built in the existing repository. | A |
+| C2 | Content areas: Python and backend engineering; AI and ML; production AI and agent engineering; DevOps and developer tools; cybersecurity and AI security; databases and CS fundamentals; DSA, low-level design and system design. | A |
+| C3 | Features: video courses, curated resources, projects, quizzes, coding practice, notes, progress tracking, an AI learning tutor, a browser-based Python coding environment. | A |
+| C4 | Serves one learner first; the architecture should allow more users later without unnecessary complexity. | A |
+| C5 | Python is the primary learning language. No Java, Go, JavaScript, TypeScript or Rust learner tracks. TypeScript is allowed for platform code if the architecture warrants it. | A |
+| C6 | Do not rename the product, repository or existing modules without approval. | A |
+
+### Process and sources
+| # | Decision | Source |
+|---|---|---|
+| C7 | Priority of sources: the learner's explicit decisions > the repository audit (evidence) > the original Phase 0 prompt (vision) > the Deep Research report (candidates, verify before import). | P |
+| C8 | Neither the original architecture proposal nor the research report is automatically correct. | P |
+| C9 | Preserve existing functionality where technically reasonable; evolve rather than rebuild. No complete rewrite without strong evidence. | P |
+| C10 | CampusX and Chai aur Code stay important providers where appropriate, but the platform must not depend on them alone. | P |
+| C11 | Prefer genuinely free, high-quality resources: universities, official docs, reputable educators, open source, practical labs. | P |
+| C12 | Do not import or redistribute copyrighted course content; store links and permitted metadata only. Preserve the original order of verified playlists. | P |
+| C13 | Compare at least: (A) improve the static app, (B) static/local-first frontend plus a small backend only when needed, (C) Next.js + FastAPI + PostgreSQL. Recommend the least complex architecture that fully supports the product. | P |
+| C14 | Never compromise code-execution isolation; never expose model API keys in the browser. | P |
+
+### Workspace
+| # | Decision | Source |
+|---|---|---|
+| C15 | All new work lives in `Mahek Engineering/`. Nothing outside it is modified: `index.html`, website files, curriculum data, scripts and generator, `study/`, workflows. | M |
+| C16 | Do not touch `D:\claude\atlas-build` (the learner's local copy of the recovered build sources). | M |
+| C17 | No commit, push, deploy or Git history change without explicit approval. | M |
+
+## Assumptions (need confirmation)
+| # | Assumption | Why it matters |
+|---|---|---|
+| S1 | "Engineering Atlas" (the learner's name), `Engineer_Atlas` (the repository) and "Engineer's Atlas" (the live site title) are the same product. | Naming must not change without approval (C6). |
+| S2 | `Mahek Engineering/` will hold the Phase 0 planning package first; whether it later holds new application code is not decided. | Decides the folder layout and whether code ever leaves this folder. |
+| S3 | The existing curriculum (29 chapters, 126 topics, about 1,700 links) is the baseline to evolve, not to replace. | Follows C9, but the research report may change the structure. |
+| S4 | The generator recovered in this session is the authoritative build source for the current `index.html`. | Evidence: byte-identical output. It hasn't been re-run, by rule. |
+
+## Open questions
+| # | Question | Blocks |
+|---|---|---|
+| Q1 | ~~Provide the Phase 0 requirements and the Deep Research report.~~ Resolved 2026-12-02: both saved in `inputs/`. | — |
+| Q2 | May the recovered generator sources be brought into the repository? If yes, where: inside `Mahek Engineering/` (which C15 now implies) or at the repository root? | P0 risk fix |
+| Q3 | The `study/` journal (daily logs, personal notes, Islamic studies notes) is in a public repository. Keep it, make it private, or connect it to the site? | Privacy, data model |
+| Q4 | Is a small backend host acceptable for the AI tutor and sync? Which provider, and what monthly AI budget? | Architecture choice B vs A |
+| Q5 | Is "no login, single learner, export/import" acceptable until a second user exists? | Data model, auth |
+| Q6 | Should Engineering Atlas keep sharing its engine with the Islamic Studies Atlas? | Generator design |
+| Q7 | Keep plain JavaScript for the frontend, or adopt TypeScript or a framework once the interactive features start? | Technology choice |
+| Q8 | Should the daily-drop bot and the morning-plan session keep pushing straight to `main`, or open pull requests? | CI and review process |
+| Q9 | What is `Mahek Engineering/` ultimately for: planning documents only, a new application, or the future home of the platform? (See S2.) | Folder structure |
