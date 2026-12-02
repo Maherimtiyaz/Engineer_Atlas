@@ -1,19 +1,33 @@
-# Two-track roadmap: Backend (beginner → intermediate) + AI Engineering (zero → intermediate)
+# Roadmap: Backend (beginner → intermediate) + AI Engineering (zero → intermediate)
 
-Started 2026-11-30. About 12 weeks at 3 hours a day.
+Started 2026-12-02. 12 weeks, 3 hours a day. **This roadmap is fixed: it only changes if you ask.**
 
-## How it works
-Two tracks run **in parallel, every day**, and you type every line yourself in your repo `ai-engineering-lab`.
+## How every day works (always the same)
+1. **DSA, 20 min:** one LeetCode problem.
+2. **Backend, 80 min:** one goal. Watch one thing (or nothing), do up to 5 steps, check it works.
+3. **AI, 80 min:** one goal. Watch one thing, do up to 5 steps, check it works.
+4. **10 min:** answer 3 questions in your notes, commit to your repo `ai-engineering-lab`.
 
-| Time | Block |
-|---|---|
-| 20 min | DSA: one NeetCode 150 problem |
-| 80 min | **Backend.** Weeks 1–4: build what you already learned from Sriniously (no rewatching). Weeks 5–12: a new intermediate lecture, then build it |
-| 80 min | **AI Engineering:** lesson (about 30 min), then build |
+Every block has a **"Done when"** line. If you reach it, the day is finished. If you don't, tomorrow
+continues the same goal; nothing moves ahead without you.
 
-**The two tracks meet.** The backend track builds a real API (a notes app with a database and
-login). From week 4 the AI track adds AI features *into that API*: flashcards, search by meaning,
-a Q&A assistant over your notes, an MCP server. By the end you have one real product, built by you.
+## Where this goes
+- **Backend:** you build one Notes API. Weeks 1–4 you build what you already learned from Sriniously;
+  weeks 5–12 you learn intermediate topics (databases, concurrency, caching, queues, system design).
+- **AI:** zero to intermediate: API calls → prompting → JSON output → tools and agents → search by
+  meaning → answering from your notes → measuring quality → MCP → how a GPT works inside.
+- From **week 4** the AI features go into your Notes API, so you end with one real product.
+
+## Week 1, day by day
+| Day | Backend goal | AI goal |
+|---|---|---|
+| 1 | FastAPI app: create a note, list notes | First Claude call (`hello.py`) |
+| 2 | Get one note, update, delete; 404 for missing notes | A chat that remembers (history list) |
+| 3 | Validation rules + search and limit in the URL | Streaming + token cost |
+| 4 | Split the app into files (routes, models, storage) | System prompts, `max_tokens`, `stop_reason` |
+| 5 | Error handling and status codes; settings from `.env` | Save a chat to a JSON file and load it again |
+| 6 | First tests with pytest | Prompting basics (clear instructions, roles) |
+| 7 | Review: rebuild the API from memory | Review: rebuild the chat from memory |
 
 ## Courses
 - **Backend, weeks 1–4:** no new lectures. You already finished Sriniously's *Backend from First
@@ -30,7 +44,7 @@ a Q&A assistant over your notes, an MCP server. By the end you have one real pro
   Andrej Karpathy, *Neural Networks: Zero to Hero*:
   https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ
 
-## Week by week
+## All 12 weeks
 "S5" = Sriniously lecture 5 (rewatch only if needed). "CMU #08" = lecture 08 in the CMU playlist.
 
 | Week | Backend lectures | Backend build | AI lessons | AI build |

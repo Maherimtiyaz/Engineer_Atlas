@@ -3,6 +3,9 @@
 Updated 2026-11-29 from the learner's feedback.
 
 ## AI / Backend plans
+**FORMAT (2026-12-02, most important):** follow `study/TEMPLATE.md` exactly: one screen, each block =
+Goal / Watch-read (one link) / Do (max 5 steps) / Done when. No tables, no code blocks, no long notes
+templates. Small days (see the Week 1 day list in roadmap.md). The roadmap is fixed unless the learner asks.
 0. **Two tracks in parallel (from 2026-11-30).** Follow `study/roadmap.md`: Backend (beginner to
    intermediate: the learner ALREADY finished Sriniously, so weeks 1-4 are builds only, weeks 5-12 use
    CMU 15-445, Hussein Nasser, Hello Interview, ByteByteGo per the roadmap) and AI Engineering (zero to intermediate,
