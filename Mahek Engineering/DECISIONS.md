@@ -35,6 +35,15 @@ and the instructions that created this folder (M, 2026-12-02).
 | C16 | Do not touch `D:\claude\atlas-build` (the learner's local copy of the recovered build sources). | M |
 | C17 | No commit, push, deploy or Git history change without explicit approval. | M |
 
+### Phase 0 approvals
+| # | Decision | Source |
+|---|---|---|
+| C18 | **Option B approved**: static, local-first app; FastAPI + PostgreSQL added at M6; no Next.js, Redis or microservices until a measured need. The Phase 0 docs are saved in `docs/`. M1 starts. | Learner, 2026-12-02 |
+
+### Working defaults until decided (from `docs/IMPLEMENTATION_ROADMAP.md` §7)
+D1 working name "Mahek's Engineering Lab", a new app beside Engineer's Atlas · D2 code in `app/`,
+`content/` and `tools/` inside this folder, with no deployment yet · D4–D9 open (needed by M5/M6).
+
 ## Assumptions (need confirmation)
 | # | Assumption | Why it matters |
 |---|---|---|

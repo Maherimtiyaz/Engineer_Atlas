@@ -1,0 +1,39 @@
+import { HashRouter, Route, Routes } from 'react-router-dom';
+import { Layout } from './components/Layout';
+import { LearnerProvider } from './lib/learner';
+import { Dashboard } from './pages/Dashboard';
+import { LessonPage } from './pages/Lesson';
+import { CsFundamentals, Practice, Projects, Tutor, VideoCourses } from './pages/Library';
+import { NotFound, NotesPage, ProgressPage, SavedPage, SearchPage } from './pages/Mine';
+import { PathDetail, Paths } from './pages/Paths';
+import { Topics, TrackDetail } from './pages/Topics';
+
+// HashRouter: the app is static files, so deep links must work without server rewrites (GitHub Pages).
+export function App() {
+  return (
+    <LearnerProvider>
+      <HashRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="paths" element={<Paths />} />
+            <Route path="paths/:id" element={<PathDetail />} />
+            <Route path="topics" element={<Topics />} />
+            <Route path="topics/:id" element={<TrackDetail />} />
+            <Route path="videos" element={<VideoCourses />} />
+            <Route path="cs" element={<CsFundamentals />} />
+            <Route path="practice" element={<Practice />} />
+            <Route path="projects" element={<Projects />} />
+            <Route path="progress" element={<ProgressPage />} />
+            <Route path="notes" element={<NotesPage />} />
+            <Route path="saved" element={<SavedPage />} />
+            <Route path="search" element={<SearchPage />} />
+            <Route path="tutor" element={<Tutor />} />
+            <Route path="lessons/:id" element={<LessonPage />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </HashRouter>
+    </LearnerProvider>
+  );
+}

@@ -39,5 +39,35 @@ Mahek Engineering/
 ├── README.md        this file
 ├── INPUTS.md        source documents: found, missing, status
 ├── DECISIONS.md     confirmed decisions, assumptions, open questions
-└── inputs/          verbatim copies of inputs recovered from this session
+├── inputs/          verbatim copies of the inputs
+├── docs/            approved Phase 0 package (start with docs/OVERVIEW.md)
+├── content/         curriculum source: YAML + Markdown (M1+)
+├── tools/           Python content validator and compiler (M1+)
+└── app/             the web app: React + TypeScript + Vite (M1+)
 ```
+
+## Run it (Windows, macOS or Linux)
+Needs Node.js 22+, Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+
+```bash
+cd "Mahek Engineering/app"
+npm install
+npm run content     # validate content/ and compile it to app/public/data/
+npm run dev         # open the printed http://localhost:5173 address
+```
+
+Checks (the same ones the proposed CI runs):
+```bash
+cd "Mahek Engineering/tools" && uv run ruff check . && uv run pytest -q
+cd "Mahek Engineering/app" && npm run lint && npm run typecheck && npm test && npm run build && npx playwright test
+```
+
+Your progress, notes and quiz attempts are stored only in your browser (IndexedDB). Use
+**My Progress → Export my data** for a backup. Never commit an export: this repository is public.
+
+## Adding content
+- Lessons: `content/lessons/<lesson-id>.md`: YAML front matter with the 12-part template, then Markdown.
+- Courses: `content/courses/*.yaml` list chapters and lesson IDs. Paths: `content/paths/*.yaml` reference lessons.
+- Resources: `content/resources.yaml`. Every entry needs a verified https URL and a `last_verified` date.
+- `npm run content` refuses to build if an ID is missing or duplicated, a reference is unknown,
+  prerequisites form a cycle, or a resource has no URL.

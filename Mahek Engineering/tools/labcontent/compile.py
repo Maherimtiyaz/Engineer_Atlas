@@ -1,0 +1,136 @@
+"""Compile validated content to the static JSON the web app reads.
+
+Output layout (inside --out):
+  catalog.json             tracks, CS subjects, providers, resources, courses, paths, lesson index
+  lessons/<lesson-id>.json one file per lesson, loaded only when the lesson is opened
+  search.json              documents for the in-browser search index
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+from markdown_it import MarkdownIt
+
+from .load import Content
+from .validate import validate
+
+SCHEMA_VERSION = 1
+
+# CommonMark with raw HTML disabled: any HTML in a lesson is escaped, never rendered.
+_md = MarkdownIt("commonmark", {"html": False, "linkify": False})
+
+
+def _clean(obj: Any) -> Any:
+    """Drop private keys (leading underscore) and make dates JSON-safe."""
+    if isinstance(obj, dict):
+        return {k: _clean(v) for k, v in obj.items() if not str(k).startswith("_")}
+    if isinstance(obj, list):
+        return [_clean(v) for v in obj]
+    if isinstance(obj, date):
+        return obj.isoformat()
+    return obj
+
+
+def _md_to_html(text: str | None) -> str:
+    return _md.render(text or "")
+
+
+def build_catalog(c: Content) -> dict[str, Any]:
+    lesson_location: dict[str, dict[str, str]] = {}
+    courses = []
+    for co in c.courses:
+        chapters = []
+        for ch in co.get("chapters") or []:
+            for lid in ch.get("lessons") or []:
+                lesson_location[lid] = {"course": co["id"], "chapter": ch["id"]}
+            chapters.append({"id": ch["id"], "title": ch.get("title", ""),
+                             "lessons": list(ch.get("lessons") or [])})
+        courses.append({
+            "id": co["id"], "title": co.get("title", ""), "track": co.get("track"),
+            "level": co.get("level"), "summary": co.get("summary", ""), "chapters": chapters,
+        })
+
+    lessons = [{
+        "id": le["id"], "title": le["title"], "type": le["type"], "track": le["track"],
+        "topics": le.get("topics") or [], "est_min": le.get("est_min"),
+        "prerequisites": le.get("prerequisites") or [], **lesson_location[le["id"]],
+    } for le in c.lessons]
+
+    return _clean({
+        "schema_version": SCHEMA_VERSION,
+        "tracks": c.tracks,
+        "cs_subjects": c.cs_subjects,
+        "providers": c.providers,
+        "resources": c.resources,
+        "courses": courses,
+        "paths": c.paths,
+        "lessons": lessons,
+    })
+
+
+def _inline(text: Any) -> str:
+    """Inline Markdown (code, emphasis, links) for short fields; raw HTML stays escaped."""
+    return _md.renderInline(str(text or ""))
+
+
+INLINE_FIELDS = ("real_world", "guided_exercise", "independent_exercise", "assignment", "completion")
+
+
+def build_lesson(le: dict[str, Any]) -> dict[str, Any]:
+    out = _clean(le)
+    out.pop("explanation_md", None)
+    out["explanation_html"] = _md_to_html(le.get("explanation_md"))
+    out["objectives_html"] = [_inline(o) for o in le.get("objectives") or []]
+    for key in INLINE_FIELDS:
+        if le.get(key):
+            out[f"{key}_html"] = _inline(le[key])
+    for q in out.get("quiz") or []:
+        q["stem_html"] = _inline(q.get("stem"))
+        q["options_html"] = [_inline(o) for o in q.get("options") or []]
+        if q.get("explanation"):
+            q["explanation_html"] = _inline(q["explanation"])
+    return out
+
+
+def build_search(c: Content) -> list[dict[str, str]]:
+    docs = []
+    for le in c.lessons:
+        text = " ".join([le.get("explanation_md", ""), " ".join(le.get("objectives") or []),
+                         " ".join(le.get("topics") or [])])
+        docs.append({"id": le["id"], "kind": "lesson", "title": le["title"], "text": text,
+                     "href": f"#/lessons/{le['id']}"})
+    for r in c.resources:
+        docs.append({"id": r["id"], "kind": "resource", "title": r["title"],
+                     "text": f"{r.get('subject', '')} {r.get('provider', '')} {r.get('language', '')}",
+                     "href": r["url"]})
+    for t in c.tracks:
+        docs.append({"id": f"track:{t['id']}", "kind": "topic", "title": t["title"],
+                     "text": " ".join(t.get("topics") or []), "href": f"#/topics/{t['id']}"})
+    for p in c.paths:
+        docs.append({"id": p["id"], "kind": "path", "title": p["title"], "text": p.get("summary", ""),
+                     "href": f"#/paths/{p['id']}"})
+    return docs
+
+
+def compile_content(c: Content, out: Path | str) -> dict[str, int]:
+    validate(c)
+    out = Path(out)
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "lessons").mkdir(parents=True)
+
+    def write(path: Path, data: Any) -> None:
+        path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    write(out / "catalog.json", build_catalog(c))
+    for le in c.lessons:
+        write(out / "lessons" / f"{le['id']}.json", build_lesson(le))
+    search = build_search(c)
+    write(out / "search.json", search)
+    return {"lessons": len(c.lessons), "resources": len(c.resources), "paths": len(c.paths),
+            "search_docs": len(search)}

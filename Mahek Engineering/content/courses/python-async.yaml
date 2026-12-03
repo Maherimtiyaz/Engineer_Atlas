@@ -1,0 +1,11 @@
+id: course.python.async
+title: Async Python in practice
+track: python
+level: intermediate
+summary: How asyncio actually schedules your code, and how to run I/O-bound work concurrently without blocking.
+chapters:
+  - id: chapter.python.async.event-loop
+    title: The event loop
+    lessons:
+      - lesson.python.async.coroutines-and-the-loop
+      - lesson.python.async.running-tasks-concurrently

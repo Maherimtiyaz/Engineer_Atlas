@@ -1,0 +1,16 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+app/public/data/
+app/test-results/
+app/playwright-report/
+# Learner data must never be committed (the repository is public)
+*.export.json
+mahek-lab-export*.json

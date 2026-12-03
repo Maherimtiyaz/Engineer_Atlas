@@ -1,0 +1,129 @@
+# Verified 2026-12-02 (see docs/RESOURCE_CATALOGUE.md). Links and metadata only; no course content.
+# free_status values: free | free_account | free_audit | freemium | paid
+providers:
+  - {id: campusx, name: CampusX, url: "https://www.youtube.com/@campusx-official", kind: channel}
+  - {id: chaiaurcode, name: Chai aur Code, url: "https://www.youtube.com/@chaiaurcode", kind: channel}
+  - {id: neso, name: Neso Academy, url: "https://www.youtube.com/@nesoacademy", kind: channel}
+  - {id: corey, name: Corey Schafer, url: "https://www.youtube.com/@coreyms", kind: channel}
+  - {id: python-docs, name: Python Software Foundation, url: "https://docs.python.org/3/", kind: docs}
+  - {id: wisc, name: "Remzi and Andrea Arpaci-Dusseau (OSTEP)", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/", kind: university}
+  - {id: postgresql, name: PostgreSQL Global Development Group, url: "https://www.postgresql.org/", kind: docs}
+
+resources:
+  - id: yt-campusx-100-days-ml
+    title: 100 Days of Machine Learning
+    provider: campusx
+    type: playlist
+    url: "https://www.youtube.com/playlist?list=PLKnIA16_Rmvbr7zKYQuBfsVkjoLcJgxHH"
+    subject: ai-ml
+    difficulty: beginner
+    language: hi
+    free_status: free
+    prerequisites: [Python foundations]
+    item_count: 134
+    last_verified: 2026-12-02
+  - id: yt-campusx-langgraph
+    title: Agentic AI using LangGraph
+    provider: campusx
+    type: playlist
+    url: "https://www.youtube.com/playlist?list=PLKnIA16_RmvYsvB8qkUQuJmJNuiCUJFPL"
+    subject: ai-engineering
+    difficulty: intermediate
+    language: hi
+    free_status: free
+    prerequisites: [LLM fundamentals, Tool calling]
+    item_count: 28
+    last_verified: 2026-12-02
+  - id: yt-campusx-mcp
+    title: Model Context Protocol
+    provider: campusx
+    type: playlist
+    url: "https://www.youtube.com/playlist?list=PLKnIA16_Rmva_oZ9F4ayUu9qcWgF7Fyc0"
+    subject: ai-engineering
+    difficulty: intermediate
+    language: hi
+    free_status: free
+    prerequisites: [Tool calling]
+    item_count: 8
+    last_verified: 2026-12-02
+  - id: yt-chai-computer-network
+    title: Chai aur Computer Network
+    provider: chaiaurcode
+    type: playlist
+    url: "https://www.youtube.com/playlist?list=PLd1s-PEC5Pio"
+    subject: networks
+    difficulty: beginner
+    language: hi
+    free_status: free
+    item_count: 49
+    last_verified: 2026-12-02
+  - id: yt-neso-computer-networks
+    title: Computer Networks
+    provider: neso
+    type: playlist
+    url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgMCUAG0XRw78UA8qnv6jEx"
+    subject: networks
+    difficulty: beginner
+    language: en
+    free_status: free
+    last_verified: 2026-12-02
+  - id: yt-neso-operating-system
+    title: Operating System
+    provider: neso
+    type: playlist
+    url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O"
+    subject: os
+    difficulty: beginner
+    language: en
+    free_status: free
+    last_verified: 2026-12-02
+  - id: yt-neso-dbms
+    title: Database Management Systems
+    provider: neso
+    type: playlist
+    url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRi_CUQ-FXxgzKQ1dwr_ZJWZ"
+    subject: dbms
+    difficulty: beginner
+    language: en
+    free_status: free
+    last_verified: 2026-12-02
+  - id: yt-corey-python-oop
+    title: Python OOP Tutorials - Working with Classes
+    provider: corey
+    type: playlist
+    url: "https://www.youtube.com/playlist?list=PL-osiE80TeTsqhIuOqKhwlXsIBIdSeYtc"
+    subject: python
+    difficulty: intermediate
+    language: en
+    free_status: free
+    last_verified: 2026-12-02
+  - id: python-asyncio-docs
+    title: "asyncio — Asynchronous I/O"
+    provider: python-docs
+    type: doc
+    url: "https://docs.python.org/3/library/asyncio.html"
+    subject: python
+    difficulty: intermediate
+    language: en
+    free_status: free
+    last_verified: 2026-12-02
+  - id: ostep-book
+    title: "Operating Systems: Three Easy Pieces"
+    provider: wisc
+    type: book
+    url: "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    subject: os
+    difficulty: intermediate
+    language: en
+    free_status: free
+    last_verified: 2026-12-02
+  - id: postgresql-tutorial
+    title: PostgreSQL Tutorial
+    provider: postgresql
+    type: doc
+    url: "https://www.postgresql.org/docs/current/tutorial.html"
+    subject: dbms
+    difficulty: beginner
+    language: en
+    free_status: free
+    last_verified: 2026-12-02

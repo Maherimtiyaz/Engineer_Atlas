@@ -1,0 +1,47 @@
+# Popular Topics: the 10 categories and topic lists from the Phase 0 brief, §4 (wording unchanged).
+tracks:
+  - id: python
+    title: Python
+    topics: [Python foundations, Advanced Python, OOP, Decorators, Generators, Iterators, Async programming, Type hints, Testing, Packaging]
+  - id: ai-engineering
+    title: AI Engineering
+    topics: [LLM fundamentals, Tokens and context windows, Prompt engineering, Structured outputs, Model APIs, Embeddings, Vector databases, RAG, Advanced RAG, Tool calling, AI agents, MCP, LangChain, LangGraph, Multi-agent systems, Memory, AI evaluations, Observability]
+  - id: ai-ml
+    title: AI and Machine Learning
+    topics: [Mathematics for ML, Statistics and probability, NumPy, Pandas, Data analysis, Exploratory data analysis, Data preprocessing, Feature engineering, Supervised learning, Unsupervised learning, Model evaluation, Deep learning, Neural networks, PyTorch, NLP, Transformers, Generative AI]
+  - id: devops
+    title: DevOps and Tools
+    topics: [Linux, Git and GitHub, Shell fundamentals, Docker, Containers, CI/CD, GitHub Actions, Cloud fundamentals, Monitoring, Logging, Deployment]
+  - id: backend
+    title: Backend Engineering
+    topics: [FastAPI, REST APIs, Authentication, Authorization, PostgreSQL, Redis, Background jobs, API testing, Backend architecture]
+  - id: databases
+    title: Databases
+    topics: [SQL, PostgreSQL, Database design, Normalization, Indexing, Transactions, ACID, Query optimization, Redis, Vector databases]
+  - id: dsa
+    title: DSA
+    topics: [Arrays, Hashing, Two pointers, Sliding window, Binary search, Stack and queues, Linked lists, Trees, Graphs, Heaps, Backtracking, Greedy algorithms, Dynamic programming]
+  - id: lld
+    title: Low-Level Design
+    topics: [OOP, SOLID, Design patterns, Composition, Inheritance, UML, Class diagrams, Practical object modelling, Design exercises]
+  - id: system-design
+    title: System Design
+    topics: [Requirements gathering, Capacity estimation, API design, Database selection, Caching, Message queues, Load balancing, Horizontal scaling, Distributed systems, Reliability, Observability, Architecture trade-offs]
+  - id: projects
+    title: Projects
+    topics: [Python projects, Backend projects, AI applications, Machine learning projects, RAG projects, Agent projects, Production engineering projects, Security-focused AI projects]
+
+# CS Fundamentals: the three subjects from the Phase 0 brief, §5.
+cs_subjects:
+  - id: networks
+    title: Computer Networks
+    topics: [OSI model, TCP/IP, IP addressing, Subnetting, TCP and UDP, DNS, HTTP and HTTPS, TLS, Proxies, Load balancers]
+    resources: [yt-chai-computer-network, yt-neso-computer-networks]
+  - id: os
+    title: Operating Systems
+    topics: [Processes, Threads, Scheduling, Memory management, Virtual memory, Deadlocks, Synchronization, File systems]
+    resources: [yt-neso-operating-system, ostep-book]
+  - id: dbms
+    title: DBMS
+    topics: [Database fundamentals, Keys, Relationships, Normalization, SQL, Joins, Indexes, Transactions, ACID, Isolation levels]
+    resources: [yt-neso-dbms, postgresql-tutorial]

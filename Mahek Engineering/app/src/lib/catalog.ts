@@ -1,0 +1,55 @@
+import type { Catalog, Lesson, LessonSummary, SearchDoc } from './types';
+
+const SUPPORTED_SCHEMA = 1;
+let catalogPromise: Promise<Catalog> | null = null;
+const lessonCache = new Map<string, Promise<Lesson>>();
+
+async function getJson<T>(path: string): Promise<T> {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`Could not load ${path} (HTTP ${res.status})`);
+  return (await res.json()) as T;
+}
+
+export function loadCatalog(): Promise<Catalog> {
+  catalogPromise ??= getJson<Catalog>('data/catalog.json').then((c) => {
+    if (c.schema_version !== SUPPORTED_SCHEMA) {
+      throw new Error(`Content schema ${c.schema_version} is not supported by this app (expects ${SUPPORTED_SCHEMA}).`);
+    }
+    return c;
+  });
+  return catalogPromise;
+}
+
+export function loadLesson(id: string): Promise<Lesson> {
+  if (!/^[\w.-]+$/.test(id)) return Promise.reject(new Error('Invalid lesson id'));
+  if (!lessonCache.has(id)) lessonCache.set(id, getJson<Lesson>(`data/lessons/${id}.json`));
+  return lessonCache.get(id)!;
+}
+
+export function loadSearchDocs(): Promise<SearchDoc[]> {
+  return getJson<SearchDoc[]>('data/search.json');
+}
+
+/** Lessons of a path in order, expanding course and chapter items. Unknown refs are skipped. */
+export function pathLessonIds(catalog: Catalog, pathId: string): string[] {
+  const path = catalog.paths.find((p) => p.id === pathId);
+  if (!path) return [];
+  const ids: string[] = [];
+  for (const stage of path.stages) {
+    for (const item of stage.items ?? []) {
+      if (item.type === 'lesson') ids.push(item.ref);
+      else if (item.type === 'chapter') {
+        const ch = catalog.courses.flatMap((c) => c.chapters).find((x) => x.id === item.ref);
+        if (ch) ids.push(...ch.lessons);
+      } else if (item.type === 'course') {
+        const co = catalog.courses.find((c) => c.id === item.ref);
+        if (co) ids.push(...co.chapters.flatMap((ch) => ch.lessons));
+      }
+    }
+  }
+  return [...new Set(ids)];
+}
+
+export function lessonById(catalog: Catalog, id: string): LessonSummary | undefined {
+  return catalog.lessons.find((l) => l.id === id);
+}

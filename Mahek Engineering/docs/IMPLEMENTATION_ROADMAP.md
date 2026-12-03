@@ -1,0 +1,143 @@
+# IMPLEMENTATION_ROADMAP.md
+
+Complexity: S = 1–3 days, M = 1–2 weeks, L = 2–4 weeks of focused work [A: one developer with
+Claude Code]. Writing content (lessons, quizzes, problems) is the biggest cost and is estimated separately.
+
+## 1. Existing vs proposed features
+| Feature | Engineer's Atlas today [C audit] | Status for the Lab | Milestone |
+|---|---|---|---|
+| Learning paths / tracks | Floor & Ceiling, 11 phases | **Needs improvement** (10 career paths, stages, diagnostics) | M2 |
+| Topic pages with ideas, prerequisites, links | Yes (126 topics) | **Partially implemented** (imported into lessons) | M2–M3 |
+| Topic map / knowledge tree | Yes | **Not necessary for the first release** (keep in Atlas; later a path map) | later |
+| Video playlists | 76, unordered items | **Partially implemented** (needs ordered videos and metadata) | M3 |
+| Notes | localStorage, export/import | **Partially implemented** (move to IndexedDB, per lesson, search) | M1 |
+| Progress | "mark done" in localStorage | **Needs improvement** (computed, per path) | M1/M7 |
+| Daily research drop | Yes, GitHub Action | **Not necessary for the first release** (stays in Atlas) | — |
+| Reading modes | Light/Paper/Night | **Implemented** (port it) | M1 |
+| Search | Topic titles only | **Needs improvement** | M1 |
+| Quizzes, coding problems, editor, Pyodide | None | **Not implemented** | M4–M5 |
+| AI tutor | None | **Not implemented** | M6 |
+| Projects workflow, skill evidence | Project ideas only | **Not implemented** | M7–M8 |
+| Accounts, sync | None | **Not implemented** | M6 |
+| Server execution | None | **Not implemented**; optional (D6) | M5b |
+
+## 2. Milestones and acceptance criteria
+**M0: Discovery and architecture (this package)**, S
+- [ ] The learner approves the 10 documents and decisions D1–D6.
+- [ ] The documents are committed to `Mahek Engineering/docs/`.
+
+**M1: Application foundation**, M. **Status 2026-12-02: built; one item waits on decisions (see notes).**
+- [x] `Mahek Engineering/app/` contains a React + TypeScript + Vite app with routes for all 8 sections and
+  4 utilities (Practice, Projects and AI Tutor are placeholders that name their milestone).
+- [x] Content pipeline: the Python validator rejects a missing ID, a cyclic prerequisite or a missing URL
+  (one test each, plus duplicate IDs, unknown references, bad quiz answers, http URLs); the compiler outputs
+  JSON with Markdown rendered and raw HTML disabled. 14 pytest tests.
+- [x] IndexedDB learner store with an export/import round trip (test), notes and progress; import keeps the
+  newer record and never duplicates. 11 Vitest tests.
+- [~] CI: lint, types, pytest, Vitest and the Playwright suite all pass locally, but the workflow
+  is only a proposal (`ci/lab-ci.yml`). Activating it needs `.github/workflows/`, which is outside this folder,
+  so it needs approval. **No deployment yet** (decision D2). The Atlas site is unchanged.
+- [~] Accessibility: axe finds no serious or critical violations on the Dashboard, a lesson page and
+  My Progress in all three reading modes (Playwright). A Lighthouse score was not measured; axe is the
+  check used instead. Three reading modes are available.
+
+**M2: Learning paths and curriculum engine**, M (+ content)
+- [ ] Paths → stages → items, with one lesson shared by two paths shown once and its progress counted in
+  both (test).
+- [ ] 4 MVP paths with stages; diagnostics for each (≥ 12 questions + 3 coding tasks).
+- [ ] The Dashboard "Continue" button always points to the next unfinished, unlocked item (tests for 5
+  scenarios).
+- [ ] The Atlas importer maps the 126 topics into a review file; nothing is published without review.
+
+**M3: Video library and lesson experience**, M (+ content)
+- [ ] Every Tier 1 resource in `RESOURCE_CATALOGUE.md` has all the metadata fields, `last_verified_at`, and
+  a passing link check.
+- [ ] Playlists are expanded into ordered videos that match YouTube's order on the verification date
+  (checked for the CampusX 100 Days of ML playlist: 134 items).
+- [ ] The lesson page renders all 12 parts; parts marked "not applicable" are hidden.
+- [ ] CS Fundamentals: 3 subjects, each with a playlist and original notes for every topic in §5 of the
+  brief.
+- [ ] The weekly link checker opens an issue for broken links.
+
+**M4: Practice engine and assessments**, L (+ content)
+- [ ] Quiz engine: multiple choice and multi-select, explanations, separate conceptual scores.
+- [ ] At least 40 problems across the 13 patterns, each with visible and hidden tests.
+- [ ] Revision list with 3/7/21-day intervals; practice sheets.
+- [ ] Submissions history per problem.
+
+**M5a: Browser coding environment**, M
+- [ ] Monaco editor; Run and Check; the worker restarts after a timeout (test: `while True: pass` stops
+  within 6 s and the next run works).
+- [ ] CSP blocks network calls from exercise code (Playwright test); packages come only from our bundle.
+- [ ] The Pyodide runtime loads only on exercise pages; time to first run < 4 s on broadband.
+
+**M5b: Server execution (only if D6 approves)**, L
+- [ ] The full isolation test plan (`CODE_EXECUTION_SECURITY.md` §4) passes in CI.
+- [ ] It is not reachable from the internet until a security review of the test results is signed off.
+
+**M6: AI tutor (and the backend)**, L
+- [ ] FastAPI service deployed; auth (D4); sync of learner data with conflict listing; data export and
+  delete endpoints.
+- [ ] The tutor answers with citations to lesson/resource IDs; hint levels 1–3; budget cap enforced (test
+  with a fake adapter).
+- [ ] A tutor eval of 30 questions with expected references passes ≥ 80% before launch.
+- [ ] Prompt-injection tests: a resource page and a code comment containing instructions do not change
+  the tutor's tools or reveal its system prompt.
+
+**M7: Progress and skill assessment**, M
+- [ ] Skill evidence comes from quizzes, problems and projects; the My Progress page shows weak skills and
+  due revision.
+- [ ] Stage gates use the pass rules.
+
+**M8: Projects and capstones**, M (+ content)
+- [ ] At least 8 project briefs (one per category in §4 of the brief) with milestones and rubrics;
+  self-assessment; repo link; optional tutor review.
+
+**M9: Security verification and deployment**, M
+- [ ] Threat model reviewed against the build; dependency audit clean; CSP and security headers verified;
+  backups and a tested restore; incident and cost-alert runbook.
+
+## 3. MVP
+M1 + M2 + M3 + M4 + M5a: static, $0/month. See `PRODUCT_REQUIREMENTS.md` §5.
+
+## 4. Order and dependencies
+```mermaid
+flowchart LR
+  M0 --> M1 --> M2 --> M3 --> M4 --> M5a --> M6 --> M7 --> M8 --> M9
+  M2 -.content writing in parallel.-> M3 & M4 & M8
+  M5a -.only if D6.-> M5b --> M9
+```
+
+## 5. Cost assumptions [A — verify provider prices at the time]
+| Item | M1–M5 | M6+ |
+|---|---|---|
+| Static hosting | $0 (GitHub Pages on a **public** repo; Pages on a private repo needs a paid plan) | $0 |
+| Backend container | — | $0–7/month |
+| Postgres | — | $0 on a free tier (limits: storage, inactivity pausing; check the plan) |
+| AI tutor | — | $1–45/month depending on model (`AI_TUTOR_DESIGN.md` §5) |
+| Server execution host | — | $5–20/month, only if D6 |
+
+## 6. Technical risks
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| Content writing takes far longer than the code | High | High | MVP covers 4 paths; reuse Atlas content; lessons can link to strong resources instead of re-explaining |
+| Resource links break or become paid | High | Medium | Weekly checker; store IDs; alternatives per lesson |
+| Pyodide limits (packages, speed) | Medium | Medium | Pick exercises that fit; mode B as a later option |
+| Scope creep into a full LMS | Medium | High | Out-of-scope list; every new feature maps to a requirement ID |
+| Tutor cost or quality | Medium | Medium | Budget cap; eval set; cheaper model for hints |
+| Public repo exposes personal data | Medium | High | Learner data never in Git; CI guard; decide on `study/` (D7) |
+| Generator sources lost (the existing site) | Medium | High | Move into the repo (open question Q2) |
+| Sandbox escape (mode B) | Low if tested | Critical | gVisor/Firecracker, separate host, test plan, not public until it passes |
+
+## 7. Open decisions requiring approval
+| ID | Decision | Recommendation |
+|---|---|---|
+| D1 | Product name and relationship to Engineer's Atlas | "Mahek's Engineering Lab" as the new app; Atlas stays live and unchanged; revisit merging after the MVP |
+| D2 | Where the app lives and deploys | Code in `Mahek Engineering/app/`; deploy to its own Pages path or a separate repo so Atlas is never overwritten |
+| D3 | Architecture option | **B** |
+| D4 | Backend host, database, auth (needed by M6) | Supabase (Postgres + Auth) + one small FastAPI container; decide at M5 |
+| D5 | Tutor model and monthly budget; D5b embeddings provider (only if needed) | Start with Sonnet 5.5 or Haiku 5.5 for hints, cap $10/month; no embeddings at first |
+| D6 | Server-side execution in the first release? | **No.** Revisit after M5a |
+| D7 | `study/` personal journal in a public repo | Move to a private repo, or keep out of the Lab entirely |
+| D8 | MVP paths | Python Backend, AI Engineer, DSA & Interview, Software Engineering Fundamentals |
+| D9 | Content language mix | English lessons; Hindi (CampusX, Chai aur Code) and English resources side by side |

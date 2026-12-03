@@ -1,0 +1,82 @@
+// Shapes of the JSON compiled by tools/labcontent. Keep in sync with tools/labcontent/compile.py.
+
+export interface Track { id: string; title: string; topics: string[] }
+export interface CsSubject extends Track { resources: string[] }
+export interface Provider { id: string; name: string; url: string; kind: string }
+
+export type FreeStatus = 'free' | 'free_account' | 'free_audit' | 'freemium' | 'paid';
+
+export interface Resource {
+  id: string;
+  title: string;
+  provider: string;
+  type: 'playlist' | 'video' | 'doc' | 'course' | 'book' | 'lab' | 'repo';
+  url: string;
+  subject: string;
+  difficulty: string;
+  language: 'en' | 'hi';
+  free_status: FreeStatus;
+  prerequisites?: string[];
+  item_count?: number;
+  last_verified: string;
+}
+
+export interface Chapter { id: string; title: string; lessons: string[] }
+export interface Course { id: string; title: string; track: string; level?: string; summary: string; chapters: Chapter[] }
+
+export interface StageItem { type: 'lesson' | 'course' | 'chapter'; ref: string }
+export interface Stage { id: string; title: string; planned?: boolean; items?: StageItem[] }
+export interface LearningPath { id: string; title: string; summary?: string; stages: Stage[] }
+
+export interface LessonSummary {
+  id: string;
+  title: string;
+  type: string;
+  track: string;
+  topics: string[];
+  est_min?: number;
+  prerequisites: string[];
+  course: string;
+  chapter: string;
+}
+
+export interface Catalog {
+  schema_version: number;
+  tracks: Track[];
+  cs_subjects: CsSubject[];
+  providers: Provider[];
+  resources: Resource[];
+  courses: Course[];
+  paths: LearningPath[];
+  lessons: LessonSummary[];
+}
+
+export interface QuizQuestion {
+  id: string; stem: string; options: string[]; answer: number; explanation?: string;
+  // Compiled from Markdown at build time with raw HTML disabled (tools/labcontent/compile.py).
+  stem_html: string; options_html: string[]; explanation_html?: string;
+}
+export interface LessonReference { resource: string; role?: string; note?: string }
+
+export interface Lesson extends Omit<LessonSummary, 'course' | 'chapter'> {
+  objectives: string[];
+  real_world?: string;
+  references?: LessonReference[];
+  walkthrough?: string;
+  guided_exercise?: string;
+  independent_exercise?: string;
+  quiz?: QuizQuestion[];
+  assignment?: string;
+  completion: string;
+  review_by?: string;
+  explanation_html: string;
+  // Inline Markdown compiled at build time with raw HTML disabled.
+  objectives_html: string[];
+  real_world_html?: string;
+  guided_exercise_html?: string;
+  independent_exercise_html?: string;
+  assignment_html?: string;
+  completion_html?: string;
+}
+
+export interface SearchDoc { id: string; kind: 'lesson' | 'resource' | 'topic' | 'path'; title: string; text: string; href: string }

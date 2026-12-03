@@ -1,0 +1,24 @@
+id: path.python-backend-engineer
+title: Python Backend Engineer
+summary: From advanced Python to a deployed, tested and observable FastAPI backend.
+stages:
+  - id: stage.pbe.advanced-python
+    title: Advanced Python
+    items:
+      - {type: lesson, ref: lesson.python.async.coroutines-and-the-loop}
+      - {type: lesson, ref: lesson.python.async.running-tasks-concurrently}
+  - id: stage.pbe.fastapi-rest
+    title: FastAPI and REST
+    planned: true
+  - id: stage.pbe.postgres
+    title: PostgreSQL and data
+    planned: true
+  - id: stage.pbe.auth-testing-jobs
+    title: Auth, testing and background jobs
+    planned: true
+  - id: stage.pbe.deploy-observe
+    title: Deploy and observe
+    planned: true
+  - id: stage.pbe.capstone
+    title: Capstone API
+    planned: true
