@@ -1,0 +1,26 @@
+# CS Fundamentals: original notes written for the Lab. Edit the lesson files in content/lessons/ directly.
+id: course.cs.networks
+title: Computer Networks
+track: networks
+level: beginner
+summary: Original notes on every Computer Networks topic, each paired with free video lectures.
+chapters:
+- id: chapter.cs.networks.1
+  title: Layers and addressing
+  lessons:
+  - lesson.cs.networks.osi-model
+  - lesson.cs.networks.tcp-ip-model
+  - lesson.cs.networks.ip-addressing
+  - lesson.cs.networks.subnetting
+- id: chapter.cs.networks.2
+  title: Transport and naming
+  lessons:
+  - lesson.cs.networks.tcp-and-udp
+  - lesson.cs.networks.dns
+- id: chapter.cs.networks.3
+  title: The web stack
+  lessons:
+  - lesson.cs.networks.http-and-https
+  - lesson.cs.networks.tls
+  - lesson.cs.networks.proxies
+  - lesson.cs.networks.load-balancers

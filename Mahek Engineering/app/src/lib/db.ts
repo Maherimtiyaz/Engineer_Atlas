@@ -12,6 +12,7 @@ export interface NoteRow { id: string; lessonId?: string; title: string; body: s
 export interface SavedRow { resourceId: string; createdAt: string }
 export interface QuizAttemptRow { id?: number; lessonId: string; answers: number[]; score: number; createdAt: string }
 export interface MetaRow { key: string; value: string }
+export interface VideoProgressRow { key: string; resourceId: string; position: number; videoId: string; watchedAt: string }
 export interface EnrollmentRow { pathId: string; startedAt: string; updatedAt: string }
 export interface AssessmentAttemptRow {
   id?: number;
@@ -31,6 +32,7 @@ export class LabDB extends Dexie {
   meta!: Table<MetaRow, string>;
   enrollments!: Table<EnrollmentRow, string>;
   assessmentAttempts!: Table<AssessmentAttemptRow, number>;
+  videoProgress!: Table<VideoProgressRow, string>;
 
   constructor(name = 'mahek-lab') {
     super(name);
@@ -46,6 +48,8 @@ export class LabDB extends Dexie {
       enrollments: 'pathId, startedAt',
       assessmentAttempts: '++id, assessmentId, pathId, createdAt',
     });
+    // v3 (M3): which videos of a playlist the learner has watched.
+    this.version(3).stores({ videoProgress: 'key, resourceId, watchedAt' });
   }
 }
 
@@ -72,6 +76,18 @@ export async function doneLessonIds(d: LabDB): Promise<Set<string>> {
 export async function skippedLessonIds(d: LabDB): Promise<Set<string>> {
   const rows = await d.progress.where('status').equals('skipped_known').toArray();
   return new Set(rows.map((r) => r.lessonId));
+}
+
+export const videoKey = (resourceId: string, position: number) => `${resourceId}#${position}`;
+
+export async function toggleVideoWatched(d: LabDB, resourceId: string, position: number, videoId: string): Promise<boolean> {
+  const key = videoKey(resourceId, position);
+  if (await d.videoProgress.get(key)) {
+    await d.videoProgress.delete(key);
+    return false;
+  }
+  await d.videoProgress.put({ key, resourceId, position, videoId, watchedAt: now() });
+  return true;
 }
 
 /** Enrol in a path (idempotent) and make it the current path. */
@@ -125,7 +141,7 @@ export async function toggleSaved(d: LabDB, resourceId: string): Promise<boolean
 // ---- Export / import ---------------------------------------------------------------------------
 
 export const EXPORT_FORMAT = 'mahek-lab-export';
-export const EXPORT_SCHEMA = 2; // v1 files (M1) are still accepted
+export const EXPORT_SCHEMA = 3; // v1 (M1) and v2 (M2) files are still accepted
 
 export interface ExportFile {
   format: typeof EXPORT_FORMAT;
@@ -133,24 +149,24 @@ export interface ExportFile {
   exportedAt: string;
   data: {
     progress: ProgressRow[]; notes: NoteRow[]; saved: SavedRow[]; quizAttempts: QuizAttemptRow[]; meta: MetaRow[];
-    enrollments?: EnrollmentRow[]; assessmentAttempts?: AssessmentAttemptRow[];
+    enrollments?: EnrollmentRow[]; assessmentAttempts?: AssessmentAttemptRow[]; videoProgress?: VideoProgressRow[];
   };
 }
 
 export async function exportAll(d: LabDB): Promise<ExportFile> {
-  const [progress, notes, saved, quizAttempts, meta, enrollments, assessmentAttempts] = await Promise.all([
+  const [progress, notes, saved, quizAttempts, meta, enrollments, assessmentAttempts, videoProgress] = await Promise.all([
     d.progress.toArray(), d.notes.toArray(), d.saved.toArray(), d.quizAttempts.toArray(), d.meta.toArray(),
-    d.enrollments.toArray(), d.assessmentAttempts.toArray(),
+    d.enrollments.toArray(), d.assessmentAttempts.toArray(), d.videoProgress.toArray(),
   ]);
   return {
     format: EXPORT_FORMAT, schemaVersion: EXPORT_SCHEMA, exportedAt: now(),
-    data: { progress, notes, saved, quizAttempts, meta, enrollments, assessmentAttempts },
+    data: { progress, notes, saved, quizAttempts, meta, enrollments, assessmentAttempts, videoProgress },
   };
 }
 
 export interface ImportResult {
   progress: number; notes: number; saved: number; quizAttempts: number; enrollments: number; assessmentAttempts: number;
-  skippedOlder: number;
+  videos: number; skippedOlder: number;
 }
 
 /**
@@ -163,10 +179,14 @@ export async function importAll(d: LabDB, input: unknown): Promise<ImportResult>
     throw new Error('This file is not a Mahek Lab export.');
   }
   if (file.schemaVersion > EXPORT_SCHEMA) throw new Error('This export comes from a newer version of the app.');
-  const { progress = [], notes = [], saved = [], quizAttempts = [], meta = [], enrollments = [], assessmentAttempts = [] } = file.data;
-  const result: ImportResult = { progress: 0, notes: 0, saved: 0, quizAttempts: 0, enrollments: 0, assessmentAttempts: 0, skippedOlder: 0 };
+  const { progress = [], notes = [], saved = [], quizAttempts = [], meta = [], enrollments = [], assessmentAttempts = [],
+    videoProgress = [] } = file.data;
+  const result: ImportResult = {
+    progress: 0, notes: 0, saved: 0, quizAttempts: 0, enrollments: 0, assessmentAttempts: 0, videos: 0, skippedOlder: 0,
+  };
 
-  await d.transaction('rw', [d.progress, d.notes, d.saved, d.quizAttempts, d.meta, d.enrollments, d.assessmentAttempts], async () => {
+  await d.transaction('rw', [d.progress, d.notes, d.saved, d.quizAttempts, d.meta, d.enrollments, d.assessmentAttempts,
+    d.videoProgress], async () => {
     for (const row of progress) {
       const cur = await d.progress.get(row.lessonId);
       if (cur && cur.updatedAt >= row.updatedAt) { result.skippedOlder++; continue; }
@@ -200,6 +220,9 @@ export async function importAll(d: LabDB, input: unknown): Promise<ImportResult>
       const rest = { ...row };
       delete rest.id;
       await d.assessmentAttempts.add(rest); result.assessmentAttempts++;
+    }
+    for (const row of videoProgress) {
+      if (!(await d.videoProgress.get(row.key))) { await d.videoProgress.put(row); result.videos++; }
     }
   });
   return result;

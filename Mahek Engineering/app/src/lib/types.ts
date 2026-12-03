@@ -1,7 +1,7 @@
 // Shapes of the JSON compiled by tools/labcontent. Keep in sync with tools/labcontent/compile.py.
 
 export interface Track { id: string; title: string; topics: string[] }
-export interface CsSubject extends Track { resources: string[] }
+export interface CsSubject extends Track { resources: string[]; course?: string }
 export interface Provider { id: string; name: string; url: string; kind: string }
 
 export type FreeStatus = 'free' | 'free_account' | 'free_audit' | 'freemium' | 'paid';
@@ -19,7 +19,15 @@ export interface Resource {
   prerequisites?: string[];
   item_count?: number;
   last_verified: string;
+  free_confirmed: boolean;
+  access_caveats?: string;
+  quality_note: string;
+  link_status?: 'ok' | 'broken' | 'blocked' | 'error' | 'owner_mismatch' | 'unchecked';
+  items_fetched?: string;
 }
+
+export interface PlaylistItem { position: number; video_id: string; title: string; available: boolean }
+export interface Playlist { resource: string; playlist_id: string; fetched: string; item_count: number; items: PlaylistItem[] }
 
 export interface Chapter { id: string; title: string; lessons: string[] }
 export interface Course { id: string; title: string; track: string; level?: string; summary: string; chapters: Chapter[] }
@@ -84,6 +92,11 @@ export interface Lesson extends Omit<LessonSummary, 'course' | 'chapter'> {
   assignment?: string;
   completion: string;
   review_by?: string;
+  visual?: string;
+  visual_alt?: string;
+  visual_caption?: string;
+  visual_caption_html?: string;
+  not_applicable?: string[];
   explanation_html: string;
   // Inline Markdown compiled at build time with raw HTML disabled.
   objectives_html: string[];

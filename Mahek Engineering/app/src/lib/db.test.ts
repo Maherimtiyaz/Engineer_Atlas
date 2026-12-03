@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it } from 'vitest';
 import Dexie from 'dexie';
-import { LabDB, doneLessonIds, enroll, exportAll, importAll, latestAttempt, saveLessonNote, setLessonStatus, skipLessons, skippedLessonIds, toggleSaved } from './db';
+import { LabDB, doneLessonIds, enroll, toggleVideoWatched, exportAll, importAll, latestAttempt, saveLessonNote, setLessonStatus, skipLessons, skippedLessonIds, toggleSaved } from './db';
 
 let n = 0;
 const dbs: LabDB[] = [];
@@ -38,13 +38,14 @@ describe('learner store', () => {
     await src.quizAttempts.add({ lessonId: 'lesson.a', answers: [1, 1], score: 100, createdAt: '2026-12-02T10:00:00.000Z' });
     await src.meta.put({ key: 'currentPath', value: 'path.p' });
     await enroll(src, 'path.p');
+    await toggleVideoWatched(src, 'yt-x', 3, 'vid3');
     await src.assessmentAttempts.add({ assessmentId: 'd', pathId: 'path.p', answers: { q1: 0 }, coding: { c1: 'solved' },
       stageResults: [{ stageId: 's', correct: 2, total: 2, score: 1, verdict: 'known', missed: [] }], createdAt: '2026-12-03T09:00:00.000Z' });
 
     const file = JSON.parse(JSON.stringify(await exportAll(src)));
     const dst = fresh();
     const res = await importAll(dst, file);
-    expect(res).toMatchObject({ progress: 1, notes: 1, saved: 1, quizAttempts: 1, enrollments: 1, assessmentAttempts: 1 });
+    expect(res).toMatchObject({ progress: 1, notes: 1, saved: 1, quizAttempts: 1, enrollments: 1, assessmentAttempts: 1, videos: 1 });
 
     const again = await exportAll(dst);
     expect(again.data.progress).toEqual(file.data.progress);
@@ -54,6 +55,7 @@ describe('learner store', () => {
     expect(withoutId(again.data.quizAttempts)).toEqual(withoutId(file.data.quizAttempts));
     expect(again.data.meta).toEqual(file.data.meta);
     expect(again.data.enrollments).toEqual(file.data.enrollments);
+    expect(again.data.videoProgress).toEqual(file.data.videoProgress);
     expect(withoutId(again.data.assessmentAttempts ?? [])).toEqual(withoutId(file.data.assessmentAttempts));
   });
 
@@ -118,6 +120,14 @@ describe('learner store', () => {
       await d.assessmentAttempts.add({ assessmentId: 'd', pathId: 'path.p', answers: {}, coding: {}, stageResults: [], createdAt });
     }
     expect((await latestAttempt(d, 'path.p'))?.createdAt).toBe('2026-12-03T00:00:00.000Z');
+  });
+
+  it('toggles a watched video on and off', async () => {
+    const d = fresh();
+    expect(await toggleVideoWatched(d, 'yt-x', 1, 'v1')).toBe(true);
+    expect(await d.videoProgress.count()).toBe(1);
+    expect(await toggleVideoWatched(d, 'yt-x', 1, 'v1')).toBe(false);
+    expect(await d.videoProgress.count()).toBe(0);
   });
 
   it('rejects files that are not Lab exports', async () => {

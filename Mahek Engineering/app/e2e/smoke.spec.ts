@@ -19,6 +19,8 @@ const ROUTES: Array<[string, RegExp]> = [
   ['/lessons/lesson.python.async.coroutines-and-the-loop', /Coroutines and the event loop/],
   ['/paths/path.ai-engineer-with-python', /AI Engineer with Python/],
   ['/paths/path.dsa-and-interview-preparation/diagnostic', /DSA and Interview Preparation - diagnostic/],
+  ['/videos/yt-campusx-100-days-ml', /100 Days of Machine Learning/],
+  ['/lessons/lesson.cs.networks.subnetting', /Subnetting and CIDR/],
 ];
 
 function trackErrors(page: Page): string[] {
@@ -39,7 +41,8 @@ for (const [route, heading] of ROUTES) {
 
 for (const mode of ['light', 'paper', 'night'] as const) {
   for (const route of ['/', '/lessons/lesson.python.async.coroutines-and-the-loop', '/progress',
-    '/paths/path.python-backend-engineer/diagnostic', '/paths/path.ai-engineer-with-python']) {
+    '/paths/path.python-backend-engineer/diagnostic', '/paths/path.ai-engineer-with-python', '/cs', '/videos',
+    '/lessons/lesson.cs.dbms.isolation-levels']) {
     test(`no serious accessibility violations: ${route} (${mode})`, async ({ page }) => {
       await page.goto('./#/');
       await page.getByLabel('Reading mode').selectOption(mode);
@@ -100,7 +103,8 @@ test('search finds a lesson by a word in its body', async ({ page }) => {
 
 test('saving a resource shows it on the Saved page', async ({ page }) => {
   await page.goto('./#/videos');
-  await page.getByRole('button', { name: 'Save' }).first().click();
+  const row = page.getByRole('listitem').filter({ has: page.getByRole('link', { name: '100 Days of Machine Learning', exact: true }) });
+  await row.getByRole('button', { name: 'Save' }).click();
   await page.goto('./#/saved');
   await expect(page.getByRole('link', { name: '100 Days of Machine Learning' })).toBeVisible();
 });
@@ -169,4 +173,64 @@ test('first visit offers the paths; choosing one starts its diagnostic', async (
   await card.getByRole('link', { name: 'Start with the diagnostic' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'DSA and Interview Preparation - diagnostic' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Dynamic programming' })).toBeVisible();
+});
+
+test('a CS note shows the 12-part template in order and hides not-applicable parts', async ({ page }) => {
+  await page.goto('./#/lessons/lesson.cs.networks.subnetting');
+  await expect(page.getByRole('heading', { level: 2, name: '12. Finish' })).toBeVisible();
+  const headings = await page.getByRole('heading', { level: 2 }).allTextContents();
+  const numbered = headings.filter((h) => /^\d+\./.test(h));
+  // This note has a walkthrough and an independent exercise, but no guided exercise or assignment.
+  expect(numbered).toEqual([
+    '1. You will be able to', '2. Before you start', '3. Explanation', '4. Where this matters', '5. Picture it',
+    '6. Watch or read', '7. Code walkthrough', '9. Independent exercise', '10. Quiz', '12. Finish',
+  ]);
+  await expect(page.getByRole('img', { name: /24 network bits and 8 host bits/ })).toBeVisible();
+});
+
+test('CS Fundamentals lists all 28 notes by subject and tracks completion', async ({ page }) => {
+  await page.goto('./#/cs');
+  await expect(page.getByText('0 of 10 notes complete')).toHaveCount(2);   // networks and DBMS
+  await expect(page.getByText('0 of 8 notes complete')).toBeVisible();     // operating systems
+  await page.getByRole('link', { name: 'DNS', exact: true }).click();
+  await page.getByRole('button', { name: 'Mark lesson as done' }).click();
+  await page.goto('./#/cs');
+  await expect(page.getByText('1 of 10 notes complete')).toBeVisible();
+});
+
+test('a playlist that is not imported yet explains why and links to YouTube', async ({ page }) => {
+  await page.goto('./#/videos/yt-campusx-mcp');
+  await expect(page.getByText('The video list has not been imported yet.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open the playlist on YouTube' })).toHaveAttribute(
+    'href', 'https://www.youtube.com/playlist?list=PLKnIA16_Rmva_oZ9F4ayUu9qcWgF7Fyc0');
+});
+
+test('an imported playlist lists videos in order and remembers what was watched', async ({ page }) => {
+  // Sample response standing in for a playlist fetched with the official API (the shape the tool writes).
+  await page.route('**/data/playlists/yt-campusx-mcp.json', (route) => route.fulfill({ json: {
+    resource: 'yt-campusx-mcp', playlist_id: 'PLKnIA16_Rmva_oZ9F4ayUu9qcWgF7Fyc0', fetched: '2026-12-03', item_count: 3,
+    items: [
+      { position: 1, video_id: 'aaa', title: 'Sample video one', available: true },
+      { position: 2, video_id: 'bbb', title: 'Private video', available: false },
+      { position: 3, video_id: 'ccc', title: 'Sample video three', available: true },
+    ] } }));
+  await page.goto('./#/videos/yt-campusx-mcp');
+  await expect(page.getByText('0 of 3 watched')).toBeVisible();
+  await expect(page.getByText('Private video (unavailable)')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Sample video three' })).toHaveAttribute(
+    'href', 'https://www.youtube.com/watch?v=ccc&list=PLKnIA16_Rmva_oZ9F4ayUu9qcWgF7Fyc0');
+  await page.getByLabel('Watched: Sample video one').check();
+  await expect(page.getByText('1 of 3 watched')).toBeVisible();
+  // The tick is saved to IndexedDB right after the click; reload until the stored value is read back.
+  await expect(async () => {
+    await page.reload();
+    await expect(page.getByLabel('Watched: Sample video one')).toBeChecked({ timeout: 1000 });
+  }).toPass({ timeout: 10_000 });
+});
+
+test('resources show quality notes and unconfirmed free status', async ({ page }) => {
+  await page.goto('./#/topics/ai-engineering');
+  const row = page.getByRole('listitem').filter({ has: page.getByRole('link', { name: 'LangChain Academy' }) });
+  await expect(row).toContainText('Free status taken from the research report');
+  await expect(row).toContainText('(to confirm)');
 });

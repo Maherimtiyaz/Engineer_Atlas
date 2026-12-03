@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { useLearner } from '../lib/learner';
 import type { Catalog, Resource } from '../lib/types';
 
@@ -56,14 +57,18 @@ export function ResourceRow({ resource, catalog, note }: { resource: Resource; c
         <a href={resource.url} target="_blank" rel="noopener noreferrer" className="font-medium">
           {resource.title}
         </a>
+        {resource.type === 'playlist' && <> · <Link to={`/videos/${resource.id}`} className="text-sm">videos in order</Link></>}
         <span className="text-muted"> · {provider?.name ?? resource.provider}</span>
         {note && <p className="text-sm text-muted">{note}</p>}
+        <p className="text-sm text-muted">{resource.quality_note}</p>
+        {resource.access_caveats && <p className="text-sm text-muted">Note: {resource.access_caveats}</p>}
         <div className="mt-1 flex flex-wrap gap-1.5">
           <Pill>{resource.type}{resource.item_count ? ` · ${resource.item_count} videos` : ''}</Pill>
           <Pill>{resource.language === 'hi' ? 'Hindi' : 'English'}</Pill>
           <Pill>{resource.difficulty}</Pill>
-          <Pill>{FREE_LABEL[resource.free_status]}</Pill>
-          <Pill>verified {resource.last_verified}</Pill>
+          <Pill>{FREE_LABEL[resource.free_status]}{resource.free_confirmed ? '' : ' (to confirm)'}</Pill>
+          <Pill>link checked {resource.last_verified}</Pill>
+          {resource.link_status && !['ok', 'unchecked'].includes(resource.link_status) && <Pill>link: {resource.link_status}</Pill>}
         </div>
       </div>
       <button

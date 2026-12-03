@@ -40,6 +40,25 @@ def _md_to_html(text: str | None) -> str:
     return _md.render(text or "")
 
 
+def _resources_with_status(c: Content) -> list[dict[str, Any]]:
+    """Attach the latest link-check result; a newer successful check moves last_verified forward."""
+    out = []
+    for r in c.resources:
+        r = dict(r)
+        st = c.link_status.get(r["id"]) or {}
+        r["link_status"] = st.get("status", "unchecked")
+        pl = c.playlists.get(r["id"])
+        if pl:
+            r["item_count"] = pl.get("item_count")
+            r["items_fetched"] = pl.get("fetched")
+        verified = st.get("verified")
+        previous = r.get("last_verified")
+        if isinstance(verified, date) and (not isinstance(previous, date) or verified > previous):
+            r["last_verified"] = verified
+        out.append(r)
+    return out
+
+
 def build_catalog(c: Content) -> dict[str, Any]:
     lesson_location: dict[str, dict[str, str]] = {}
     courses = []
@@ -66,7 +85,7 @@ def build_catalog(c: Content) -> dict[str, Any]:
         "tracks": c.tracks,
         "cs_subjects": c.cs_subjects,
         "providers": c.providers,
-        "resources": c.resources,
+        "resources": _resources_with_status(c),
         "courses": courses,
         "paths": c.paths,
         "lessons": lessons,
@@ -82,7 +101,7 @@ def _inline(text: Any) -> str:
     return _md.renderInline(str(text or ""))
 
 
-INLINE_FIELDS = ("real_world", "guided_exercise", "independent_exercise", "assignment", "completion")
+INLINE_FIELDS = ("real_world", "guided_exercise", "independent_exercise", "assignment", "completion", "visual_caption")
 
 
 def build_lesson(le: dict[str, Any]) -> dict[str, Any]:
@@ -143,6 +162,7 @@ def compile_content(c: Content, out: Path | str) -> dict[str, int]:
         shutil.rmtree(out)
     (out / "lessons").mkdir(parents=True)
     (out / "assessments").mkdir()
+    (out / "playlists").mkdir()
 
     def write(path: Path, data: Any) -> None:
         path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -152,6 +172,8 @@ def compile_content(c: Content, out: Path | str) -> dict[str, int]:
         write(out / "lessons" / f"{le['id']}.json", build_lesson(le))
     for a in c.assessments:
         write(out / "assessments" / f"{a['id']}.json", build_assessment(a))
+    for rid, pl in c.playlists.items():
+        write(out / "playlists" / f"{rid}.json", _clean(pl))
     search = build_search(c)
     write(out / "search.json", search)
     return {"lessons": len(c.lessons), "resources": len(c.resources), "paths": len(c.paths),

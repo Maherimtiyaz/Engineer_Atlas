@@ -64,4 +64,5 @@ D1 working name "Mahek's Engineering Lab", a new app beside Engineer's Atlas · 
 | Q7 | Keep plain JavaScript for the frontend, or adopt TypeScript or a framework once the interactive features start? | Technology choice |
 | Q8 | Should the daily-drop bot and the morning-plan session keep pushing straight to `main`, or open pull requests? | CI and review process |
 | Q10 | 13 Atlas topics have no Lab area: 3 security topics (OWASP Top 10, secrets and supply chain, threat modelling → the AI Security Engineer path?), 5 go-to-market topics (out of scope?), 5 deep-systems topics (reference only?). Note: authn/authz were mapped to Backend. | M3 content review |
+| Q11 | A **YouTube Data API v3 key** is needed to expand playlists into ordered videos (M3). It is free from Google Cloud Console (APIs & Services → YouTube Data API v3 → Credentials). It can be saved as a secret in this session's environment, or set as `YOUTUBE_API_KEY` where the tool runs. | M3 playlist expansion |
 | Q9 | What is `Mahek Engineering/` ultimately for: planning documents only, a new application, or the future home of the platform? (See S2.) | Folder structure |

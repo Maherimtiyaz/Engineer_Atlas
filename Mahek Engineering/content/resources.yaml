@@ -1,129 +1,1290 @@
-# Verified 2026-12-02 (see docs/RESOURCE_CATALOGUE.md). Links and metadata only; no course content.
-# free_status values: free | free_account | free_audit | freemium | paid
+# Tier 1 resources (docs/RESOURCE_CATALOGUE.md). Links and metadata only; no course content is copied.
+# free_status: free | free_account | free_audit | freemium | paid
+# free_confirmed: true when a person confirmed the free status on the provider's own page; false means it comes
+#   from the research report and must be confirmed (the app shows a note). last_verified: the URL resolved and,
+#   for YouTube playlists, the official oEmbed endpoint returned the expected owner.
 providers:
-  - {id: campusx, name: CampusX, url: "https://www.youtube.com/@campusx-official", kind: channel}
-  - {id: chaiaurcode, name: Chai aur Code, url: "https://www.youtube.com/@chaiaurcode", kind: channel}
-  - {id: neso, name: Neso Academy, url: "https://www.youtube.com/@nesoacademy", kind: channel}
-  - {id: corey, name: Corey Schafer, url: "https://www.youtube.com/@coreyms", kind: channel}
-  - {id: python-docs, name: Python Software Foundation, url: "https://docs.python.org/3/", kind: docs}
-  - {id: wisc, name: "Remzi and Andrea Arpaci-Dusseau (OSTEP)", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/", kind: university}
-  - {id: postgresql, name: PostgreSQL Global Development Group, url: "https://www.postgresql.org/", kind: docs}
-
+- id: campusx
+  name: CampusX
+  url: https://www.youtube.com/@campusx-official
+  kind: channel
+- id: chaiaurcode
+  name: Chai aur Code
+  url: https://www.youtube.com/@chaiaurcode
+  kind: channel
+- id: neso
+  name: Neso Academy
+  url: https://www.youtube.com/@nesoacademy
+  kind: channel
+- id: corey
+  name: Corey Schafer
+  url: https://www.youtube.com/@coreyms
+  kind: channel
+- id: 3b1b
+  name: 3Blue1Brown
+  url: https://www.youtube.com/@3blue1brown
+  kind: channel
+- id: gauravsen
+  name: Gaurav Sen
+  url: https://www.youtube.com/@gkcs
+  kind: channel
+- id: python-docs
+  name: Python Software Foundation
+  url: https://docs.python.org/3/
+  kind: docs
+- id: wisc
+  name: Remzi and Andrea Arpaci-Dusseau (OSTEP)
+  url: https://pages.cs.wisc.edu/~remzi/OSTEP/
+  kind: university
+- id: postgresql
+  name: PostgreSQL Global Development Group
+  url: https://www.postgresql.org/
+  kind: docs
+- id: mit
+  name: MIT OpenCourseWare / MIT CSAIL
+  url: https://ocw.mit.edu/
+  kind: university
+- id: harvard
+  name: Harvard CS50
+  url: https://cs50.harvard.edu/
+  kind: university
+- id: google
+  name: Google for Developers
+  url: https://developers.google.com/
+  kind: platform
+- id: sweigart
+  name: Al Sweigart
+  url: https://automatetheboringstuff.com/
+  kind: book
+- id: pytest
+  name: pytest
+  url: https://docs.pytest.org/
+  kind: docs
+- id: fastapi
+  name: FastAPI
+  url: https://fastapi.tiangolo.com/
+  kind: docs
+- id: sqlalchemy
+  name: SQLAlchemy
+  url: https://www.sqlalchemy.org/
+  kind: docs
+- id: grinberg
+  name: Miguel Grinberg
+  url: https://blog.miguelgrinberg.com/
+  kind: channel
+- id: redis
+  name: Redis
+  url: https://redis.io/
+  kind: docs
+- id: sklearn
+  name: scikit-learn
+  url: https://scikit-learn.org/
+  kind: docs
+- id: kaggle
+  name: Kaggle
+  url: https://www.kaggle.com/learn
+  kind: platform
+- id: numpy
+  name: NumPy
+  url: https://numpy.org/
+  kind: docs
+- id: pandas
+  name: pandas
+  url: https://pandas.pydata.org/
+  kind: docs
+- id: khan
+  name: Khan Academy
+  url: https://www.khanacademy.org/
+  kind: platform
+- id: fastai
+  name: fast.ai
+  url: https://course.fast.ai/
+  kind: platform
+- id: huggingface
+  name: Hugging Face
+  url: https://huggingface.co/learn
+  kind: platform
+- id: langchain
+  name: LangChain
+  url: https://docs.langchain.com/
+  kind: docs
+- id: openai
+  name: OpenAI
+  url: https://github.com/openai/openai-cookbook
+  kind: docs
+- id: fsdl
+  name: Full Stack Deep Learning
+  url: https://fullstackdeeplearning.com/
+  kind: platform
+- id: portswigger
+  name: PortSwigger
+  url: https://portswigger.net/web-security
+  kind: platform
+- id: owasp
+  name: OWASP Foundation
+  url: https://owasp.org/
+  kind: docs
+- id: snyk
+  name: Snyk Learn
+  url: https://learn.snyk.io/
+  kind: platform
+- id: overthewire
+  name: OverTheWire
+  url: https://overthewire.org/
+  kind: platform
+- id: zap
+  name: ZAP
+  url: https://www.zaproxy.org/
+  kind: platform
+- id: linuxfoundation
+  name: The Linux Foundation
+  url: https://training.linuxfoundation.org/
+  kind: platform
+- id: shotts
+  name: William Shotts
+  url: https://linuxcommand.org/
+  kind: book
+- id: git
+  name: Git project
+  url: https://git-scm.com/
+  kind: docs
+- id: github
+  name: GitHub
+  url: https://docs.github.com/
+  kind: docs
+- id: docker
+  name: Docker
+  url: https://docs.docker.com/
+  kind: docs
+- id: k8s
+  name: Kubernetes
+  url: https://kubernetes.io/
+  kind: docs
+- id: prometheus
+  name: Prometheus
+  url: https://prometheus.io/
+  kind: docs
+- id: roadmapsh
+  name: roadmap.sh
+  url: https://roadmap.sh/
+  kind: platform
+- id: pg4e
+  name: Charles Severance (PG4E)
+  url: https://www.pg4e.com/
+  kind: university
+- id: sqlzoo
+  name: SQLZoo
+  url: https://sqlzoo.net/
+  kind: platform
+- id: neetcode
+  name: NeetCode
+  url: https://neetcode.io/
+  kind: platform
+- id: takeuforward
+  name: takeUforward
+  url: https://takeuforward.org/
+  kind: platform
+- id: visualgo
+  name: VisuAlgo
+  url: https://visualgo.net/en
+  kind: platform
+- id: exercism
+  name: Exercism
+  url: https://exercism.org/
+  kind: platform
+- id: refactoringguru
+  name: Refactoring.Guru
+  url: https://refactoring.guru/
+  kind: docs
+- id: donnemartin
+  name: Donne Martin (System Design Primer)
+  url: https://github.com/donnemartin/system-design-primer
+  kind: repo
+- id: highscalability
+  name: High Scalability
+  url: https://highscalability.com/
+  kind: channel
 resources:
-  - id: yt-campusx-100-days-ml
-    title: 100 Days of Machine Learning
-    provider: campusx
-    type: playlist
-    url: "https://www.youtube.com/playlist?list=PLKnIA16_Rmvbr7zKYQuBfsVkjoLcJgxHH"
-    subject: ai-ml
-    difficulty: beginner
-    language: hi
-    free_status: free
-    prerequisites: [Python foundations]
-    item_count: 134
-    last_verified: 2026-12-02
-  - id: yt-campusx-langgraph
-    title: Agentic AI using LangGraph
-    provider: campusx
-    type: playlist
-    url: "https://www.youtube.com/playlist?list=PLKnIA16_RmvYsvB8qkUQuJmJNuiCUJFPL"
-    subject: ai-engineering
-    difficulty: intermediate
-    language: hi
-    free_status: free
-    prerequisites: [LLM fundamentals, Tool calling]
-    item_count: 28
-    last_verified: 2026-12-02
-  - id: yt-campusx-mcp
-    title: Model Context Protocol
-    provider: campusx
-    type: playlist
-    url: "https://www.youtube.com/playlist?list=PLKnIA16_Rmva_oZ9F4ayUu9qcWgF7Fyc0"
-    subject: ai-engineering
-    difficulty: intermediate
-    language: hi
-    free_status: free
-    prerequisites: [Tool calling]
-    item_count: 8
-    last_verified: 2026-12-02
-  - id: yt-chai-computer-network
-    title: Chai aur Computer Network
-    provider: chaiaurcode
-    type: playlist
-    url: "https://www.youtube.com/playlist?list=PLd1s-PEC5Pio"
-    subject: networks
-    difficulty: beginner
-    language: hi
-    free_status: free
-    item_count: 49
-    last_verified: 2026-12-02
-  - id: yt-neso-computer-networks
-    title: Computer Networks
-    provider: neso
-    type: playlist
-    url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgMCUAG0XRw78UA8qnv6jEx"
-    subject: networks
-    difficulty: beginner
-    language: en
-    free_status: free
-    last_verified: 2026-12-02
-  - id: yt-neso-operating-system
-    title: Operating System
-    provider: neso
-    type: playlist
-    url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O"
-    subject: os
-    difficulty: beginner
-    language: en
-    free_status: free
-    last_verified: 2026-12-02
-  - id: yt-neso-dbms
-    title: Database Management Systems
-    provider: neso
-    type: playlist
-    url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRi_CUQ-FXxgzKQ1dwr_ZJWZ"
-    subject: dbms
-    difficulty: beginner
-    language: en
-    free_status: free
-    last_verified: 2026-12-02
-  - id: yt-corey-python-oop
-    title: Python OOP Tutorials - Working with Classes
-    provider: corey
-    type: playlist
-    url: "https://www.youtube.com/playlist?list=PL-osiE80TeTsqhIuOqKhwlXsIBIdSeYtc"
-    subject: python
-    difficulty: intermediate
-    language: en
-    free_status: free
-    last_verified: 2026-12-02
-  - id: python-asyncio-docs
-    title: "asyncio — Asynchronous I/O"
-    provider: python-docs
-    type: doc
-    url: "https://docs.python.org/3/library/asyncio.html"
-    subject: python
-    difficulty: intermediate
-    language: en
-    free_status: free
-    last_verified: 2026-12-02
-  - id: ostep-book
-    title: "Operating Systems: Three Easy Pieces"
-    provider: wisc
-    type: book
-    url: "https://pages.cs.wisc.edu/~remzi/OSTEP/"
-    subject: os
-    difficulty: intermediate
-    language: en
-    free_status: free
-    last_verified: 2026-12-02
-  - id: postgresql-tutorial
-    title: PostgreSQL Tutorial
-    provider: postgresql
-    type: doc
-    url: "https://www.postgresql.org/docs/current/tutorial.html"
-    subject: dbms
-    difficulty: beginner
-    language: en
-    free_status: free
-    last_verified: 2026-12-02
+- id: yt-campusx-100-days-python
+  title: 100 Days of Python Programming
+  provider: campusx
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLKnIA16_Rmvb1RYR-iTA_hzckhdONtSW4
+  subject: python
+  difficulty: beginner
+  language: hi
+  free_status: free
+  free_confirmed: true
+  quality_note: Day-by-day Python from basics; useful to fill gaps found by a diagnostic.
+  last_verified: 2026-12-02
+- id: yt-campusx-numpy
+  title: Numpy
+  provider: campusx
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLKnIA16_Rmvb-ToL3RQ_bwxG4_ND-0-DT
+  subject: ai-ml
+  difficulty: beginner
+  language: hi
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Python foundations
+  quality_note: NumPy arrays, broadcasting and vectorised operations.
+  last_verified: 2026-12-02
+- id: yt-campusx-pandas
+  title: Pandas
+  provider: campusx
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLKnIA16_RmvbR85fgbfVRKOiMokUKVupy
+  subject: ai-ml
+  difficulty: beginner
+  language: hi
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Python foundations
+  quality_note: DataFrames, cleaning, grouping and joining data.
+  last_verified: 2026-12-02
+- id: yt-campusx-statistics-ml
+  title: Statistics for Machine Learning
+  provider: campusx
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLKnIA16_RmvbVrE0eZO2bCaFln6jaNq-1
+  subject: ai-ml
+  difficulty: beginner
+  language: hi
+  free_status: free
+  free_confirmed: true
+  quality_note: Descriptive and inferential statistics with ML in mind.
+  last_verified: 2026-12-02
+- id: yt-campusx-maths-ml
+  title: Maths for Machine Learning
+  provider: campusx
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLKnIA16_RmvbYFaaeLY28cWeqV-3vADST
+  subject: ai-ml
+  difficulty: beginner
+  language: hi
+  free_status: free
+  free_confirmed: true
+  quality_note: The linear algebra and calculus ML relies on.
+  last_verified: 2026-12-02
+- id: yt-campusx-100-days-ml
+  title: 100 Days of Machine Learning
+  provider: campusx
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLKnIA16_Rmvbr7zKYQuBfsVkjoLcJgxHH
+  subject: ai-ml
+  difficulty: beginner
+  language: hi
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Python foundations
+  - Pandas
+  quality_note: Long, sequential ML course from EDA to algorithms and evaluation.
+  last_verified: 2026-12-02
+  item_count: 134
+- id: yt-campusx-100-days-dl
+  title: 100 Days of Deep Learning
+  provider: campusx
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLKnIA16_RmvYuZauWaPlRTC54KxSNLtNn
+  subject: ai-ml
+  difficulty: intermediate
+  language: hi
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Supervised learning
+  quality_note: Neural networks, CNNs, RNNs and the road to Transformers.
+  last_verified: 2026-12-02
+  item_count: 84
+- id: yt-campusx-pytorch
+  title: Practical Deep Learning using PyTorch
+  provider: campusx
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLKnIA16_Rmvboy8bmDCjwNHgTaYH2puK7
+  subject: ai-ml
+  difficulty: intermediate
+  language: hi
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Neural networks
+  quality_note: Hands-on PyTorch training loops and models.
+  last_verified: 2026-12-02
+- id: yt-campusx-nlp
+  title: Natural Language Processing (NLP)
+  provider: campusx
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLKnIA16_RmvZo7fp5kkIth6nRTeQQsjfX
+  subject: ai-ml
+  difficulty: intermediate
+  language: hi
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Supervised learning
+  quality_note: Text preprocessing, representations and classic NLP models.
+  last_verified: 2026-12-02
+- id: yt-campusx-langchain
+  title: Generative AI using LangChain
+  provider: campusx
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0
+  subject: ai-engineering
+  difficulty: intermediate
+  language: hi
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - LLM fundamentals
+  quality_note: LangChain models, prompts, chains, retrievers and RAG.
+  last_verified: 2026-12-02
+- id: yt-campusx-rag
+  title: RAG Playlist
+  provider: campusx
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLKnIA16_Rmva0dRLWEHLznSHKbFD_RJfX
+  subject: ai-engineering
+  difficulty: intermediate
+  language: hi
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Embeddings
+  quality_note: Retrieval-augmented generation in practice.
+  last_verified: 2026-12-02
+- id: yt-campusx-langgraph
+  title: Agentic AI using LangGraph
+  provider: campusx
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLKnIA16_RmvYsvB8qkUQuJmJNuiCUJFPL
+  subject: ai-engineering
+  difficulty: intermediate
+  language: hi
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - LLM fundamentals
+  - Tool calling
+  quality_note: Stateful agent graphs with LangGraph.
+  last_verified: 2026-12-02
+  item_count: 28
+- id: yt-campusx-mcp
+  title: Model Context Protocol
+  provider: campusx
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLKnIA16_Rmva_oZ9F4ayUu9qcWgF7Fyc0
+  subject: ai-engineering
+  difficulty: intermediate
+  language: hi
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Tool calling
+  quality_note: Building and using MCP servers.
+  last_verified: 2026-12-02
+  item_count: 8
+- id: yt-campusx-llm-evaluation
+  title: LLM Evaluation
+  provider: campusx
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLEneLIDJFpcA
+  subject: ai-engineering
+  difficulty: intermediate
+  language: hi
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - LLM fundamentals
+  quality_note: Evaluating LLM applications.
+  last_verified: 2026-12-02
+- id: yt-campusx-fastapi-ml
+  title: FastAPI for Machine Learning
+  provider: campusx
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLKnIA16_RmvZ41tjbKB2ZnwchfniNsMuQ
+  subject: backend
+  difficulty: intermediate
+  language: hi
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Python foundations
+  quality_note: Serving ML models behind FastAPI endpoints.
+  last_verified: 2026-12-02
+- id: yt-campusx-sql-ds
+  title: SQL for Data Science
+  provider: campusx
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLKnIA16_RmvYun1_5r9Fb4eQigioPB7yn
+  subject: databases
+  difficulty: beginner
+  language: hi
+  free_status: free
+  free_confirmed: true
+  quality_note: SQL queries for analysis.
+  last_verified: 2026-12-02
+- id: yt-chai-computer-network
+  title: Chai aur Computer Network
+  provider: chaiaurcode
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLd1s-PEC5Pio
+  subject: networks
+  difficulty: beginner
+  language: hi
+  free_status: free
+  free_confirmed: true
+  quality_note: Networking from the OSI model to web protocols, in Hindi.
+  last_verified: 2026-12-02
+  item_count: 49
+- id: yt-chai-python
+  title: Chai aur Python
+  provider: chaiaurcode
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLu71SKxNbfoBsMugTFALhdLlZ5VOqCg2s
+  subject: python
+  difficulty: beginner
+  language: hi
+  free_status: free
+  free_confirmed: true
+  quality_note: Python fundamentals in Hindi.
+  last_verified: 2026-12-02
+- id: yt-chai-devops
+  title: Chai aur DevOps
+  provider: chaiaurcode
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLH3yeO5oHHuU
+  subject: devops
+  difficulty: beginner
+  language: hi
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Linux
+  quality_note: DevOps tools and practices in Hindi.
+  last_verified: 2026-12-02
+- id: yt-chai-dsa
+  title: Chai aur DSA in Hindi
+  provider: chaiaurcode
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLu71SKxNbfoAMcPw8uJXxjeLwYQV8MkpQ
+  subject: dsa
+  difficulty: beginner
+  language: hi
+  free_status: free
+  free_confirmed: true
+  quality_note: Data structures and algorithms in Hindi.
+  last_verified: 2026-12-02
+- id: yt-chai-system-design
+  title: Chai aur system design
+  provider: chaiaurcode
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLu71SKxNbfoAUp_BWxZMAft2n81WDMIID
+  subject: system-design
+  difficulty: intermediate
+  language: hi
+  free_status: free
+  free_confirmed: true
+  quality_note: System design concepts in Hindi.
+  last_verified: 2026-12-02
+- id: yt-neso-computer-networks
+  title: Computer Networks
+  provider: neso
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLBlnK6fEyqRgMCUAG0XRw78UA8qnv6jEx
+  subject: networks
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Short, diagram-led lectures on every layer.
+  last_verified: 2026-12-02
+- id: yt-neso-operating-system
+  title: Operating System
+  provider: neso
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O
+  subject: os
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Processes, scheduling, synchronisation, memory and files.
+  last_verified: 2026-12-02
+- id: yt-neso-dbms
+  title: Database Management Systems
+  provider: neso
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLBlnK6fEyqRi_CUQ-FXxgzKQ1dwr_ZJWZ
+  subject: dbms
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: ER modelling, SQL, normalisation and transactions.
+  last_verified: 2026-12-02
+- id: yt-corey-python-oop
+  title: Python OOP Tutorials - Working with Classes
+  provider: corey
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PL-osiE80TeTsqhIuOqKhwlXsIBIdSeYtc
+  subject: python
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Python foundations
+  quality_note: Clear, short videos on classes, inheritance and dunder methods.
+  last_verified: 2026-12-02
+- id: yt-3b1b-linear-algebra
+  title: Essence of linear algebra
+  provider: 3b1b
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab
+  subject: ai-ml
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Geometric intuition for vectors, matrices and transformations.
+  last_verified: 2026-12-02
+- id: yt-3b1b-calculus
+  title: Essence of calculus
+  provider: 3b1b
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr
+  subject: ai-ml
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Derivatives and integrals visually; the basis of gradients.
+  last_verified: 2026-12-02
+- id: yt-gauravsen-system-design
+  title: System Design Playlist
+  provider: gauravsen
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLMCXHnjXnTnvo6alSjVkgxV-VH6EPyvoX
+  subject: system-design
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Classic system design topics and case studies.
+  last_verified: 2026-12-02
+- id: yt-gauravsen-lld
+  title: Low Level Design
+  provider: gauravsen
+  type: playlist
+  url: https://www.youtube.com/playlist?list=PLMCXHnjXnTnvQVh7WsgZ8SurU1O2v_UM7
+  subject: lld
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - OOP
+  quality_note: Object modelling and design exercises.
+  last_verified: 2026-12-02
+- id: python-tutorial
+  title: The Python Tutorial
+  provider: python-docs
+  type: doc
+  url: https://docs.python.org/3/tutorial/
+  subject: python
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: The official tutorial; the reference to return to.
+  last_verified: 2026-12-02
+- id: python-asyncio-docs
+  title: asyncio — Asynchronous I/O
+  provider: python-docs
+  type: doc
+  url: https://docs.python.org/3/library/asyncio.html
+  subject: python
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Python foundations
+  quality_note: Official asyncio documentation.
+  last_verified: 2026-12-02
+- id: pep-484
+  title: PEP 484 – Type Hints
+  provider: python-docs
+  type: doc
+  url: https://peps.python.org/pep-0484/
+  subject: python
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: The design of Python type hints.
+  last_verified: 2026-12-02
+- id: google-python-class
+  title: Google's Python Class
+  provider: google
+  type: course
+  url: https://developers.google.com/edu/python
+  subject: python
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Compact written lessons and exercises for people who already program. Videos are older.
+  last_verified: 2026-12-02
+- id: mit-6-0001
+  title: MIT 6.0001 Introduction to CS and Programming in Python (Fall 2016)
+  provider: mit
+  type: course
+  url: https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/
+  subject: python
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Lectures, notes and problem sets.
+  last_verified: 2026-12-02
+- id: cs50p
+  title: CS50's Introduction to Programming with Python
+  provider: harvard
+  type: course
+  url: https://cs50.harvard.edu/python/
+  subject: python
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Lectures and problem sets with automatic checks.
+  last_verified: 2026-12-02
+- id: automate-boring-stuff
+  title: Automate the Boring Stuff with Python
+  provider: sweigart
+  type: book
+  url: https://automatetheboringstuff.com/
+  subject: python
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Practical scripting projects; free to read online.
+  last_verified: 2026-12-02
+- id: pytest-docs
+  title: pytest documentation
+  provider: pytest
+  type: doc
+  url: https://docs.pytest.org/en/stable/
+  subject: python
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Python foundations
+  quality_note: Fixtures, parametrize and plugins.
+  last_verified: 2026-12-02
+- id: fastapi-tutorial
+  title: FastAPI Tutorial - User Guide
+  provider: fastapi
+  type: doc
+  url: https://fastapi.tiangolo.com/tutorial/
+  subject: backend
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Python foundations
+  - Type hints
+  quality_note: Step-by-step official guide, from first endpoint to security and testing.
+  last_verified: 2026-12-02
+- id: sqlalchemy-tutorial
+  title: SQLAlchemy Unified Tutorial (2.0)
+  provider: sqlalchemy
+  type: doc
+  url: https://docs.sqlalchemy.org/en/20/tutorial/
+  subject: databases
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - SQL
+  quality_note: Core and ORM in the 2.0 style.
+  last_verified: 2026-12-02
+- id: flask-mega-tutorial
+  title: The Flask Mega-Tutorial
+  provider: grinberg
+  type: course
+  url: https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-i-hello-world
+  subject: backend
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: A long, practical web-app tutorial; concepts transfer to FastAPI.
+  last_verified: 2026-12-02
+- id: redis-learn
+  title: Redis for developers
+  provider: redis
+  type: doc
+  url: https://redis.io/dev/
+  subject: databases
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Official learning hub for Redis data types and patterns.
+  last_verified: 2026-12-02
+- id: google-mlcc
+  title: Machine Learning Crash Course
+  provider: google
+  type: course
+  url: https://developers.google.com/machine-learning/crash-course
+  subject: ai-ml
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Interactive modules with visualisations and exercises.
+  last_verified: 2026-12-02
+- id: sklearn-getting-started
+  title: 'scikit-learn: Getting Started'
+  provider: sklearn
+  type: doc
+  url: https://scikit-learn.org/stable/getting_started.html
+  subject: ai-ml
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - NumPy
+  quality_note: Estimators, pipelines and model evaluation.
+  last_verified: 2026-12-02
+- id: kaggle-intro-ml
+  title: 'Kaggle Learn: Intro to Machine Learning'
+  provider: kaggle
+  type: course
+  url: https://www.kaggle.com/learn/intro-to-machine-learning
+  subject: ai-ml
+  difficulty: beginner
+  language: en
+  free_status: free_account
+  free_confirmed: false
+  access_caveats: Sign-in needed for the exercises.
+  prerequisites:
+  - Python foundations
+  quality_note: Short notebook course; needs a Kaggle sign-in for exercises.
+  last_verified: 2026-12-02
+- id: kaggle-pandas
+  title: 'Kaggle Learn: Pandas'
+  provider: kaggle
+  type: course
+  url: https://www.kaggle.com/learn/pandas
+  subject: ai-ml
+  difficulty: beginner
+  language: en
+  free_status: free_account
+  free_confirmed: false
+  access_caveats: Sign-in needed for the exercises.
+  prerequisites:
+  - Python foundations
+  quality_note: Hands-on pandas exercises in notebooks.
+  last_verified: 2026-12-02
+- id: numpy-beginners
+  title: 'NumPy: the absolute basics for beginners'
+  provider: numpy
+  type: doc
+  url: https://numpy.org/doc/stable/user/absolute_beginners.html
+  subject: ai-ml
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Python foundations
+  quality_note: Official introduction to arrays.
+  last_verified: 2026-12-02
+- id: pandas-getting-started
+  title: 'pandas: Getting started'
+  provider: pandas
+  type: doc
+  url: https://pandas.pydata.org/docs/getting_started/index.html
+  subject: ai-ml
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Python foundations
+  quality_note: Official tutorials for DataFrames.
+  last_verified: 2026-12-02
+- id: khan-statistics
+  title: Statistics and probability
+  provider: khan
+  type: course
+  url: https://www.khanacademy.org/math/statistics-probability
+  subject: ai-ml
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Structured lessons with practice questions.
+  last_verified: 2026-12-02
+- id: fastai-course
+  title: Practical Deep Learning for Coders
+  provider: fastai
+  type: course
+  url: https://course.fast.ai/
+  subject: ai-ml
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Python foundations
+  quality_note: Top-down, code-first deep learning.
+  last_verified: 2026-12-02
+- id: hf-llm-course
+  title: Hugging Face LLM Course
+  provider: huggingface
+  type: course
+  url: https://huggingface.co/learn/llm-course/chapter1/1
+  subject: ai-engineering
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: false
+  prerequisites:
+  - Python foundations
+  quality_note: Transformers, tokenizers, fine-tuning and the Hub.
+  last_verified: 2026-12-02
+- id: langchain-docs
+  title: LangChain documentation
+  provider: langchain
+  type: doc
+  url: https://docs.langchain.com/
+  subject: ai-engineering
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - LLM fundamentals
+  quality_note: Official docs for LangChain and LangGraph.
+  last_verified: 2026-12-02
+- id: langchain-academy
+  title: LangChain Academy
+  provider: langchain
+  type: course
+  url: https://academy.langchain.com/
+  subject: ai-engineering
+  difficulty: intermediate
+  language: en
+  free_status: free_account
+  free_confirmed: false
+  access_caveats: Free status taken from the research report; confirm on the site.
+  prerequisites:
+  - LLM fundamentals
+  quality_note: Courses by the LangChain team, including LangGraph.
+  last_verified: 2026-12-02
+- id: openai-cookbook
+  title: OpenAI Cookbook
+  provider: openai
+  type: repo
+  url: https://github.com/openai/openai-cookbook
+  subject: ai-engineering
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Worked examples of API patterns; ideas transfer across providers.
+  last_verified: 2026-12-02
+- id: fsdl-2022
+  title: Full Stack Deep Learning 2022
+  provider: fsdl
+  type: course
+  url: https://fullstackdeeplearning.com/course/2022/
+  subject: ai-engineering
+  difficulty: advanced
+  language: en
+  free_status: free
+  free_confirmed: false
+  prerequisites:
+  - Deep learning
+  quality_note: Lectures and labs on building and running ML systems.
+  last_verified: 2026-12-02
+- id: portswigger-academy
+  title: Web Security Academy
+  provider: portswigger
+  type: lab
+  url: https://portswigger.net/web-security
+  subject: backend
+  difficulty: intermediate
+  language: en
+  free_status: free_account
+  free_confirmed: false
+  access_caveats: Free account needed to track lab progress.
+  prerequisites:
+  - HTTP and HTTPS
+  quality_note: Free interactive labs for every major web vulnerability.
+  last_verified: 2026-12-02
+- id: portswigger-llm-attacks
+  title: Web LLM attacks
+  provider: portswigger
+  type: lab
+  url: https://portswigger.net/web-security/llm-attacks
+  subject: ai-engineering
+  difficulty: intermediate
+  language: en
+  free_status: free_account
+  free_confirmed: false
+  access_caveats: Free account needed to track lab progress.
+  prerequisites:
+  - Tool calling
+  quality_note: Labs on prompt injection and insecure LLM integrations.
+  last_verified: 2026-12-02
+- id: owasp-juice-shop
+  title: OWASP Juice Shop
+  provider: owasp
+  type: lab
+  url: https://owasp.org/projects/juice-shop
+  subject: backend
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Open-source, deliberately insecure web app for practice.
+  last_verified: 2026-12-02
+- id: owasp-top-ten
+  title: OWASP Top 10
+  provider: owasp
+  type: doc
+  url: https://owasp.org/projects/top-ten
+  subject: backend
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: The standard list of web application risks.
+  last_verified: 2026-12-02
+- id: owasp-cheat-sheets
+  title: OWASP Cheat Sheet Series
+  provider: owasp
+  type: doc
+  url: https://cheatsheetseries.owasp.org/
+  subject: backend
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: 'Concise guidance per topic: auth, sessions, input handling and more.'
+  last_verified: 2026-12-02
+- id: owasp-llm-top-10
+  title: OWASP Top 10 for LLM Applications
+  provider: owasp
+  type: doc
+  url: https://genai.owasp.org/llm-top-10/
+  subject: ai-engineering
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: 'Risks specific to LLM apps: prompt injection, data leakage, excessive agency.'
+  last_verified: 2026-12-02
+- id: snyk-prompt-injection
+  title: Prompt injection (Snyk Learn)
+  provider: snyk
+  type: course
+  url: https://learn.snyk.io/lesson/prompt-injection/
+  subject: ai-engineering
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: false
+  quality_note: Short interactive lesson on direct and indirect prompt injection.
+  last_verified: 2026-12-02
+- id: otw-bandit
+  title: 'OverTheWire: Bandit'
+  provider: overthewire
+  type: lab
+  url: https://overthewire.org/wargames/bandit/
+  subject: devops
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Command-line wargame for Linux basics over SSH.
+  last_verified: 2026-12-02
+- id: missing-semester
+  title: The Missing Semester of Your CS Education
+  provider: mit
+  type: course
+  url: https://missing.csail.mit.edu/
+  subject: devops
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Shell, editors, Git, debugging and other everyday tools.
+  last_verified: 2026-12-02
+- id: lfs101
+  title: Introduction to Linux (LFS101)
+  provider: linuxfoundation
+  type: course
+  url: https://training.linuxfoundation.org/training/introduction-to-linux/
+  subject: devops
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: false
+  quality_note: Comprehensive free Linux course.
+  last_verified: 2026-12-02
+- id: tlcl
+  title: The Linux Command Line (book)
+  provider: shotts
+  type: book
+  url: https://linuxcommand.org/tlcl.php
+  subject: devops
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: A complete, free book on the shell.
+  last_verified: 2026-12-02
+- id: pro-git
+  title: Pro Git
+  provider: git
+  type: book
+  url: https://git-scm.com/book/en/v2
+  subject: devops
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: The official Git book.
+  last_verified: 2026-12-02
+- id: github-skills
+  title: GitHub Skills
+  provider: github
+  type: lab
+  url: https://skills.github.com/
+  subject: devops
+  difficulty: beginner
+  language: en
+  free_status: free_account
+  free_confirmed: true
+  access_caveats: GitHub account needed.
+  quality_note: Interactive courses run inside your own GitHub repositories (replaces GitHub Learning Lab).
+  last_verified: 2026-12-02
+- id: github-actions-docs
+  title: GitHub Actions documentation
+  provider: github
+  type: doc
+  url: https://docs.github.com/en/actions
+  subject: devops
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Git and GitHub
+  quality_note: Workflows, runners and CI/CD recipes.
+  last_verified: 2026-12-02
+- id: docker-learn
+  title: 'Docker: Get started'
+  provider: docker
+  type: doc
+  url: https://docs.docker.com/learn/
+  subject: devops
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Linux
+  quality_note: Official introduction to images and containers.
+  last_verified: 2026-12-02
+- id: k8s-basics
+  title: Kubernetes Basics
+  provider: k8s
+  type: doc
+  url: https://kubernetes.io/docs/tutorials/kubernetes-basics/
+  subject: devops
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  prerequisites:
+  - Containers
+  quality_note: Official interactive tutorial.
+  last_verified: 2026-12-02
+- id: prometheus-overview
+  title: 'Prometheus: Overview'
+  provider: prometheus
+  type: doc
+  url: https://prometheus.io/docs/introduction/overview/
+  subject: devops
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Metrics and monitoring concepts.
+  last_verified: 2026-12-02
+- id: roadmap-sh
+  title: roadmap.sh
+  provider: roadmapsh
+  type: doc
+  url: https://roadmap.sh/
+  subject: devops
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Community roadmaps; useful to see what a role expects.
+  last_verified: 2026-12-02
+- id: pg4e-course
+  title: PostgreSQL for Everybody
+  provider: pg4e
+  type: course
+  url: https://www.pg4e.com/
+  subject: databases
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: false
+  quality_note: Free course with an online Postgres to practise on.
+  last_verified: 2026-12-02
+- id: postgresql-tutorial
+  title: PostgreSQL Tutorial
+  provider: postgresql
+  type: doc
+  url: https://www.postgresql.org/docs/current/tutorial.html
+  subject: dbms
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: 'The official tutorial: queries, joins, transactions.'
+  last_verified: 2026-12-02
+- id: sqlzoo-tutorial
+  title: SQLZoo
+  provider: sqlzoo
+  type: lab
+  url: https://sqlzoo.net/wiki/SQL_Tutorial
+  subject: databases
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Interactive SQL exercises in the browser.
+  last_verified: 2026-12-02
+- id: ostep-book
+  title: 'Operating Systems: Three Easy Pieces'
+  provider: wisc
+  type: book
+  url: https://pages.cs.wisc.edu/~remzi/OSTEP/
+  subject: os
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: 'Free OS textbook: virtualisation, concurrency, persistence.'
+  last_verified: 2026-12-02
+- id: neetcode-roadmap
+  title: NeetCode Roadmap
+  provider: neetcode
+  type: course
+  url: https://neetcode.io/roadmap
+  subject: dsa
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: false
+  access_caveats: Core roadmap free; some features are paid.
+  quality_note: Problems ordered by pattern, each with a video solution.
+  last_verified: 2026-12-02
+- id: takeuforward-guides
+  title: takeUforward
+  provider: takeuforward
+  type: course
+  url: https://takeuforward.org/
+  subject: dsa
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: false
+  quality_note: Pattern-wise articles and problem sheets.
+  last_verified: 2026-12-02
+- id: visualgo-animations
+  title: VisuAlgo
+  provider: visualgo
+  type: lab
+  url: https://visualgo.net/en
+  subject: dsa
+  difficulty: beginner
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Animations of data structures and algorithms.
+  last_verified: 2026-12-02
+- id: exercism-python
+  title: Exercism Python track
+  provider: exercism
+  type: lab
+  url: https://exercism.org/tracks/python
+  subject: python
+  difficulty: beginner
+  language: en
+  free_status: free_account
+  free_confirmed: true
+  access_caveats: Free account needed.
+  quality_note: Practice exercises with optional mentoring.
+  last_verified: 2026-12-02
+- id: refactoring-guru-python
+  title: Design Patterns in Python
+  provider: refactoringguru
+  type: doc
+  url: https://refactoring.guru/design-patterns/python
+  subject: lld
+  difficulty: intermediate
+  language: en
+  free_status: freemium
+  free_confirmed: true
+  access_caveats: The pattern catalogue is free; the book is paid.
+  prerequisites:
+  - OOP
+  quality_note: Clear pattern catalogue with Python examples. The site also sells a paid book.
+  last_verified: 2026-12-02
+- id: system-design-primer
+  title: The System Design Primer
+  provider: donnemartin
+  type: repo
+  url: https://github.com/donnemartin/system-design-primer
+  subject: system-design
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Community-maintained notes on large-scale design.
+  last_verified: 2026-12-02
+- id: high-scalability
+  title: High Scalability
+  provider: highscalability
+  type: doc
+  url: https://highscalability.com/
+  subject: system-design
+  difficulty: intermediate
+  language: en
+  free_status: free
+  free_confirmed: true
+  quality_note: Architecture case studies.
+  last_verified: 2026-12-02

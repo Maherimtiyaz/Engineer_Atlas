@@ -67,3 +67,23 @@ def test_validate_raises_with_all_errors(content_dir: Path) -> None:
     with pytest.raises(ValidationError) as info:
         validate(load_content(content_dir))
     assert info.value.errors
+
+
+def test_template_part_must_be_filled_or_marked_not_applicable(content_dir: Path) -> None:
+    f = content_dir / "lessons" / "lesson.a.md"
+    f.write_text(f.read_text().replace("not_applicable: [real_world, visual,", "not_applicable: [visual,"))
+    assert "lesson 'lesson.a': template part 'real_world' is missing (fill it or list it in not_applicable)" \
+        in errors_for(content_dir)
+
+
+def test_required_parts_cannot_be_marked_not_applicable(content_dir: Path) -> None:
+    f = content_dir / "lessons" / "lesson.a.md"
+    f.write_text(f.read_text().replace("not_applicable: [real_world,", "not_applicable: [objectives, real_world,"))
+    assert "lesson 'lesson.a': 'objectives' cannot be marked not_applicable" in errors_for(content_dir)
+
+
+def test_visual_needs_a_text_alternative(content_dir: Path) -> None:
+    f = content_dir / "lessons" / "lesson.a.md"
+    new = 'visual: "A -> B"\nnot_applicable: [real_world,'
+    f.write_text(f.read_text().replace("not_applicable: [real_world, visual,", new))
+    assert any("needs 'visual_alt'" in e for e in errors_for(content_dir))

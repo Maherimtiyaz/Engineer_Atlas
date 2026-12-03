@@ -24,6 +24,8 @@ resources:
     difficulty: beginner
     language: en
     free_status: free
+    free_confirmed: true
+    quality_note: Good
     last_verified: 2026-12-02
 """
 
@@ -64,6 +66,7 @@ def lesson(lid: str, prereqs: list[str] | None = None, extra: str = "") -> str:
         quiz:
           - {{id: q.{lid}, stem: "Q?", options: [a, b], answer: 1, explanation: "b"}}
         completion: "quiz >= 80%"
+        not_applicable: [real_world, visual, walkthrough, guided_exercise, independent_exercise, assignment]
         {extra}
         ---
         Body with <script>alert(1)</script> and **bold**.

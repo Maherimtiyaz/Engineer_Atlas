@@ -20,6 +20,10 @@ class Content:
     paths: list[dict[str, Any]] = field(default_factory=list)
     lessons: list[dict[str, Any]] = field(default_factory=list)
     assessments: list[dict[str, Any]] = field(default_factory=list)
+    # Expanded playlists (content/playlists/*.yaml), by resource id.
+    playlists: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # Results of the last link check (content/link-status.yaml), by resource id.
+    link_status: dict[str, dict[str, Any]] = field(default_factory=dict)
     # Problems found while reading files (bad YAML, missing front matter). Reported by validate().
     load_errors: list[str] = field(default_factory=list)
 
@@ -71,6 +75,16 @@ def load_content(root: Path | str) -> Content:
         data = _read_yaml(res_file, errors)
         c.providers = list(data.get("providers") or [])
         c.resources = list(data.get("resources") or [])
+
+    status_file = root / "link-status.yaml"
+    if status_file.exists():
+        c.link_status = dict(_read_yaml(status_file, errors) or {})
+
+    for f in sorted((root / "playlists").glob("*.yaml")):
+        data = _read_yaml(f, errors)
+        if data:
+            data["_file"] = f.name
+            c.playlists[str(data.get("resource"))] = data
 
     for f in sorted((root / "courses").glob("*.yaml")):
         data = _read_yaml(f, errors)

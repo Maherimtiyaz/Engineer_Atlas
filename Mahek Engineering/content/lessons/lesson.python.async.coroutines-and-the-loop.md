@@ -13,6 +13,20 @@ prerequisites: []
 real_world: >
   FastAPI, HTTPX and most AI SDKs are async. An endpoint that calls a model API and a database
   spends most of its time waiting; the event loop lets one process serve other requests during that wait.
+visual: |
+  one thread, one event loop
+
+    time ──────────────────────────────────────────────▶
+    loop   │ run A ┊ run B ┊ (idle) ┊ run A ┊ run B │
+    A      │ ███ await sleep(1) ┄┄┄┄┄┄┄┄┄ ███ done
+    B      │      ███ await sleep(1) ┄┄┄┄┄┄┄┄┄ ███ done
+
+  ███ = running Python code    ┄┄ = waiting (the loop runs something else)
+visual_alt: >
+  A timeline with one event loop. Coroutine A runs briefly, then awaits a sleep; the loop switches to
+  coroutine B, which also runs briefly and awaits. While both wait, the loop is idle. When each wait ends,
+  the loop resumes A, then B, and both finish.
+visual_caption: Only one coroutine runs at any moment; `await` is where the loop is allowed to switch.
 references:
   - {resource: python-asyncio-docs, role: primary, note: "Read 'Coroutines and Tasks'."}
 walkthrough: |

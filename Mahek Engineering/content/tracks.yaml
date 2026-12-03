@@ -34,14 +34,17 @@ tracks:
 # CS Fundamentals: the three subjects from the Phase 0 brief, §5.
 cs_subjects:
   - id: networks
+    course: course.cs.networks
     title: Computer Networks
     topics: [OSI model, TCP/IP, IP addressing, Subnetting, TCP and UDP, DNS, HTTP and HTTPS, TLS, Proxies, Load balancers]
     resources: [yt-chai-computer-network, yt-neso-computer-networks]
   - id: os
+    course: course.cs.os
     title: Operating Systems
     topics: [Processes, Threads, Scheduling, Memory management, Virtual memory, Deadlocks, Synchronization, File systems]
     resources: [yt-neso-operating-system, ostep-book]
   - id: dbms
+    course: course.cs.dbms
     title: DBMS
     topics: [Database fundamentals, Keys, Relationships, Normalization, SQL, Joins, Indexes, Transactions, ACID, Isolation levels]
     resources: [yt-neso-dbms, postgresql-tutorial]

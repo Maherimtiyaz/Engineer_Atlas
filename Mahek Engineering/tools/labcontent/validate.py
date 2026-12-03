@@ -18,6 +18,12 @@ ASSESSMENT_KINDS = {"diagnostic", "stage_gate", "mock"}
 DIAGNOSTIC_MIN_QUESTIONS = 12
 DIAGNOSTIC_MIN_CODING = 3
 LESSON_REQUIRED = ("id", "title", "type", "track", "objectives", "completion")
+# The 12-part lesson template (Phase 0 brief §8). Each part must be present, or named in `not_applicable`.
+# `prerequisites` may be an empty list; `explanation` is the Markdown body below the front matter.
+TEMPLATE_PARTS = ("objectives", "prerequisites", "explanation", "real_world", "visual", "references", "walkthrough",
+                  "guided_exercise", "independent_exercise", "quiz", "assignment", "completion")
+OPTIONAL_PARTS = {"visual", "walkthrough", "guided_exercise", "independent_exercise", "assignment", "quiz",
+                  "references", "real_world"}
 
 
 class ValidationError(Exception):
@@ -110,10 +116,34 @@ def collect_errors(c: Content) -> list[str]:
             errors.append(f"resource '{rid}': language must be one of {sorted(LANGUAGES)}")
         if not isinstance(r.get("last_verified"), date):
             errors.append(f"resource '{rid}': 'last_verified' must be a date (YYYY-MM-DD)")
+        if not isinstance(r.get("free_confirmed"), bool):
+            errors.append(f"resource '{rid}': 'free_confirmed' must be true or false")
+        if not r.get("quality_note"):
+            errors.append(f"resource '{rid}': missing 'quality_note' (why this resource is worth the time)")
+        if r.get("free_status") in {"free_account", "free_audit", "freemium"} and not r.get("access_caveats"):
+            errors.append(f"resource '{rid}': free_status '{r.get('free_status')}' needs 'access_caveats'")
         if r.get("subject") not in tracks | subjects:
             errors.append(f"resource '{rid}': subject '{r.get('subject')}' is not a track or CS subject")
 
+    for rid, pl in c.playlists.items():
+        res = next((r for r in c.resources if r.get("id") == rid), None)
+        where = pl.get("_file", rid)
+        if res is None or res.get("type") != "playlist":
+            errors.append(f"{where}: '{rid}' is not a playlist resource")
+            continue
+        items = pl.get("items") or []
+        positions = [it.get("position") for it in items]
+        if positions != list(range(1, len(items) + 1)):
+            errors.append(f"{where}: positions must run 1..{len(items)} in order")
+        vids = [it.get("video_id") for it in items]
+        if len(set(vids)) != len(vids):
+            errors.append(f"{where}: a video appears more than once")
+        if pl.get("item_count") != len(items):
+            errors.append(f"{where}: item_count {pl.get('item_count')} does not match {len(items)} items")
+
     for s in c.cs_subjects:
+        if s.get("course") and s["course"] not in set(course_ids):
+            errors.append(f"cs subject '{s.get('id')}': unknown course '{s['course']}'")
         for ref in s.get("resources") or []:
             if ref not in resources:
                 errors.append(f"cs subject '{s.get('id')}': unknown resource '{ref}'")
@@ -121,7 +151,7 @@ def collect_errors(c: Content) -> list[str]:
     # Lessons
     lesson_in_course: Counter[str] = Counter()
     for co in c.courses:
-        if co.get("track") not in tracks:
+        if co.get("track") not in tracks | subjects:
             errors.append(f"course '{co.get('id')}': unknown track '{co.get('track')}'")
         for ch in co.get("chapters") or []:
             if not ch.get("id"):
@@ -137,13 +167,29 @@ def collect_errors(c: Content) -> list[str]:
         for key in LESSON_REQUIRED:
             if not le.get(key):
                 errors.append(f"lesson '{lid}': missing required field '{key}'")
+        na = set(le.get("not_applicable") or [])
+        for bad in sorted(na - OPTIONAL_PARTS):
+            errors.append(f"lesson '{lid}': '{bad}' cannot be marked not_applicable")
+        for part in TEMPLATE_PARTS:
+            present = ("prerequisites" in le) if part == "prerequisites" else bool(
+                le.get("explanation_md") if part == "explanation" else le.get(part))
+            if present and part in na:
+                errors.append(f"lesson '{lid}': '{part}' is filled in but also marked not_applicable")
+            elif not present and part not in na:
+                errors.append(f"lesson '{lid}': template part '{part}' is missing "
+                              "(fill it or list it in not_applicable)")
+        if le.get("visual") and not le.get("visual_alt"):
+            errors.append(f"lesson '{lid}': a 'visual' needs 'visual_alt' (a text description for screen readers)")
         if le.get("type") and le.get("type") not in LESSON_TYPES:
             errors.append(f"lesson '{lid}': type must be one of {sorted(LESSON_TYPES)}")
-        if le.get("track") and le.get("track") not in tracks:
+        if le.get("track") and le.get("track") not in tracks | subjects:
             errors.append(f"lesson '{lid}': unknown track '{le.get('track')}'")
         if le.get("id") and lesson_in_course[le["id"]] != 1:
             errors.append(f"lesson '{lid}': must belong to exactly one course chapter "
                           f"(found {lesson_in_course[le['id']]})")
+        for topic in le.get("topics") or []:
+            if topic not in {t for tr in c.tracks + c.cs_subjects for t in tr.get("topics") or []}:
+                errors.append(f"lesson '{lid}': unknown topic '{topic}'")
         prereqs = [str(p) for p in le.get("prerequisites") or []]
         for p in prereqs:
             if p not in lessons:

@@ -1,0 +1,26 @@
+# CS Fundamentals: original notes written for the Lab. Edit the lesson files in content/lessons/ directly.
+id: course.cs.dbms
+title: DBMS
+track: dbms
+level: beginner
+summary: Original notes on every DBMS topic, each paired with free video lectures.
+chapters:
+- id: chapter.cs.dbms.1
+  title: Modelling data
+  lessons:
+  - lesson.cs.dbms.database-fundamentals
+  - lesson.cs.dbms.keys
+  - lesson.cs.dbms.relationships
+  - lesson.cs.dbms.normalization
+- id: chapter.cs.dbms.2
+  title: Querying
+  lessons:
+  - lesson.cs.dbms.sql
+  - lesson.cs.dbms.joins
+  - lesson.cs.dbms.indexes
+- id: chapter.cs.dbms.3
+  title: Transactions
+  lessons:
+  - lesson.cs.dbms.transactions
+  - lesson.cs.dbms.acid
+  - lesson.cs.dbms.isolation-levels

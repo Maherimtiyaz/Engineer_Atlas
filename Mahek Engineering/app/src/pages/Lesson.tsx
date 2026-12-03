@@ -137,16 +137,40 @@ export function LessonPage() {
         </Card>
       )}
 
-      <Section title="You will be able to">
+      {/* The 12-part template (docs/CURRICULUM_ARCHITECTURE.md §6), in order. Parts the lesson marks
+          not_applicable are absent from its data and are not shown. */}
+      <Section title="1. You will be able to">
         <ul className="list-disc pl-6">{l.objectives_html.map((o) => <li key={o}><Compiled html={o} /></li>)}</ul>
       </Section>
 
-      {l.real_world_html && <Section title="Where this matters"><Compiled as="p" html={l.real_world_html} /></Section>}
+      <Section title="2. Before you start">
+        {(l.prerequisites ?? []).length === 0 ? <p className="text-muted">No earlier lessons needed.</p> : (
+          <ul className="list-disc pl-6">
+            {l.prerequisites.map((p) => (
+              <li key={p}>
+                <Link to={`/lessons/${p}`}>{lessonById(c, p)?.title ?? p}</Link>
+                {completed.has(p) ? <span className="text-sm text-muted"> · complete</span> : <strong className="text-sm"> · do this first</strong>}
+              </li>
+            ))}
+          </ul>
+        )}
+      </Section>
 
-      <Section title="Explanation"><div className="prose max-w-3xl"><Compiled as="div" html={l.explanation_html} /></div></Section>
+      <Section title="3. Explanation"><div className="prose max-w-3xl"><Compiled as="div" html={l.explanation_html} /></div></Section>
+
+      {l.real_world_html && <Section title="4. Where this matters"><Compiled as="p" html={l.real_world_html} /></Section>}
+
+      {l.visual && (
+        <Section title="5. Picture it">
+          <figure>
+            <pre className="code" role="img" aria-label={l.visual_alt}>{l.visual}</pre>
+            {l.visual_caption_html && <figcaption className="mt-1 text-sm text-muted"><Compiled html={l.visual_caption_html} /></figcaption>}
+          </figure>
+        </Section>
+      )}
 
       {l.references && l.references.length > 0 && (
-        <Section title="Watch or read">
+        <Section title="6. Watch or read">
           <ul>
             {l.references.map((ref) => {
               const r = c.resources.find((x) => x.id === ref.resource);
@@ -156,15 +180,15 @@ export function LessonPage() {
         </Section>
       )}
 
-      {l.walkthrough && <Section title="Code walkthrough"><pre className="code"><code>{l.walkthrough}</code></pre></Section>}
-      {l.guided_exercise_html && <Section title="Guided exercise"><Compiled as="p" html={l.guided_exercise_html} /><p className="text-sm text-muted">The in-browser editor arrives in M5. Use your local Python for now.</p></Section>}
-      {l.independent_exercise_html && <Section title="Independent exercise"><Compiled as="p" html={l.independent_exercise_html} /></Section>}
-      {l.quiz && l.quiz.length > 0 && <Section title="Quiz"><Quiz lesson={l} /></Section>}
-      {l.assignment_html && <Section title="Practical assignment"><Compiled as="p" html={l.assignment_html} /></Section>}
+      {l.walkthrough && <Section title="7. Code walkthrough"><pre className="code"><code>{l.walkthrough}</code></pre></Section>}
+      {l.guided_exercise_html && <Section title="8. Guided exercise"><Compiled as="p" html={l.guided_exercise_html} /><p className="text-sm text-muted">The in-browser editor arrives in M5. Use your local Python for now.</p></Section>}
+      {l.independent_exercise_html && <Section title="9. Independent exercise"><Compiled as="p" html={l.independent_exercise_html} /></Section>}
+      {l.quiz && l.quiz.length > 0 && <Section title="10. Quiz"><Quiz lesson={l} /></Section>}
+      {l.assignment_html && <Section title="11. Practical assignment"><Compiled as="p" html={l.assignment_html} /></Section>}
 
       <Section title="My notes"><NoteBox lessonId={l.id} title={l.title} /></Section>
 
-      <Section title="Finish">
+      <Section title="12. Finish">
         <p className="text-muted">Done when: {l.completion_html ? <Compiled html={l.completion_html} /> : l.completion}</p>
         {isSkipped && (
           <p className="text-sm text-muted">You skipped this lesson because your diagnostic marked its stage as Known.

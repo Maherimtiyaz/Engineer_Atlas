@@ -1,0 +1,27 @@
+# CS Fundamentals: original notes written for the Lab. Edit the lesson files in content/lessons/ directly.
+id: course.cs.os
+title: Operating Systems
+track: os
+level: beginner
+summary: Original notes on every Operating Systems topic, each paired with free video lectures.
+chapters:
+- id: chapter.cs.os.1
+  title: Running programs
+  lessons:
+  - lesson.cs.os.processes
+  - lesson.cs.os.threads
+  - lesson.cs.os.scheduling
+- id: chapter.cs.os.2
+  title: Memory
+  lessons:
+  - lesson.cs.os.memory-management
+  - lesson.cs.os.virtual-memory
+- id: chapter.cs.os.3
+  title: Coordination
+  lessons:
+  - lesson.cs.os.synchronization
+  - lesson.cs.os.deadlocks
+- id: chapter.cs.os.4
+  title: Storage
+  lessons:
+  - lesson.cs.os.file-systems

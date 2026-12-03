@@ -1,0 +1,447 @@
+# Written by `labcontent check-links --update`. Do not edit by hand.
+automate-boring-stuff:
+  checked: &id001 2026-12-03
+  status: ok
+  http_status: 200
+  verified: *id001
+cs50p:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+docker-learn:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+exercism-python:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+fastai-course:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+fastapi-tutorial:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+flask-mega-tutorial:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+fsdl-2022:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+github-actions-docs:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+github-skills:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+google-mlcc:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+google-python-class:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+hf-llm-course:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+high-scalability:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+k8s-basics:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+kaggle-intro-ml:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+kaggle-pandas:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+khan-statistics:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+langchain-academy:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+langchain-docs:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+lfs101:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+missing-semester:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+mit-6-0001:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+neetcode-roadmap:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+numpy-beginners:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+openai-cookbook:
+  checked: *id001
+  status: blocked
+  http_status: 403
+  verified: null
+  detail: site refused an automated check
+ostep-book:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+otw-bandit:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+owasp-cheat-sheets:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+owasp-juice-shop:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+owasp-llm-top-10:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+owasp-top-ten:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+pandas-getting-started:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+pep-484:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+pg4e-course:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+portswigger-academy:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+portswigger-llm-attacks:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+postgresql-tutorial:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+pro-git:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+prometheus-overview:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+pytest-docs:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+python-asyncio-docs:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+python-tutorial:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+redis-learn:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+refactoring-guru-python:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+roadmap-sh:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+sklearn-getting-started:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+snyk-prompt-injection:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+sqlalchemy-tutorial:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+sqlzoo-tutorial:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+system-design-primer:
+  checked: *id001
+  status: blocked
+  http_status: 403
+  verified: null
+  detail: site refused an automated check
+takeuforward-guides:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+tlcl:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+visualgo-animations:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+yt-3b1b-calculus:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner 3Blue1Brown
+yt-3b1b-linear-algebra:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner 3Blue1Brown
+yt-campusx-100-days-dl:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner CampusX
+yt-campusx-100-days-ml:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner CampusX
+yt-campusx-100-days-python:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner CampusX
+yt-campusx-fastapi-ml:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner CampusX
+yt-campusx-langchain:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner CampusX
+yt-campusx-langgraph:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner CampusX
+yt-campusx-llm-evaluation:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner CampusX
+yt-campusx-maths-ml:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner CampusX
+yt-campusx-mcp:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner CampusX
+yt-campusx-nlp:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner CampusX
+yt-campusx-numpy:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner CampusX
+yt-campusx-pandas:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner CampusX
+yt-campusx-pytorch:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner CampusX
+yt-campusx-rag:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner CampusX
+yt-campusx-sql-ds:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner CampusX
+yt-campusx-statistics-ml:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner CampusX
+yt-chai-computer-network:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner Chai aur Code
+yt-chai-devops:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner Chai aur Code
+yt-chai-dsa:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner Chai aur Code
+yt-chai-python:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner Chai aur Code
+yt-chai-system-design:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner Chai aur Code
+yt-corey-python-oop:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner Corey Schafer
+yt-gauravsen-lld:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner Gaurav Sen
+yt-gauravsen-system-design:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner Gaurav Sen
+yt-neso-computer-networks:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner Neso Academy
+yt-neso-dbms:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner Neso Academy
+yt-neso-operating-system:
+  checked: *id001
+  status: ok
+  http_status: 200
+  verified: *id001
+  detail: owner Neso Academy

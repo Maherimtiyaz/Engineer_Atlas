@@ -62,15 +62,26 @@ Claude Code]. Writing content (lessons, quizzes, problems) is the biggest cost a
 - Note: diagnostic answers ship to the browser, which is fine for self-assessment. Tamper-proof grading
   waits for server-side checking (D6).
 
-**M3: Video library and lesson experience**, M (+ content)
-- [ ] Every Tier 1 resource in `RESOURCE_CATALOGUE.md` has all the metadata fields, `last_verified_at`, and
-  a passing link check.
-- [ ] Playlists are expanded into ordered videos that match YouTube's order on the verification date
-  (checked for the CampusX 100 Days of ML playlist: 134 items).
-- [ ] The lesson page renders all 12 parts; parts marked "not applicable" are hidden.
-- [ ] CS Fundamentals: 3 subjects, each with a playlist and original notes for every topic in §5 of the
-  brief.
-- [ ] The weekly link checker opens an issue for broken links.
+**M3: Video library and lesson experience**, M (+ content). **Status 2026-12-03: done, except one item that needs an API key.**
+- [x] All 83 Tier 1 resources carry the full metadata: provider, URL, subject, difficulty, language,
+  free status, whether free status is *confirmed* (12 still come from the research report and show "to
+  confirm"), access caveats, prerequisites, quality note, last verified. Link check on 2026-12-03:
+  81 of 83 ok. The 2 GitHub repositories are blocked by this session's network proxy, not broken; they
+  were confirmed with `git ls-remote` and will pass in CI.
+- [ ] **Blocked: needs a YouTube Data API key.** Playlists are expanded with the official API
+  (`labcontent playlists`, needs `YOUTUBE_API_KEY`). Pagination is tested against a fake API with 134
+  items. Not yet run on the real playlists, so the "134 items for 100 Days of ML" check is still open. Until
+  then, the playlist page explains this and links to YouTube. (Reading YouTube's internal web API was
+  refused as unauthorised access, correctly; only the official API is used.)
+- [x] The lesson page shows all 12 parts in template order. Parts marked `not_applicable` are hidden. The
+  validator requires every lesson to fill each part or list it as not applicable, and every visual to have a
+  text alternative.
+- [x] CS Fundamentals: 3 courses, each with free playlists and **original notes for all 28 topics** in §5
+  of the brief (10 networks, 8 OS, 10 DBMS). Each note has objectives, explanation, real-world use, a
+  visual with alt text, references and a 2-question quiz. 10 also have a code walkthrough, 3 an exercise.
+- [~] Weekly link checker: `labcontent check-links` (tested against a local server for ok, redirect,
+  broken, blocked, playlist owner mismatch) plus `ci/lab-link-check.yml`, which opens or updates an issue.
+  The workflow is a proposal until it may go into `.github/workflows/`.
 
 **M4: Practice engine and assessments**, L (+ content)
 - [ ] Quiz engine: multiple choice and multi-select, explanations, separate conceptual scores.

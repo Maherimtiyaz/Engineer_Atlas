@@ -13,6 +13,19 @@ prerequisites: [lesson.python.async.coroutines-and-the-loop]
 real_world: >
   An AI endpoint often needs a vector search, a user lookup and a cache check before it calls the model.
   Running the three lookups concurrently can cut the request time to the slowest one instead of their sum.
+visual: |
+  sequential awaits                    TaskGroup
+  ──────────────────────────────      ──────────────────────────────
+  fetch a  ██████████ (1 s)            fetch a  ██████████ (1 s)
+  fetch b            ██████████        fetch b  ██████████ (1 s)
+  total    ≈ 2 s                       total    ≈ 1 s
+
+  if b raises inside a TaskGroup:  a is cancelled ✗ → ExceptionGroup is raised
+visual_alt: >
+  Two timelines. On the left, awaiting fetch a then fetch b takes about 2 seconds because the waits happen one
+  after another. On the right, both run inside a TaskGroup and their waits overlap, so the total is about
+  1 second. A note says that if b raises inside the TaskGroup, a is cancelled and an ExceptionGroup is raised.
+visual_caption: Concurrency overlaps the waits; the TaskGroup also guarantees nothing is left running on failure.
 references:
   - {resource: python-asyncio-docs, role: primary, note: "Read 'Task Groups' and 'Timeouts'."}
 walkthrough: |

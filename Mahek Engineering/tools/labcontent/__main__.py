@@ -21,7 +21,41 @@ def main(argv: list[str] | None = None) -> int:
     imp = sub.add_parser("atlas-import", help="write a review file from the Engineer's Atlas index.html")
     imp.add_argument("index_html")
     imp.add_argument("out")
+    chk = sub.add_parser("check-links", help="check every resource URL (YouTube playlists via oEmbed)")
+    chk.add_argument("content")
+    chk.add_argument("--update", action="store_true", help="write content/link-status.yaml")
+    chk.add_argument("--report", help="write a Markdown report to this file")
+    pls = sub.add_parser("playlists", help="expand YouTube playlists into ordered videos (needs YOUTUBE_API_KEY)")
+    pls.add_argument("content")
+    pls.add_argument("--only", help="expand only this resource id")
     args = parser.parse_args(argv)
+
+    if args.cmd == "playlists":
+        from .playlists import PlaylistError, expand_all
+        content = load_content(args.content)
+        try:
+            counts = expand_all(args.content, content.resources, only=args.only)
+        except PlaylistError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        for rid, n in counts.items():
+            print(f"{rid}: {n} videos")
+        return 0
+
+    if args.cmd == "check-links":
+        from pathlib import Path
+
+        from .links import check_resources, markdown_report, write_status
+        content = load_content(args.content)
+        results = check_resources(content.resources, content.providers)
+        report = markdown_report(results)
+        print(report)
+        if args.report:
+            Path(args.report).write_text(report, encoding="utf-8")
+        if args.update:
+            write_status(results, Path(args.content) / "link-status.yaml")
+        # Broken or wrong-owner links fail the run; "blocked" sites need a person and do not fail it.
+        return 1 if any(r.status in ("broken", "owner_mismatch") for r in results) else 0
 
     if args.cmd == "atlas-import":
         from .atlas_import import write_review

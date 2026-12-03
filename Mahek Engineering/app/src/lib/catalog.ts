@@ -1,4 +1,4 @@
-import type { Assessment, Catalog, Lesson, LessonSummary, SearchDoc, Stage } from './types';
+import type { Assessment, Catalog, Lesson, LessonSummary, Playlist, SearchDoc, Stage } from './types';
 
 const SUPPORTED_SCHEMA = 1;
 let catalogPromise: Promise<Catalog> | null = null;
@@ -29,6 +29,16 @@ export function loadLesson(id: string): Promise<Lesson> {
 export function loadAssessment(id: string): Promise<Assessment> {
   if (!/^[\w.-]+$/.test(id)) return Promise.reject(new Error('Invalid assessment id'));
   return getJson<Assessment>(`data/assessments/${id}.json`);
+}
+
+/** The expanded video list of a playlist, or null if it has not been imported yet. */
+export async function loadPlaylist(resourceId: string): Promise<Playlist | null> {
+  if (!/^[\w.-]+$/.test(resourceId)) throw new Error('Invalid playlist id');
+  const res = await fetch(`data/playlists/${resourceId}.json`);
+  // Static hosts may answer a missing file with 404 or with the app's index.html (status 200): both mean "not imported".
+  if (res.status === 404 || !(res.headers.get('content-type') ?? '').includes('json')) return null;
+  if (!res.ok) throw new Error(`Could not load the playlist (HTTP ${res.status})`);
+  return (await res.json()) as Playlist;
 }
 
 export function loadSearchDocs(): Promise<SearchDoc[]> {
