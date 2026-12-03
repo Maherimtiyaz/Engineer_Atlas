@@ -1,0 +1,105 @@
+id: assessment.diagnostic.dsa-and-interview-preparation
+kind: diagnostic
+path: path.dsa-and-interview-preparation
+title: DSA and Interview Preparation - diagnostic
+intro: >
+  About 40 minutes including the three coding problems. Solve the coding problems in your own editor,
+  then rate yourself honestly.
+questions:
+  - id: dq.dsa.1
+    stage: stage.dsa.arrays-hashing
+    stem: What is the average time complexity of a lookup in a Python `dict`?
+    options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"]
+    answer: 0
+    explanation: Dicts are hash tables; lookups are constant time on average.
+  - id: dq.dsa.2
+    stage: stage.dsa.arrays-hashing
+    stem: Which idea solves Two Sum (find two indices whose values add to a target) in O(n) time?
+    options: ["Sort, then binary search each value", "Store each value's index in a hash map and check if `target - value` was already seen", "Check every pair", "Use a stack"]
+    answer: 1
+    explanation: One pass with a dict of seen values finds the complement in constant time per element.
+  - id: dq.dsa.3
+    stage: stage.dsa.pointers-windows
+    stem: In a sorted array, finding a pair with a given sum using two pointers takes how much time and extra space?
+    options: ["O(n) time, O(1) extra space", "O(n log n) time, O(n) space", "O(n^2) time, O(1) space", "O(log n) time, O(1) space"]
+    answer: 0
+    explanation: Move the left pointer up when the sum is too small and the right one down when it is too big.
+  - id: dq.dsa.4
+    stage: stage.dsa.pointers-windows
+    stem: Which kind of problem is the sliding-window pattern made for?
+    options: ["Shortest paths in graphs", "Questions about contiguous subarrays or substrings", "Generating all permutations", "Searching a sorted array"]
+    answer: 1
+    explanation: A window over a contiguous range is grown and shrunk while tracking a running condition.
+  - id: dq.dsa.5
+    stage: stage.dsa.binary-search
+    stem: What does binary search require of the search space?
+    options: ["It must fit in memory", "It must be sorted, or the condition must be monotonic over it", "It must have unique values", "It must be a power of two in size"]
+    answer: 1
+    explanation: Each step discards half the space, which only works if one side can be ruled out. It runs in O(log n).
+  - id: dq.dsa.6
+    stage: stage.dsa.linear-structures
+    stem: Which data structure is the natural fit for checking that brackets like `([]{})` are balanced?
+    options: [A queue, A stack, A heap, A hash set]
+    answer: 1
+    explanation: The most recent unmatched opening bracket must close first, which is last-in, first-out.
+  - id: dq.dsa.7
+    stage: stage.dsa.linear-structures
+    stem: How do you detect a cycle in a linked list using O(1) extra space?
+    options: ["Store visited nodes in a set", "Move a slow pointer one step and a fast pointer two steps; they meet if there is a cycle", "Reverse the list", "Sort the nodes"]
+    answer: 1
+    explanation: This is Floyd's cycle detection (tortoise and hare).
+  - id: dq.dsa.8
+    stage: stage.dsa.trees-heaps
+    stem: What order does an in-order traversal of a binary search tree visit the keys in?
+    options: [Insertion order, Sorted ascending order, Level by level, Reverse sorted order]
+    answer: 1
+    explanation: Left subtree, node, right subtree visits BST keys in ascending order.
+  - id: dq.dsa.9
+    stage: stage.dsa.trees-heaps
+    stem: What is an efficient way to find the k largest elements of n numbers when k is much smaller than n?
+    options: ["Sort everything: O(n log n)", "Keep a min-heap of size k: O(n log k)", "Use a max-heap of all n elements and pop k times: O(n^2)", "Binary search"]
+    answer: 1
+    explanation: The min-heap holds the k largest seen so far; anything smaller than its top is ignored.
+  - id: dq.dsa.10
+    stage: stage.dsa.graphs
+    stem: In an unweighted graph, which traversal finds the shortest path in number of edges?
+    options: [Depth-first search, Breadth-first search, "Dijkstra with a stack", Topological sort]
+    answer: 1
+    explanation: BFS explores nodes in order of distance from the start.
+  - id: dq.dsa.11
+    stage: stage.dsa.backtracking-greedy
+    stem: Which problem is a typical use of backtracking?
+    options: ["Generating all subsets or permutations of a list", "Finding an element in a sorted array", "Counting word frequencies", "Merging two sorted lists"]
+    answer: 0
+    explanation: Backtracking builds candidates step by step and undoes each choice to try the next.
+  - id: dq.dsa.12
+    stage: stage.dsa.backtracking-greedy
+    stem: To schedule the most non-overlapping meetings in one room, which greedy rule is correct?
+    options: ["Pick the shortest meeting first", "Pick the meeting that ends earliest first", "Pick the meeting that starts earliest first", "Pick meetings at random"]
+    answer: 1
+    explanation: Finishing earliest leaves the most room for the rest; this greedy choice is provably optimal.
+  - id: dq.dsa.13
+    stage: stage.dsa.dynamic-programming
+    stem: When does dynamic programming apply?
+    options: ["When the input is sorted", "When a problem has overlapping subproblems and an optimal answer can be built from optimal sub-answers", "Only for problems about money", "When recursion is not allowed"]
+    answer: 1
+    explanation: Those two properties let you store sub-results and reuse them instead of recomputing.
+coding:
+  - id: dc.dsa.1
+    stage: stage.dsa.arrays-hashing
+    title: Group anagrams
+    prompt: >
+      Given a list of strings, group the anagrams together (for example ["eat","tea","tan","ate","nat","bat"]
+      gives [["eat","tea","ate"],["tan","nat"],["bat"]], in any order).
+    solved_when: Your solution runs in about O(n * k log k) or better (n strings, k = longest length) and passes your own tests, including an empty string.
+  - id: dc.dsa.2
+    stage: stage.dsa.pointers-windows
+    title: Longest substring without repeating characters
+    prompt: Given a string, return the length of the longest substring with no repeated characters.
+    solved_when: Your solution is O(n) with a sliding window and returns 3 for "abcabcbb", 1 for "bbbbb", 3 for "pwwkew" and 0 for "".
+  - id: dc.dsa.3
+    stage: stage.dsa.dynamic-programming
+    title: Fewest coins
+    prompt: >
+      Given coin values and an amount, return the fewest coins that make the amount, or -1 if it cannot be made.
+    solved_when: Returns 3 for coins [1,2,5] and amount 11, -1 for coins [2] and amount 3, and 0 for amount 0, in O(amount * number of coins).

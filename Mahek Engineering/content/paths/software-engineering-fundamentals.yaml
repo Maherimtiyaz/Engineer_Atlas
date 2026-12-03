@@ -1,0 +1,21 @@
+id: path.software-engineering-fundamentals
+title: Software Engineering Fundamentals
+summary: The everyday tools of a working engineer - the shell, Git, tests and debugging.
+diagnostic: assessment.diagnostic.software-engineering-fundamentals
+stages:
+  - id: stage.sef.linux-shell
+    title: Linux and the shell
+    topics: [Linux, Shell fundamentals]
+    planned: true
+  - id: stage.sef.git
+    title: Git and GitHub
+    topics: [Git and GitHub]
+    planned: true
+  - id: stage.sef.testing
+    title: Testing
+    topics: [Testing]
+    planned: true
+  - id: stage.sef.debugging
+    title: Debugging and tooling
+    topics: [Testing, Python foundations]
+    planned: true

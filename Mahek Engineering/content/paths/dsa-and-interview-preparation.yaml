@@ -1,0 +1,42 @@
+id: path.dsa-and-interview-preparation
+title: DSA and Interview Preparation
+summary: The 13 problem-solving patterns in Python, in order, then mixed sets and timed practice.
+diagnostic: assessment.diagnostic.dsa-and-interview-preparation
+stages:
+  - id: stage.dsa.arrays-hashing
+    title: Arrays and hashing
+    topics: [Arrays, Hashing]
+    planned: true
+  - id: stage.dsa.pointers-windows
+    title: Two pointers and sliding window
+    topics: [Two pointers, Sliding window]
+    planned: true
+  - id: stage.dsa.binary-search
+    title: Binary search
+    topics: [Binary search]
+    planned: true
+  - id: stage.dsa.linear-structures
+    title: Stacks, queues and linked lists
+    topics: [Stack and queues, Linked lists]
+    planned: true
+  - id: stage.dsa.trees-heaps
+    title: Trees and heaps
+    topics: [Trees, Heaps]
+    planned: true
+  - id: stage.dsa.graphs
+    title: Graphs
+    topics: [Graphs]
+    planned: true
+  - id: stage.dsa.backtracking-greedy
+    title: Backtracking and greedy
+    topics: [Backtracking, Greedy algorithms]
+    planned: true
+  - id: stage.dsa.dynamic-programming
+    title: Dynamic programming
+    topics: [Dynamic programming]
+    planned: true
+  - id: stage.dsa.mixed
+    title: Mixed sets and timed practice
+    topics: [Arrays, Graphs, Dynamic programming]
+    planned: true
+    capstone: true

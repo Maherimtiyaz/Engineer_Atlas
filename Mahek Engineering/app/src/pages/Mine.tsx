@@ -21,7 +21,7 @@ function download(name: string, text: string) {
 
 export function ProgressPage() {
   const cat = useCatalog();
-  const { done, refresh } = useLearner();
+  const { done, completed, skipped, refresh } = useLearner();
   const attempts = useAsync<QuizAttemptRow[]>(() => db.quizAttempts.orderBy('createdAt').reverse().limit(20).toArray(), [done]);
   const [msg, setMsg] = useState('');
   if (cat.status === 'loading') return <Loading />;
@@ -32,7 +32,7 @@ export function ProgressPage() {
     try {
       const res = await importAll(db, JSON.parse(await file.text()));
       await refresh();
-      setMsg(`Imported ${res.progress} progress records, ${res.notes} notes, ${res.saved} saved resources and ${res.quizAttempts} quiz attempts. ${res.skippedOlder} older records were kept as they were.`);
+      setMsg(`Imported ${res.progress} progress records, ${res.notes} notes, ${res.saved} saved resources, ${res.quizAttempts} quiz attempts, ${res.enrollments} path enrolments and ${res.assessmentAttempts} diagnostic attempts. ${res.skippedOlder} older records were kept as they were.`);
     } catch (e) {
       setMsg(e instanceof Error ? e.message : 'Import failed.');
     }
@@ -46,7 +46,7 @@ export function ProgressPage() {
           <h2 className="text-lg font-semibold">Paths</h2>
           <ul className="mt-2 space-y-2">
             {c.paths.map((p) => {
-              const pr = pathProgress(c, p.id, done);
+              const pr = pathProgress(c, p.id, completed);
               return <li key={p.id}><Link to={`/paths/${p.id}`}>{p.title}</Link> <span className="text-muted">· {pr.done}/{pr.total} ({pr.percent}%)</span></li>;
             })}
           </ul>
@@ -54,6 +54,7 @@ export function ProgressPage() {
           {done.size ? (
             <ul className="mt-2">{[...done].map((id) => <li key={id}><Link to={`/lessons/${id}`}>{lessonById(c, id)?.title ?? id}</Link></li>)}</ul>
           ) : <p className="text-muted">None yet.</p>}
+          {skipped.size > 0 && <p className="mt-2 text-sm text-muted">{skipped.size} lesson{skipped.size === 1 ? '' : 's'} skipped as known.</p>}
         </Card>
         <Card>
           <h2 className="text-lg font-semibold">Recent quiz attempts</h2>

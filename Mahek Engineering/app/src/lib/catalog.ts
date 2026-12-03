@@ -1,4 +1,4 @@
-import type { Catalog, Lesson, LessonSummary, SearchDoc } from './types';
+import type { Assessment, Catalog, Lesson, LessonSummary, SearchDoc, Stage } from './types';
 
 const SUPPORTED_SCHEMA = 1;
 let catalogPromise: Promise<Catalog> | null = null;
@@ -26,28 +26,36 @@ export function loadLesson(id: string): Promise<Lesson> {
   return lessonCache.get(id)!;
 }
 
+export function loadAssessment(id: string): Promise<Assessment> {
+  if (!/^[\w.-]+$/.test(id)) return Promise.reject(new Error('Invalid assessment id'));
+  return getJson<Assessment>(`data/assessments/${id}.json`);
+}
+
 export function loadSearchDocs(): Promise<SearchDoc[]> {
   return getJson<SearchDoc[]>('data/search.json');
 }
 
-/** Lessons of a path in order, expanding course and chapter items. Unknown refs are skipped. */
-export function pathLessonIds(catalog: Catalog, pathId: string): string[] {
-  const path = catalog.paths.find((p) => p.id === pathId);
-  if (!path) return [];
+/** Lessons of one stage in order, expanding course and chapter items. Unknown refs are skipped. */
+export function stageLessonIds(catalog: Catalog, stage: Stage): string[] {
   const ids: string[] = [];
-  for (const stage of path.stages) {
-    for (const item of stage.items ?? []) {
-      if (item.type === 'lesson') ids.push(item.ref);
-      else if (item.type === 'chapter') {
-        const ch = catalog.courses.flatMap((c) => c.chapters).find((x) => x.id === item.ref);
-        if (ch) ids.push(...ch.lessons);
-      } else if (item.type === 'course') {
-        const co = catalog.courses.find((c) => c.id === item.ref);
-        if (co) ids.push(...co.chapters.flatMap((ch) => ch.lessons));
-      }
+  for (const item of stage.items ?? []) {
+    if (item.type === 'lesson') ids.push(item.ref);
+    else if (item.type === 'chapter') {
+      const ch = catalog.courses.flatMap((c) => c.chapters).find((x) => x.id === item.ref);
+      if (ch) ids.push(...ch.lessons);
+    } else if (item.type === 'course') {
+      const co = catalog.courses.find((c) => c.id === item.ref);
+      if (co) ids.push(...co.chapters.flatMap((ch) => ch.lessons));
     }
   }
   return [...new Set(ids)];
+}
+
+/** Lessons of a path in order. A lesson listed more than once appears once, at its first position. */
+export function pathLessonIds(catalog: Catalog, pathId: string): string[] {
+  const path = catalog.paths.find((p) => p.id === pathId);
+  if (!path) return [];
+  return [...new Set(path.stages.flatMap((s) => stageLessonIds(catalog, s)))];
 }
 
 export function lessonById(catalog: Catalog, id: string): LessonSummary | undefined {

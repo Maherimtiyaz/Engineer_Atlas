@@ -1,0 +1,37 @@
+id: path.ai-engineer-with-python
+title: AI Engineer with Python
+summary: Build LLM applications properly, from model APIs and prompting to RAG, agents, MCP and evaluation.
+diagnostic: assessment.diagnostic.ai-engineer-with-python
+stages:
+  - id: stage.aie.python-for-ai
+    title: Python for AI apps
+    topics: [Async programming, Type hints]
+    items:
+      # Shared with the Python Backend Engineer path: written once, counted in both.
+      - {type: lesson, ref: lesson.python.async.coroutines-and-the-loop}
+      - {type: lesson, ref: lesson.python.async.running-tasks-concurrently}
+  - id: stage.aie.llm-apis
+    title: LLM fundamentals and model APIs
+    topics: [LLM fundamentals, Tokens and context windows, Model APIs]
+    planned: true
+  - id: stage.aie.prompting
+    title: Prompting and structured output
+    topics: [Prompt engineering, Structured outputs]
+    planned: true
+  - id: stage.aie.rag
+    title: Embeddings, vector databases and RAG
+    topics: [Embeddings, Vector databases, RAG, Advanced RAG]
+    planned: true
+  - id: stage.aie.agents
+    title: Tools, agents, MCP and LangGraph
+    topics: [Tool calling, AI agents, MCP, LangGraph, Multi-agent systems]
+    planned: true
+  - id: stage.aie.evals
+    title: Evaluation, observability and memory
+    topics: [AI evaluations, Observability, Memory]
+    planned: true
+  - id: stage.aie.capstone
+    title: Capstone AI application
+    topics: [AI applications, RAG projects, Agent projects]
+    planned: true
+    capstone: true

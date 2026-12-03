@@ -30,19 +30,18 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 /** "You are here" strip: current path, stage and next lesson, with one Continue button. */
 function HereStrip() {
   const cat = useCatalog();
-  const { done, currentPath, ready } = useLearner();
+  const { completed, currentPath, enrolled, ready } = useLearner();
   if (cat.status !== 'ready' || !ready) return null;
-  const pathId = currentPath ?? cat.value.paths[0]?.id;
-  const path = cat.value.paths.find((p) => p.id === pathId);
+  const path = cat.value.paths.find((p) => p.id === currentPath && enrolled.has(p.id));
   if (!path) return null;
-  const pos = nextLesson(cat.value, path.id, done);
+  const pos = nextLesson(cat.value, path.id, completed);
   const course = pos && cat.value.courses.find((c) => c.id === lessonById(cat.value, pos.lesson.id)?.course);
   return (
     <div className="border-b border-line bg-surface" aria-label="Where you are">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm">
         <p className="text-muted">
           <span className="font-semibold text-text">{path.title}</span>
-          {pos ? <> › {pos.stageTitle} › {course?.title} › <span className="text-text">{pos.lesson.title}</span></> : ' › All available lessons done'}
+          {pos ? <> › {pos.stageTitle} › {course?.title} › <span className="text-text">{pos.lesson.title}</span></> : ' › No lesson available yet'}
         </p>
         {pos && (
           <Link to={`/lessons/${pos.lesson.id}`} className="rounded-lg bg-accent px-3 py-1 font-semibold text-on-accent no-underline">

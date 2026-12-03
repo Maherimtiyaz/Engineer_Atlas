@@ -2,6 +2,7 @@ import { HashRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { LearnerProvider } from './lib/learner';
 import { Dashboard } from './pages/Dashboard';
+import { DiagnosticPage } from './pages/Diagnostic';
 import { LessonPage } from './pages/Lesson';
 import { CsFundamentals, Practice, Projects, Tutor, VideoCourses } from './pages/Library';
 import { NotFound, NotesPage, ProgressPage, SavedPage, SearchPage } from './pages/Mine';
@@ -18,6 +19,7 @@ export function App() {
             <Route index element={<Dashboard />} />
             <Route path="paths" element={<Paths />} />
             <Route path="paths/:id" element={<PathDetail />} />
+            <Route path="paths/:id/diagnostic" element={<DiagnosticPage />} />
             <Route path="topics" element={<Topics />} />
             <Route path="topics/:id" element={<TrackDetail />} />
             <Route path="videos" element={<VideoCourses />} />

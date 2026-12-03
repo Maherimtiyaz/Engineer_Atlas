@@ -69,5 +69,10 @@ Your progress, notes and quiz attempts are stored only in your browser (IndexedD
 - Lessons: `content/lessons/<lesson-id>.md`: YAML front matter with the 12-part template, then Markdown.
 - Courses: `content/courses/*.yaml` list chapters and lesson IDs. Paths: `content/paths/*.yaml` reference lessons.
 - Resources: `content/resources.yaml`. Every entry needs a verified https URL and a `last_verified` date.
+- Diagnostics: `content/assessments/*.yaml`, one per path (at least 12 questions and 3 coding tasks, each tied
+  to a stage of that path).
+- Atlas import: `cd tools && uv run labcontent atlas-import ../../index.html ../content/review/atlas-import.yaml`
+  writes a review file. Nothing in `content/review/` is published; accepted topics are copied into
+  `content/lessons/` by hand after review.
 - `npm run content` refuses to build if an ID is missing or duplicated, a reference is unknown,
   prerequisites form a cycle, or a resource has no URL.

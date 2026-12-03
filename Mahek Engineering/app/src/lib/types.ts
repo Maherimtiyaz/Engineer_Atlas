@@ -25,8 +25,8 @@ export interface Chapter { id: string; title: string; lessons: string[] }
 export interface Course { id: string; title: string; track: string; level?: string; summary: string; chapters: Chapter[] }
 
 export interface StageItem { type: 'lesson' | 'course' | 'chapter'; ref: string }
-export interface Stage { id: string; title: string; planned?: boolean; items?: StageItem[] }
-export interface LearningPath { id: string; title: string; summary?: string; stages: Stage[] }
+export interface Stage { id: string; title: string; topics?: string[]; planned?: boolean; capstone?: boolean; items?: StageItem[] }
+export interface LearningPath { id: string; title: string; summary?: string; diagnostic?: string; stages: Stage[] }
 
 export interface LessonSummary {
   id: string;
@@ -49,6 +49,21 @@ export interface Catalog {
   courses: Course[];
   paths: LearningPath[];
   lessons: LessonSummary[];
+  assessments: AssessmentSummary[];
+}
+
+export interface AssessmentSummary { id: string; kind: 'diagnostic' | 'stage_gate' | 'mock'; path: string; title: string; questions: number; coding: number }
+
+export interface AssessmentQuestion extends QuizQuestion { stage: string }
+export interface CodingTask {
+  id: string; stage: string; title?: string; prompt: string; solved_when: string;
+  prompt_html: string; solved_when_html: string;
+}
+export interface Assessment extends Omit<AssessmentSummary, 'questions' | 'coding'> {
+  intro?: string;
+  intro_html?: string;
+  questions: AssessmentQuestion[];
+  coding: CodingTask[];
 }
 
 export interface QuizQuestion {

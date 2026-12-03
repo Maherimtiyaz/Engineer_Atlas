@@ -4,13 +4,24 @@ import Dexie, { type Table } from 'dexie';
 // Rows carry updatedAt and version so the same shape can later sync to Postgres (one row = one record
 // with a user_id added on the server). See docs/DATABASE_DESIGN.md §4.
 
-export type LessonStatus = 'in_progress' | 'done';
+// 'skipped_known': the learner chose to skip a lesson in a stage their diagnostic marked Known.
+export type LessonStatus = 'in_progress' | 'done' | 'skipped_known';
 
 export interface ProgressRow { lessonId: string; status: LessonStatus; completedAt?: string; updatedAt: string; version: number }
 export interface NoteRow { id: string; lessonId?: string; title: string; body: string; createdAt: string; updatedAt: string; version: number }
 export interface SavedRow { resourceId: string; createdAt: string }
 export interface QuizAttemptRow { id?: number; lessonId: string; answers: number[]; score: number; createdAt: string }
 export interface MetaRow { key: string; value: string }
+export interface EnrollmentRow { pathId: string; startedAt: string; updatedAt: string }
+export interface AssessmentAttemptRow {
+  id?: number;
+  assessmentId: string;
+  pathId: string;
+  answers: Record<string, number>;
+  coding: Record<string, 'solved' | 'partly' | 'not_yet'>;
+  stageResults: Array<{ stageId: string; correct: number; total: number; score: number; verdict: string; missed: string[] }>;
+  createdAt: string;
+}
 
 export class LabDB extends Dexie {
   progress!: Table<ProgressRow, string>;
@@ -18,6 +29,8 @@ export class LabDB extends Dexie {
   saved!: Table<SavedRow, string>;
   quizAttempts!: Table<QuizAttemptRow, number>;
   meta!: Table<MetaRow, string>;
+  enrollments!: Table<EnrollmentRow, string>;
+  assessmentAttempts!: Table<AssessmentAttemptRow, number>;
 
   constructor(name = 'mahek-lab') {
     super(name);
@@ -27,6 +40,11 @@ export class LabDB extends Dexie {
       saved: 'resourceId, createdAt',
       quizAttempts: '++id, lessonId, createdAt',
       meta: 'key',
+    });
+    // v2 (M2): path enrolments and diagnostic attempts. Existing v1 data is kept as it is.
+    this.version(2).stores({
+      enrollments: 'pathId, startedAt',
+      assessmentAttempts: '++id, assessmentId, pathId, createdAt',
     });
   }
 }
@@ -51,6 +69,40 @@ export async function doneLessonIds(d: LabDB): Promise<Set<string>> {
   return new Set(rows.map((r) => r.lessonId));
 }
 
+export async function skippedLessonIds(d: LabDB): Promise<Set<string>> {
+  const rows = await d.progress.where('status').equals('skipped_known').toArray();
+  return new Set(rows.map((r) => r.lessonId));
+}
+
+/** Enrol in a path (idempotent) and make it the current path. */
+export async function enroll(d: LabDB, pathId: string): Promise<void> {
+  const existing = await d.enrollments.get(pathId);
+  await d.transaction('rw', [d.enrollments, d.meta], async () => {
+    if (!existing) await d.enrollments.put({ pathId, startedAt: now(), updatedAt: now() });
+    await d.meta.put({ key: 'currentPath', value: pathId });
+  });
+}
+
+export async function latestAttempt(d: LabDB, pathId: string): Promise<AssessmentAttemptRow | undefined> {
+  const rows = await d.assessmentAttempts.where('pathId').equals(pathId).sortBy('createdAt');
+  return rows.at(-1);
+}
+
+/**
+ * Mark every not-yet-done lesson in the given stages as skipped_known. Lessons already done stay done.
+ * Returns the number of lessons changed. The learner can undo any skip from the lesson page.
+ */
+export async function skipLessons(d: LabDB, lessonIds: string[]): Promise<number> {
+  let changed = 0;
+  for (const id of lessonIds) {
+    const cur = await d.progress.get(id);
+    if (cur?.status === 'done' || cur?.status === 'skipped_known') continue;
+    await setLessonStatus(d, id, 'skipped_known');
+    changed++;
+  }
+  return changed;
+}
+
 /** The note attached to a lesson (one per lesson); created on first save. */
 export async function saveLessonNote(d: LabDB, lessonId: string, title: string, body: string): Promise<NoteRow> {
   const existing = await d.notes.where('lessonId').equals(lessonId).first();
@@ -73,23 +125,33 @@ export async function toggleSaved(d: LabDB, resourceId: string): Promise<boolean
 // ---- Export / import ---------------------------------------------------------------------------
 
 export const EXPORT_FORMAT = 'mahek-lab-export';
-export const EXPORT_SCHEMA = 1;
+export const EXPORT_SCHEMA = 2; // v1 files (M1) are still accepted
 
 export interface ExportFile {
   format: typeof EXPORT_FORMAT;
   schemaVersion: number;
   exportedAt: string;
-  data: { progress: ProgressRow[]; notes: NoteRow[]; saved: SavedRow[]; quizAttempts: QuizAttemptRow[]; meta: MetaRow[] };
+  data: {
+    progress: ProgressRow[]; notes: NoteRow[]; saved: SavedRow[]; quizAttempts: QuizAttemptRow[]; meta: MetaRow[];
+    enrollments?: EnrollmentRow[]; assessmentAttempts?: AssessmentAttemptRow[];
+  };
 }
 
 export async function exportAll(d: LabDB): Promise<ExportFile> {
-  const [progress, notes, saved, quizAttempts, meta] = await Promise.all([
+  const [progress, notes, saved, quizAttempts, meta, enrollments, assessmentAttempts] = await Promise.all([
     d.progress.toArray(), d.notes.toArray(), d.saved.toArray(), d.quizAttempts.toArray(), d.meta.toArray(),
+    d.enrollments.toArray(), d.assessmentAttempts.toArray(),
   ]);
-  return { format: EXPORT_FORMAT, schemaVersion: EXPORT_SCHEMA, exportedAt: now(), data: { progress, notes, saved, quizAttempts, meta } };
+  return {
+    format: EXPORT_FORMAT, schemaVersion: EXPORT_SCHEMA, exportedAt: now(),
+    data: { progress, notes, saved, quizAttempts, meta, enrollments, assessmentAttempts },
+  };
 }
 
-export interface ImportResult { progress: number; notes: number; saved: number; quizAttempts: number; skippedOlder: number }
+export interface ImportResult {
+  progress: number; notes: number; saved: number; quizAttempts: number; enrollments: number; assessmentAttempts: number;
+  skippedOlder: number;
+}
 
 /**
  * Merge an export into this browser. For records with an id, the newer updatedAt wins; nothing is
@@ -101,10 +163,10 @@ export async function importAll(d: LabDB, input: unknown): Promise<ImportResult>
     throw new Error('This file is not a Mahek Lab export.');
   }
   if (file.schemaVersion > EXPORT_SCHEMA) throw new Error('This export comes from a newer version of the app.');
-  const { progress = [], notes = [], saved = [], quizAttempts = [], meta = [] } = file.data;
-  const result: ImportResult = { progress: 0, notes: 0, saved: 0, quizAttempts: 0, skippedOlder: 0 };
+  const { progress = [], notes = [], saved = [], quizAttempts = [], meta = [], enrollments = [], assessmentAttempts = [] } = file.data;
+  const result: ImportResult = { progress: 0, notes: 0, saved: 0, quizAttempts: 0, enrollments: 0, assessmentAttempts: 0, skippedOlder: 0 };
 
-  await d.transaction('rw', [d.progress, d.notes, d.saved, d.quizAttempts, d.meta], async () => {
+  await d.transaction('rw', [d.progress, d.notes, d.saved, d.quizAttempts, d.meta, d.enrollments, d.assessmentAttempts], async () => {
     for (const row of progress) {
       const cur = await d.progress.get(row.lessonId);
       if (cur && cur.updatedAt >= row.updatedAt) { result.skippedOlder++; continue; }
@@ -127,6 +189,18 @@ export async function importAll(d: LabDB, input: unknown): Promise<ImportResult>
       await d.quizAttempts.add(rest); result.quizAttempts++;
     }
     for (const row of meta) if (!(await d.meta.get(row.key))) await d.meta.put(row);
+    for (const row of enrollments) {
+      const cur = await d.enrollments.get(row.pathId);
+      if (cur && cur.updatedAt >= row.updatedAt) continue;
+      await d.enrollments.put(row); result.enrollments++;
+    }
+    const seenAttempts = new Set((await d.assessmentAttempts.toArray()).map((a) => `${a.assessmentId}|${a.createdAt}`));
+    for (const row of assessmentAttempts) {
+      if (seenAttempts.has(`${row.assessmentId}|${row.createdAt}`)) continue;
+      const rest = { ...row };
+      delete rest.id;
+      await d.assessmentAttempts.add(rest); result.assessmentAttempts++;
+    }
   });
   return result;
 }

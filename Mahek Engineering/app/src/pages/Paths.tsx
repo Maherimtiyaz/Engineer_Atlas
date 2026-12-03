@@ -1,31 +1,38 @@
-import { Link, useParams } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Card, ErrorBox, Loading, PageHeader, Pill } from '../components/ui';
-import { lessonById, pathLessonIds } from '../lib/catalog';
+import { lessonById, stageLessonIds } from '../lib/catalog';
+import { db, latestAttempt, skipLessons } from '../lib/db';
+import type { Verdict } from '../lib/diagnostic';
 import { useLearner } from '../lib/learner';
 import { pathProgress } from '../lib/next';
+import { useAsync } from '../lib/useAsync';
 import { useCatalog } from '../lib/useCatalog';
 import type { Catalog, Stage } from '../lib/types';
 
-// The 10 paths from the Phase 0 brief (§7). Only paths with content appear as links.
+// The 10 paths from the Phase 0 brief (§7). Paths with content are links; the rest are listed as planned.
 const PLANNED_PATHS = [
   'Python Backend Engineer', 'AI Engineer with Python', 'Machine Learning Engineer', 'Production AI Engineer',
   'DevOps Foundations', 'Software Engineering Fundamentals', 'DSA and Interview Preparation', 'Low-Level Design',
   'System Design', 'AI Security Engineer',
 ];
 
+const VERDICT_LABEL: Record<Verdict, string> = { known: 'Known', gap: 'Gap', new: 'New', untested: 'Not tested' };
+
 export function Paths() {
   const cat = useCatalog();
-  const { done, currentPath, chooseCurrentPath } = useLearner();
+  const { completed, currentPath, enrolled, enrollPath } = useLearner();
+  const navigate = useNavigate();
   if (cat.status === 'loading') return <Loading />;
   if (cat.status === 'error') return <ErrorBox error={cat.error} />;
   const built = new Map(cat.value.paths.map((p) => [p.title, p]));
   return (
     <>
-      <PageHeader eyebrow="Learning Paths" title="Career roadmaps" lede="Each path is a sequence of stages. A lesson shared by several paths is written once and counts in all of them." />
+      <PageHeader eyebrow="Learning Paths" title="Career roadmaps" lede="Each path is a sequence of stages. Start with the diagnostic: it marks the stages you already know so you can skip them." />
       <ul className="grid gap-3 md:grid-cols-2">
         {PLANNED_PATHS.map((title) => {
           const p = built.get(title);
-          const prog = p && pathProgress(cat.value, p.id, done);
+          const prog = p && pathProgress(cat.value, p.id, completed);
           return (
             <li key={title}>
               <Card>
@@ -36,15 +43,27 @@ export function Paths() {
                 {p ? (
                   <>
                     <p className="text-muted">{p.summary}</p>
-                    <p className="mt-2 text-sm text-muted">{prog?.done} of {prog?.total} available lessons done</p>
-                    {currentPath !== p.id && (
-                      <button type="button" onClick={() => void chooseCurrentPath(p.id)} className="mt-3 rounded-lg border border-line px-3 py-1 text-sm">
-                        Make this my current path
-                      </button>
-                    )}
+                    <p className="mt-2 text-sm text-muted">{p.stages.length} stages · {prog?.done} of {prog?.total} available lessons complete</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {!enrolled.has(p.id) && p.diagnostic && (
+                        <button type="button" onClick={() => navigate(`/paths/${p.id}/diagnostic`)} className="rounded-lg bg-accent px-3 py-1 text-sm font-semibold text-on-accent">
+                          Start with the diagnostic
+                        </button>
+                      )}
+                      {!enrolled.has(p.id) && (
+                        <button type="button" onClick={() => void enrollPath(p.id)} className="rounded-lg border border-line px-3 py-1 text-sm">
+                          {p.diagnostic ? 'Start without it' : 'Start this path'}
+                        </button>
+                      )}
+                      {enrolled.has(p.id) && currentPath !== p.id && (
+                        <button type="button" onClick={() => void enrollPath(p.id)} className="rounded-lg border border-line px-3 py-1 text-sm">
+                          Make this my current path
+                        </button>
+                      )}
+                    </div>
                   </>
                 ) : (
-                  <p className="text-sm text-muted">Planned. Content is written from M2 onward.</p>
+                  <p className="text-sm text-muted">Planned. Its content is written in later milestones.</p>
                 )}
               </Card>
             </li>
@@ -55,22 +74,30 @@ export function Paths() {
   );
 }
 
-function StageBlock({ catalog, stage, done }: { catalog: Catalog; stage: Stage; done: Set<string> }) {
-  const ids = pathLessonIds({ ...catalog, paths: [{ id: '_', title: '', stages: [stage] }] }, '_');
+function StageBlock({ catalog, stage, completed, done, verdict }: {
+  catalog: Catalog; stage: Stage; completed: Set<string>; done: Set<string>; verdict?: Verdict;
+}) {
+  const ids = stageLessonIds(catalog, stage);
   return (
     <Card>
-      <h2 className="text-lg font-semibold">{stage.title}</h2>
-      {stage.planned && !ids.length ? (
-        <p className="text-sm text-muted">Planned.</p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-lg font-semibold">{stage.title}{stage.capstone ? ' (capstone)' : ''}</h2>
+        {verdict && <Pill>Diagnostic: {VERDICT_LABEL[verdict]}</Pill>}
+      </div>
+      {stage.topics && stage.topics.length > 0 && <p className="text-sm text-muted">{stage.topics.join(' · ')}</p>}
+      {ids.length === 0 ? (
+        <p className="mt-2 text-sm text-muted">Lessons for this stage are planned.</p>
       ) : (
         <ol className="mt-2 space-y-1">
           {ids.map((id) => {
             const l = lessonById(catalog, id);
+            const state = done.has(id) ? 'done' : completed.has(id) ? 'skipped (known)' : 'not done';
             return (
               <li key={id}>
-                <span aria-hidden>{done.has(id) ? '✓ ' : '○ '}</span>
+                <span aria-hidden>{done.has(id) ? '✓ ' : completed.has(id) ? '↷ ' : '○ '}</span>
                 <Link to={`/lessons/${id}`}>{l?.title ?? id}</Link>
-                <span className="sr-only">{done.has(id) ? ' (done)' : ' (not done)'}</span>
+                <span className="sr-only"> ({state})</span>
+                {completed.has(id) && !done.has(id) && <span className="text-sm text-muted"> · skipped as known</span>}
               </li>
             );
           })}
@@ -82,18 +109,63 @@ function StageBlock({ catalog, stage, done }: { catalog: Catalog; stage: Stage; 
 
 export function PathDetail() {
   const { id = '' } = useParams();
+  const [params] = useSearchParams();
   const cat = useCatalog();
-  const { done } = useLearner();
-  if (cat.status === 'loading') return <Loading />;
+  const { done, completed, enrolled, enrollPath, refresh } = useLearner();
+  const attempt = useAsync(() => latestAttempt(db, id), [id, enrolled]);
+  const [msg, setMsg] = useState('');
+  if (cat.status === 'loading' || attempt.status === 'loading') return <Loading />;
   if (cat.status === 'error') return <ErrorBox error={cat.error} />;
-  const path = cat.value.paths.find((p) => p.id === id);
+  const c = cat.value;
+  const path = c.paths.find((p) => p.id === id);
   if (!path) return <ErrorBox error={new Error('No such path.')} />;
-  const prog = pathProgress(cat.value, path.id, done);
+  const prog = pathProgress(c, path.id, completed);
+  const results = attempt.status === 'ready' ? attempt.value?.stageResults ?? [] : [];
+  const verdictOf = (sid: string) => results.find((r) => r.stageId === sid)?.verdict as Verdict | undefined;
+  const knownLessons = path.stages.filter((s) => verdictOf(s.id) === 'known').flatMap((s) => stageLessonIds(c, s))
+    .filter((lid) => !completed.has(lid));
+
+  async function skipKnown() {
+    const n = await skipLessons(db, knownLessons);
+    await refresh();
+    setMsg(`${n} lesson${n === 1 ? '' : 's'} marked as skipped. You can undo this on any lesson page.`);
+  }
+
   return (
     <>
-      <PageHeader eyebrow="Learning Path" title={path.title} lede={`${path.summary ?? ''} ${prog.done} of ${prog.total} available lessons done.`} />
+      <PageHeader eyebrow="Learning Path" title={path.title} lede={`${path.summary ?? ''} ${prog.done} of ${prog.total} available lessons complete.`} />
+      {params.get('diagnostic') === 'done' && results.length > 0 && (
+        <Card className="mb-4">
+          <h2 className="text-lg font-semibold">Your diagnostic results</h2>
+          <ul className="mt-2 space-y-1">
+            {results.filter((r) => r.total > 0).map((r) => (
+              <li key={r.stageId}>
+                {path.stages.find((s) => s.id === r.stageId)?.title}: <strong>{VERDICT_LABEL[r.verdict as Verdict]}</strong>
+                <span className="text-sm text-muted"> ({Math.round(r.score * 100)}%)</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-sm text-muted">Known means 80% or more; Gap 40–79%; New below 40%.</p>
+        </Card>
+      )}
+      <div className="mb-4 flex flex-wrap gap-2">
+        {!enrolled.has(path.id) && (
+          <button type="button" onClick={() => void enrollPath(path.id)} className="rounded-lg border border-line px-3 py-1 text-sm">Start this path</button>
+        )}
+        {path.diagnostic && (
+          <Link to={`/paths/${path.id}/diagnostic`} className="rounded-lg border border-line px-3 py-1 text-sm no-underline">
+            {results.length ? 'Retake the diagnostic' : 'Take the diagnostic'}
+          </Link>
+        )}
+        {knownLessons.length > 0 && (
+          <button type="button" onClick={() => void skipKnown()} className="rounded-lg bg-accent px-3 py-1 text-sm font-semibold text-on-accent">
+            Skip {knownLessons.length} lesson{knownLessons.length === 1 ? '' : 's'} in stages marked Known
+          </button>
+        )}
+      </div>
+      {msg && <p role="status" className="mb-4">{msg}</p>}
       <div className="space-y-3">
-        {path.stages.map((s) => <StageBlock key={s.id} catalog={cat.value} stage={s} done={done} />)}
+        {path.stages.map((s) => <StageBlock key={s.id} catalog={c} stage={s} completed={completed} done={done} verdict={verdictOf(s.id)} />)}
       </div>
     </>
   );

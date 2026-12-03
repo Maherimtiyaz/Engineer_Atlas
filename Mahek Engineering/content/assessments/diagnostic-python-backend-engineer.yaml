@@ -1,0 +1,115 @@
+id: assessment.diagnostic.python-backend-engineer
+kind: diagnostic
+path: path.python-backend-engineer
+title: Python Backend Engineer - diagnostic
+intro: >
+  About 30 minutes. Answer without looking things up; "I'm not sure" answers are what this is for.
+  Each stage is marked Known, Gap or New from your results.
+questions:
+  - id: dq.pbe.1
+    stage: stage.pbe.advanced-python
+    stem: What does a `yield` statement inside a function body make that function?
+    options: [A coroutine function, A generator function, A decorator, A class method]
+    answer: 1
+    explanation: Calling a function that contains `yield` returns a generator object that produces values lazily.
+  - id: dq.pbe.2
+    stage: stage.pbe.advanced-python
+    stem: Why do decorators usually apply `functools.wraps` to the inner wrapper function?
+    options: ["To make the wrapper run faster", "To copy the wrapped function's name, docstring and other metadata onto the wrapper", "To allow the decorator to take arguments", "To cache the function's results"]
+    answer: 1
+    explanation: Without `wraps`, the decorated function reports the wrapper's `__name__` and `__doc__`, which confuses debugging and tools.
+  - id: dq.pbe.3
+    stage: stage.pbe.advanced-python
+    stem: "Given `def add(item, items=[]): items.append(item); return items`, what does a second call `add(2)` return after `add(1)`?"
+    options: ["[2]", "[1, 2]", "[]", "It raises an error"]
+    answer: 1
+    explanation: The default list is created once, when the function is defined, so every call that uses the default shares it.
+  - id: dq.pbe.4
+    stage: stage.pbe.fastapi-rest
+    stem: "In FastAPI, `def read(item_id: int, q: str | None = None)` is mounted at `/items/{item_id}`. Where does `q` come from?"
+    options: [The request body, The query string, A header, A cookie]
+    answer: 1
+    explanation: Parameters that are not in the path and have simple types are read from the query string.
+  - id: dq.pbe.5
+    stage: stage.pbe.fastapi-rest
+    stem: Which status code best fits a successful POST that creates a new resource?
+    options: ["200 OK", "201 Created", "204 No Content", "202 Accepted"]
+    answer: 1
+    explanation: 201 signals that a resource was created; it is often returned with the new resource or its location.
+  - id: dq.pbe.6
+    stage: stage.pbe.fastapi-rest
+    stem: What does FastAPI's `Depends(...)` do?
+    options: ["Declares a package dependency for installation", "Declares a dependency that FastAPI resolves for each request and passes into the endpoint", "Makes an endpoint run in a background thread", "Imports another router"]
+    answer: 1
+    explanation: Dependencies such as a database session or the current user are resolved per request and injected as arguments.
+  - id: dq.pbe.7
+    stage: stage.pbe.postgres
+    stem: A B-tree index exists on `(last_name, first_name)`. Which filter can use it most directly?
+    options: ["WHERE first_name = 'Sara'", "WHERE last_name = 'Khan'", "WHERE lower(first_name) = 'sara'", "WHERE email = 'a@b.c'"]
+    answer: 1
+    explanation: A composite B-tree index is ordered by its leftmost column first, so filters on `last_name` can use it directly.
+  - id: dq.pbe.8
+    stage: stage.pbe.postgres
+    stem: What is PostgreSQL's default transaction isolation level?
+    options: [Read Uncommitted, Read Committed, Repeatable Read, Serializable]
+    answer: 1
+    explanation: Read Committed is the default; each statement sees data committed before that statement began.
+  - id: dq.pbe.9
+    stage: stage.pbe.postgres
+    stem: What is the "N+1 query" problem?
+    options: ["A query that returns one row too many", "Running one query for a list, then one more query for each item in it", "Adding one index per column", "A transaction that retries once"]
+    answer: 1
+    explanation: It usually comes from lazy-loading related rows in a loop; fix it with a join or eager loading.
+  - id: dq.pbe.10
+    stage: stage.pbe.auth-testing-jobs
+    stem: How should a backend store user passwords?
+    options: ["Encrypted with AES so they can be recovered", "Hashed with a slow, salted algorithm such as Argon2 or bcrypt", "Hashed once with SHA-256", "In plain text in a separate table"]
+    answer: 1
+    explanation: Slow salted hashes make offline guessing expensive; passwords should never be recoverable.
+  - id: dq.pbe.11
+    stage: stage.pbe.auth-testing-jobs
+    stem: Who can read the claims (payload) of a standard signed JWT?
+    options: ["Only the server that signed it", "Anyone who has the token, because the payload is only base64url-encoded", "Only clients with the public key", "Nobody; the payload is encrypted"]
+    answer: 1
+    explanation: Signing protects integrity, not secrecy. Never put secrets in a signed JWT's payload.
+  - id: dq.pbe.12
+    stage: stage.pbe.auth-testing-jobs
+    stem: Why send a confirmation email from a background job instead of inside the HTTP request?
+    options: ["Emails cannot be sent from web servers", "The response stays fast, and the job can be retried on its own if the email provider fails", "Background jobs are more secure", "It avoids needing an email provider"]
+    answer: 1
+    explanation: Slow or unreliable side effects belong in jobs with retries, so the request does not wait or fail because of them.
+  - id: dq.pbe.13
+    stage: stage.pbe.deploy-observe
+    stem: In a Python Dockerfile, why copy `requirements.txt` and install dependencies before copying the rest of the source?
+    options: ["It makes the image smaller", "Docker caches that layer, so dependencies are reinstalled only when requirements change", "Python requires it", "It runs the tests first"]
+    answer: 1
+    explanation: Layer caching keeps rebuilds fast when only application code changes.
+  - id: dq.pbe.14
+    stage: stage.pbe.deploy-observe
+    stem: What are the three common kinds of telemetry used to observe a backend?
+    options: ["Logs, metrics and traces", "Tests, builds and deploys", "CPU, RAM and disk", "Errors, warnings and info"]
+    answer: 0
+    explanation: Logs record events, metrics aggregate numbers over time, and traces follow one request across components.
+coding:
+  - id: dc.pbe.1
+    stage: stage.pbe.advanced-python
+    title: A retry decorator
+    prompt: >
+      Write `retry(times: int)`, a decorator factory. The decorated function is called again when it raises,
+      up to `times` attempts in total; if every attempt fails, the last exception is re-raised. Keep the
+      function's name and docstring.
+    solved_when: Your own tests show a function that fails twice then succeeds returns its value with `times=3`, and one that always fails re-raises after 3 calls.
+  - id: dc.pbe.2
+    stage: stage.pbe.fastapi-rest
+    title: A small items API
+    prompt: >
+      Build a FastAPI app with `POST /items` (body: `name` of at least 1 character, `price` greater than 0;
+      returns 201 and the item with an `id`) and `GET /items/{id}` (404 when missing). Store items in a dict.
+    solved_when: With FastAPI's TestClient, a valid POST returns 201, an empty name returns 422, and a missing id returns 404.
+  - id: dc.pbe.3
+    stage: stage.pbe.postgres
+    title: Top customers in SQL
+    prompt: >
+      Table `orders(id, customer_id, total numeric, created_at timestamptz)`. Write one SQL query that returns
+      the 5 customers with the highest total spend in 2026, with their spend, highest first.
+    solved_when: The query groups by customer, filters to 2026 with a half-open date range, orders by the sum descending and limits to 5.

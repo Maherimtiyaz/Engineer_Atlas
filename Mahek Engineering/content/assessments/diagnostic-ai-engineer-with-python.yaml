@@ -1,0 +1,119 @@
+id: assessment.diagnostic.ai-engineer-with-python
+kind: diagnostic
+path: path.ai-engineer-with-python
+title: AI Engineer with Python - diagnostic
+intro: >
+  About 30 minutes. It checks the ideas behind LLM applications, not any one framework.
+questions:
+  - id: dq.aie.1
+    stage: stage.aie.python-for-ai
+    stem: Three model API calls each take about 2 seconds. Started together in an `asyncio.TaskGroup`, roughly how long do they take?
+    options: ["About 6 seconds", "About 2 seconds", "About 0.7 seconds", "It depends on the number of CPU cores"]
+    answer: 1
+    explanation: The calls spend their time waiting on the network, so their waits overlap on one event loop.
+  - id: dq.aie.2
+    stage: stage.aie.python-for-ai
+    stem: What happens if an `async def` FastAPI endpoint calls a synchronous HTTP client that takes 3 seconds?
+    options: ["Nothing; FastAPI runs it in a thread automatically", "The event loop is blocked for 3 seconds, delaying every other request it serves", "The call is cancelled", "Python raises a RuntimeError"]
+    answer: 1
+    explanation: Inside `async def`, blocking calls run on the event loop's thread. Use an async client or a thread for blocking work.
+  - id: dq.aie.3
+    stage: stage.aie.llm-apis
+    stem: Chat-style model APIs are stateless. How does an app continue a conversation?
+    options: ["The provider remembers the session automatically", "The app sends the earlier messages again with each new request", "The app sends only the latest message and a session ID that restores everything", "Through fine-tuning"]
+    answer: 1
+    explanation: The request carries the conversation; the app decides what history to keep and send.
+  - id: dq.aie.4
+    stage: stage.aie.llm-apis
+    stem: How is model API usage usually billed?
+    options: ["Per request", "Per input and output token", "Per minute of compute", "Per character of the answer only"]
+    answer: 1
+    explanation: Input and output tokens are counted separately and usually priced differently.
+  - id: dq.aie.5
+    stage: stage.aie.llm-apis
+    stem: What does streaming a model's response mainly improve?
+    options: ["The total cost", "The quality of the answer", "How soon the user sees the first words", "The context window size"]
+    answer: 2
+    explanation: Total generation time is similar; streaming shows output as it is produced.
+  - id: dq.aie.6
+    stage: stage.aie.prompting
+    stem: Your app needs machine-readable output from a model every time. What is the most reliable approach?
+    options: ["Ask politely for JSON in the prompt", "Use the provider's structured-output or tool feature with a schema, and validate the result in code", "Parse the answer with regular expressions", "Lower the temperature to 0"]
+    answer: 1
+    explanation: Schema-constrained output plus validation (for example with Pydantic) turns "usually works" into a checked contract.
+  - id: dq.aie.7
+    stage: stage.aie.prompting
+    stem: What is few-shot prompting?
+    options: ["Calling the model a few times and picking the best answer", "Including a few example inputs with their desired outputs in the prompt", "Fine-tuning on a small dataset", "Limiting the answer to a few tokens"]
+    answer: 1
+    explanation: Examples show the model the expected format and judgement more precisely than a description.
+  - id: dq.aie.8
+    stage: stage.aie.rag
+    stem: What is a text embedding?
+    options: ["A compressed copy of the text", "A vector of numbers where texts with similar meaning end up close together", "The token IDs of the text", "A summary written by a model"]
+    answer: 1
+    explanation: Similarity in meaning becomes geometric closeness, which makes semantic search possible.
+  - id: dq.aie.9
+    stage: stage.aie.rag
+    stem: What does cosine similarity between two embedding vectors measure?
+    options: ["The difference in their lengths", "The angle between them, from -1 (opposite) to 1 (same direction)", "How many dimensions they share", "The probability they are equal"]
+    answer: 1
+    explanation: Cosine similarity compares direction and ignores length.
+  - id: dq.aie.10
+    stage: stage.aie.rag
+    stem: What is the main purpose of retrieval-augmented generation (RAG)?
+    options: ["To make the model smaller", "To ground answers in relevant documents retrieved at question time", "To train the model on new data", "To remove the need for prompts"]
+    answer: 1
+    explanation: RAG adds up-to-date or private knowledge to the prompt without retraining the model.
+  - id: dq.aie.11
+    stage: stage.aie.agents
+    stem: In tool calling, who actually runs the tool?
+    options: ["The model provider's servers", "Your application code, after the model returns a tool name and arguments", "The model itself, inside its weights", "The user's browser"]
+    answer: 1
+    explanation: The model only requests a call; your code decides whether and how to run it, then returns the result.
+  - id: dq.aie.12
+    stage: stage.aie.agents
+    stem: What does the Model Context Protocol (MCP) standardise?
+    options: ["How models are trained", "How applications expose tools, resources and prompts to AI clients", "A file format for embeddings", "A pricing model for APIs"]
+    answer: 1
+    explanation: An MCP server built once can be used by any MCP client, instead of one custom integration per app.
+  - id: dq.aie.13
+    stage: stage.aie.agents
+    stem: Which description fits a LangGraph application?
+    options: ["A single prompt template", "A graph of nodes and edges that read and update a shared state", "A vector database", "A model hosting service"]
+    answer: 1
+    explanation: Nodes do work, edges (including conditional ones) decide what runs next, and state flows between them.
+  - id: dq.aie.14
+    stage: stage.aie.evals
+    stem: Why build an evaluation set before changing a prompt?
+    options: ["Providers require it", "So every change is measured on the same examples instead of judged by a few tries", "To reduce token costs", "To speed up the model"]
+    answer: 1
+    explanation: A fixed set of cases with expected outcomes shows whether a change helped or quietly broke something.
+  - id: dq.aie.15
+    stage: stage.aie.evals
+    stem: What must you do before trusting an LLM-as-a-judge evaluator?
+    options: ["Nothing; models grade consistently", "Check its grades against a sample of human labels", "Use the same model that produced the answers", "Give it no rubric so it is unbiased"]
+    answer: 1
+    explanation: A judge is itself a model output; measure how often it agrees with careful human grading.
+coding:
+  - id: dc.aie.1
+    stage: stage.aie.llm-apis
+    title: A streamed model call
+    prompt: >
+      Write a script that sends one question to a model API of your choice, streams the answer to the
+      terminal as it arrives, and prints the input and output token counts at the end.
+    solved_when: The answer appears word by word, and the token counts come from the API's usage data rather than being estimated.
+  - id: dc.aie.2
+    stage: stage.aie.rag
+    title: Top-k by cosine similarity
+    prompt: >
+      Given a list of `(text, vector)` pairs and a query vector, write `top_k(query, items, k)` that returns the
+      k texts with the highest cosine similarity, highest first. Use NumPy or plain Python.
+    solved_when: Your tests pass for a query equal to one item's vector (that item ranks first) and for vectors of different lengths pointing the same way (similarity 1.0).
+  - id: dc.aie.3
+    stage: stage.aie.agents
+    title: A minimal tool-calling loop
+    prompt: >
+      Using any provider SDK, give the model one tool, `add(a, b)`, and ask "What is 1234 + 5678?". Run the
+      tool when the model asks, send the result back, and stop when the model gives its final answer.
+    solved_when: Your loop handles a tool request, returns the result in the provider's tool-result format, and prints 6912 in the final answer.

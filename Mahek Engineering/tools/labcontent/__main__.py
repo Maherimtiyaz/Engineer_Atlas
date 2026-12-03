@@ -18,7 +18,17 @@ def main(argv: list[str] | None = None) -> int:
     b = sub.add_parser("build", help="validate, then compile to JSON")
     b.add_argument("content")
     b.add_argument("out")
+    imp = sub.add_parser("atlas-import", help="write a review file from the Engineer's Atlas index.html")
+    imp.add_argument("index_html")
+    imp.add_argument("out")
     args = parser.parse_args(argv)
+
+    if args.cmd == "atlas-import":
+        from .atlas_import import write_review
+        summary = write_review(args.index_html, args.out)
+        print("review file written: " + ", ".join(f"{v} {k}" for k, v in summary.items()))
+        return 0
+
 
     content = load_content(args.content)
     if args.cmd == "validate":

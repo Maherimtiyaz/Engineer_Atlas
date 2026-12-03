@@ -1,0 +1,98 @@
+id: assessment.diagnostic.software-engineering-fundamentals
+kind: diagnostic
+path: path.software-engineering-fundamentals
+title: Software Engineering Fundamentals - diagnostic
+intro: About 20 minutes. Everyday tools; skip what you clearly know.
+questions:
+  - id: dq.sef.1
+    stage: stage.sef.linux-shell
+    stem: What permissions does `chmod 640 notes.txt` set?
+    options: ["Owner read and write; group read; others nothing", "Owner read, write and execute; group read; others nothing", "Everyone read and write", "Owner read; group write; others nothing"]
+    answer: 0
+    explanation: 6 is read + write, 4 is read, 0 is nothing, for owner, group and others in that order.
+  - id: dq.sef.2
+    stage: stage.sef.linux-shell
+    stem: What does `cmd1 | cmd2` do?
+    options: ["Runs both commands at once, independently", "Sends the standard output of cmd1 to the standard input of cmd2", "Runs cmd2 only if cmd1 fails", "Writes cmd1's output to a file named cmd2"]
+    answer: 1
+    explanation: A pipe connects one program's output to the next program's input.
+  - id: dq.sef.3
+    stage: stage.sef.linux-shell
+    stem: Which command searches every file under the current directory for the text TODO?
+    options: ["find TODO .", "grep -r \"TODO\" .", "ls -R | TODO", "cat * TODO"]
+    answer: 1
+    explanation: "`grep -r` searches recursively; `find` matches file names and attributes, not contents (unless combined with grep)."
+  - id: dq.sef.4
+    stage: stage.sef.git
+    stem: What is the difference between `git fetch` and `git pull`?
+    options: ["They are the same", "`fetch` downloads remote commits without changing your branch; `pull` fetches and then merges or rebases", "`fetch` uploads; `pull` downloads", "`pull` only works on main"]
+    answer: 1
+    explanation: Fetching first lets you inspect what changed before integrating it.
+  - id: dq.sef.5
+    stage: stage.sef.git
+    stem: You committed too early and want to undo the last commit but keep its changes staged. Which command?
+    options: ["git reset --hard HEAD~1", "git reset --soft HEAD~1", "git revert HEAD", "git checkout HEAD~1"]
+    answer: 1
+    explanation: "`--soft` moves the branch back one commit and leaves the changes staged; `--hard` would discard them."
+  - id: dq.sef.6
+    stage: stage.sef.git
+    stem: What does `git rebase main` do on a feature branch?
+    options: ["Deletes main", "Replays the feature branch's commits on top of main, giving a linear history", "Creates a merge commit", "Pushes the branch"]
+    answer: 1
+    explanation: Rebasing rewrites the feature commits, so avoid rebasing commits others have already pulled.
+  - id: dq.sef.7
+    stage: stage.sef.testing
+    stem: What is a pytest fixture?
+    options: ["A test that always passes", "Reusable setup that pytest injects into a test through a parameter with the fixture's name", "A configuration file", "A mocked network call"]
+    answer: 1
+    explanation: Fixtures can also clean up after the test, and can be shared across files through conftest.py.
+  - id: dq.sef.8
+    stage: stage.sef.testing
+    stem: Why replace an external HTTP API with a mock in a unit test?
+    options: ["Mocks make code run faster in production", "So the test is fast, repeatable and checks your code rather than the network", "Because pytest cannot make network calls", "To increase coverage numbers"]
+    answer: 1
+    explanation: The real API can still be checked in a smaller number of integration tests.
+  - id: dq.sef.9
+    stage: stage.sef.testing
+    stem: What does `@pytest.mark.parametrize` do?
+    options: ["Marks a test as slow", "Runs the same test function with several sets of inputs", "Skips a test on some platforms", "Generates random inputs"]
+    answer: 1
+    explanation: Each parameter set appears as its own test case in the report.
+  - id: dq.sef.10
+    stage: stage.sef.debugging
+    stem: What does calling `breakpoint()` in Python 3.7+ do by default?
+    options: ["Raises an exception", "Stops the program and opens the pdb debugger at that line", "Prints the stack", "Ends the program"]
+    answer: 1
+    explanation: It calls `sys.breakpointhook()`, which starts pdb unless configured otherwise (for example with PYTHONBREAKPOINT).
+  - id: dq.sef.11
+    stage: stage.sef.debugging
+    stem: In a Python traceback, where is the line that actually raised the error?
+    options: ["At the top", "At the bottom, just above the exception message", "In the middle", "It is not shown"]
+    answer: 1
+    explanation: Tracebacks list the most recent call last.
+  - id: dq.sef.12
+    stage: stage.sef.debugging
+    stem: A script is slow and you do not know why. What is a good first step?
+    options: ["Rewrite it in another language", "Profile it, for example with `python -m cProfile -s cumulative script.py`", "Add caching everywhere", "Buy a faster machine"]
+    answer: 1
+    explanation: Measure first; the slow part is often not where you expect.
+coding:
+  - id: dc.sef.1
+    stage: stage.sef.linux-shell
+    title: Count lines of Python
+    prompt: Write one shell command that prints the total number of lines in all `.py` files under the current directory, including sub-folders.
+    solved_when: Your command handles nested folders and file names with spaces (for example using `find ... -print0 | xargs -0 wc -l` or `find ... -exec cat {} + | wc -l`).
+  - id: dc.sef.2
+    stage: stage.sef.git
+    title: A clean feature branch
+    prompt: >
+      In a scratch repository, create a branch, make two commits, then bring in a new commit from main by
+      rebasing, and squash your two commits into one before merging.
+    solved_when: "`git log --oneline --graph` shows a straight line with your single squashed commit on top of main's latest commit."
+  - id: dc.sef.3
+    stage: stage.sef.testing
+    title: Test a slugify function
+    prompt: >
+      Write `slugify(text)` (lowercase, spaces and punctuation become single hyphens, no leading or trailing
+      hyphens) and a parametrized pytest test with at least 5 cases.
+    solved_when: Your tests cover empty text, repeated spaces, punctuation and an already-valid slug, and all pass.

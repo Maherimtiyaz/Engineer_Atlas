@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 const ROUTES: Array<[string, RegExp]> = [
-  ['/', /What to do next/],
+  ['/', /Choose your first path/],
   ['/paths', /Career roadmaps/],
   ['/paths/path.python-backend-engineer', /Python Backend Engineer/],
   ['/topics', /Topics by subject/],
@@ -17,6 +17,8 @@ const ROUTES: Array<[string, RegExp]> = [
   ['/search', /Search the Lab/],
   ['/tutor', /AI tutor/],
   ['/lessons/lesson.python.async.coroutines-and-the-loop', /Coroutines and the event loop/],
+  ['/paths/path.ai-engineer-with-python', /AI Engineer with Python/],
+  ['/paths/path.dsa-and-interview-preparation/diagnostic', /DSA and Interview Preparation - diagnostic/],
 ];
 
 function trackErrors(page: Page): string[] {
@@ -36,7 +38,8 @@ for (const [route, heading] of ROUTES) {
 }
 
 for (const mode of ['light', 'paper', 'night'] as const) {
-  for (const route of ['/', '/lessons/lesson.python.async.coroutines-and-the-loop', '/progress']) {
+  for (const route of ['/', '/lessons/lesson.python.async.coroutines-and-the-loop', '/progress',
+    '/paths/path.python-backend-engineer/diagnostic', '/paths/path.ai-engineer-with-python']) {
     test(`no serious accessibility violations: ${route} (${mode})`, async ({ page }) => {
       await page.goto('./#/');
       await page.getByLabel('Reading mode').selectOption(mode);
@@ -51,8 +54,16 @@ for (const mode of ['light', 'paper', 'night'] as const) {
   }
 }
 
+async function startBackendPath(page: Page) {
+  await page.goto('./#/paths');
+  const card = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Python Backend Engineer' }) });
+  await card.getByRole('button', { name: 'Start without it' }).click();
+  await expect(card.getByText('Current')).toBeVisible();
+}
+
 test('study flow: continue, quiz, note, mark done, progress moves on', async ({ page }) => {
   const errors = trackErrors(page);
+  await startBackendPath(page);
   await page.goto('./#/');
   await page.getByRole('main').getByRole('link', { name: 'Continue' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Coroutines and the event loop' })).toBeVisible();
@@ -74,7 +85,7 @@ test('study flow: continue, quiz, note, mark done, progress moves on', async ({ 
 
   await page.goto('./#/');
   await expect(page.getByRole('main').getByText('Running tasks concurrently')).toBeVisible();
-  await expect(page.getByText('1 of 2 available lessons done')).toBeVisible();
+  await expect(page.getByText('1 of 2 available lessons complete')).toBeVisible();
 
   await page.goto('./#/notes');
   await expect(page.getByText('await yields to the event loop')).toBeVisible();
@@ -102,6 +113,7 @@ test('the built page carries a Content-Security-Policy', async ({ request }) => 
 
 // Regression: the global link colour once overrode button text, making "Continue" blue on blue.
 test('text on accent buttons is readable', async ({ page }) => {
+  await startBackendPath(page);
   for (const mode of ['light', 'paper', 'night'] as const) {
     await page.goto('./#/');
     await page.getByLabel('Reading mode').selectOption(mode);
@@ -113,4 +125,48 @@ test('text on accent buttons is readable', async ({ page }) => {
       expect(fg, `${mode}: text and background must differ`).not.toBe(bg);
     }
   }
+});
+
+test('diagnostic marks a stage Known; skipping it completes the shared lessons in both paths', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto('./#/paths/path.ai-engineer-with-python/diagnostic');
+  // Stage "Python for AI apps": answer both of its questions correctly.
+  await page.getByLabel('About 2 seconds').check();
+  await page.getByLabel(/The event loop is blocked for 3 seconds/).check();
+  // Leave the rest unanswered (they count as not known), rate one coding task.
+  await page.getByRole('radio', { name: 'Partly' }).first().check();
+  await page.getByRole('button', { name: 'See my results' }).click();
+
+  await expect(page.getByRole('heading', { name: 'Your diagnostic results' })).toBeVisible();
+  const results = page.getByRole('listitem').filter({ hasText: 'Python for AI apps:' });
+  await expect(results).toContainText('Known');
+  await expect(page.getByRole('listitem').filter({ hasText: 'LLM fundamentals and model APIs:' })).toContainText('New');
+
+  await page.getByRole('button', { name: 'Skip 2 lessons in stages marked Known' }).click();
+  await expect(page.getByText('2 lessons marked as skipped')).toBeVisible();
+  await expect(page.getByText('2 of 2 available lessons complete.')).toBeVisible();
+
+  // The same two lessons belong to the Python Backend path: they count there too, once each.
+  await page.goto('./#/paths/path.python-backend-engineer');
+  await expect(page.getByText('2 of 2 available lessons complete.')).toBeVisible();
+
+  // The skip can be undone from the lesson page.
+  await page.goto('./#/lessons/lesson.python.async.coroutines-and-the-loop');
+  await expect(page.getByText('Skipped as known')).toBeVisible();
+  await page.getByRole('button', { name: 'Undo the skip' }).click();
+  await expect(page.getByText('Skipped as known')).toHaveCount(0);
+
+  // The AI path is now current and the dashboard continues with it.
+  await page.goto('./#/');
+  await expect(page.getByRole('main').getByText('AI Engineer with Python › Python for AI apps')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('first visit offers the paths; choosing one starts its diagnostic', async ({ page }) => {
+  await page.goto('./#/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Choose your first path' })).toBeVisible();
+  const card = page.getByRole('listitem').filter({ hasText: 'DSA and Interview Preparation' });
+  await card.getByRole('link', { name: 'Start with the diagnostic' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'DSA and Interview Preparation - diagnostic' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Dynamic programming' })).toBeVisible();
 });

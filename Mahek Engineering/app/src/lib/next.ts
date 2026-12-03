@@ -1,4 +1,4 @@
-import { lessonById, pathLessonIds } from './catalog';
+import { lessonById, pathLessonIds, stageLessonIds } from './catalog';
 import type { Catalog, LessonSummary } from './types';
 
 export interface Position {
@@ -8,15 +8,15 @@ export interface Position {
 }
 
 /**
- * The next lesson to study on a path: the first lesson, in path order, that is not done and whose
- * prerequisites are all done. Returns null when everything available is finished.
+ * The next lesson to study on a path: the first lesson, in path order, that is not complete and whose
+ * prerequisites are all complete. "Complete" means done, or skipped because a diagnostic showed the stage is
+ * known. Returns null when everything available is complete.
  */
 export function nextLesson(catalog: Catalog, pathId: string, done: ReadonlySet<string>): Position | null {
   const path = catalog.paths.find((p) => p.id === pathId);
   if (!path) return null;
   for (const stage of path.stages) {
-    const tmp: Catalog = { ...catalog, paths: [{ ...path, stages: [stage] }] };
-    for (const id of pathLessonIds(tmp, pathId)) {
+    for (const id of stageLessonIds(catalog, stage)) {
       if (done.has(id)) continue;
       const lesson = lessonById(catalog, id);
       if (!lesson) continue;

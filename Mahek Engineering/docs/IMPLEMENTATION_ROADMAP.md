@@ -41,13 +41,26 @@ Claude Code]. Writing content (lessons, quizzes, problems) is the biggest cost a
   My Progress in all three reading modes (Playwright). A Lighthouse score was not measured; axe is the
   check used instead. Three reading modes are available.
 
-**M2: Learning paths and curriculum engine**, M (+ content)
-- [ ] Paths → stages → items, with one lesson shared by two paths shown once and its progress counted in
-  both (test).
-- [ ] 4 MVP paths with stages; diagnostics for each (≥ 12 questions + 3 coding tasks).
-- [ ] The Dashboard "Continue" button always points to the next unfinished, unlocked item (tests for 5
-  scenarios).
-- [ ] The Atlas importer maps the 126 topics into a review file; nothing is published without review.
+**M2: Learning paths and curriculum engine**, M (+ content). **Status 2026-12-03: done.**
+- [x] Paths → stages → items, with one lesson shared by two paths shown once and its progress counted in
+  both: the two async lessons belong to Python Backend Engineer and AI Engineer with Python. Unit test plus
+  a browser test show "2 of 2" complete in both paths after one skip.
+- [x] 4 MVP paths with stages and topics: Python Backend Engineer (6 stages), AI Engineer with Python (7),
+  DSA and Interview Preparation (9), Software Engineering Fundamentals (4). Each has a diagnostic: 14, 15,
+  13 and 12 original questions plus 3 coding tasks each. The validator enforces a minimum of 12 questions
+  and 3 coding tasks, and that every question belongs to a stage of its path. Stage verdicts: Known
+  (≥ 80%), Gap (40–79%), New (< 40%). Coding tasks are self-rated against a "solved when" rule until
+  M5 adds automatic checking.
+- [x] Continue always points to the next lesson that is not complete and whose prerequisites are
+  complete. Lessons skipped as known count as complete and can be undone. 9 unit-test scenarios: fresh
+  start, after completion, locked prerequisite, skipped stage, chapter expansion, all-planned path,
+  duplicate within a path, a shared lesson, a finished path.
+- [x] Atlas importer: `labcontent atlas-import` reads the Atlas `index.html` (unchanged) and writes
+  `content/review/atlas-import.yaml`. It covers 126 topics, 113 mapped to a Lab area, 13 left for a
+  decision (security, go-to-market and deep systems topics), and 1,455 links, all `unverified` and
+  `decision: pending`. The compiler never reads `content/review/`.
+- Note: diagnostic answers ship to the browser, which is fine for self-assessment. Tamper-proof grading
+  waits for server-side checking (D6).
 
 **M3: Video library and lesson experience**, M (+ content)
 - [ ] Every Tier 1 resource in `RESOURCE_CATALOGUE.md` has all the metadata fields, `last_verified_at`, and

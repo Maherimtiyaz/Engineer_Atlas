@@ -70,6 +70,10 @@ def build_catalog(c: Content) -> dict[str, Any]:
         "courses": courses,
         "paths": c.paths,
         "lessons": lessons,
+        "assessments": [{
+            "id": a["id"], "kind": a["kind"], "path": a["path"], "title": a.get("title", ""),
+            "questions": len(a.get("questions") or []), "coding": len(a.get("coding") or []),
+        } for a in c.assessments],
     })
 
 
@@ -94,6 +98,21 @@ def build_lesson(le: dict[str, Any]) -> dict[str, Any]:
         q["options_html"] = [_inline(o) for o in q.get("options") or []]
         if q.get("explanation"):
             q["explanation_html"] = _inline(q["explanation"])
+    return out
+
+
+def build_assessment(a: dict[str, Any]) -> dict[str, Any]:
+    out = _clean(a)
+    if out.get("intro"):
+        out["intro_html"] = _inline(out["intro"])
+    for q in out.get("questions") or []:
+        q["stem_html"] = _inline(q.get("stem"))
+        q["options_html"] = [_inline(o) for o in q.get("options") or []]
+        if q.get("explanation"):
+            q["explanation_html"] = _inline(q["explanation"])
+    for x in out.get("coding") or []:
+        x["prompt_html"] = _inline(x.get("prompt"))
+        x["solved_when_html"] = _inline(x.get("solved_when"))
     return out
 
 
@@ -123,6 +142,7 @@ def compile_content(c: Content, out: Path | str) -> dict[str, int]:
     if out.exists():
         shutil.rmtree(out)
     (out / "lessons").mkdir(parents=True)
+    (out / "assessments").mkdir()
 
     def write(path: Path, data: Any) -> None:
         path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -130,7 +150,10 @@ def compile_content(c: Content, out: Path | str) -> dict[str, int]:
     write(out / "catalog.json", build_catalog(c))
     for le in c.lessons:
         write(out / "lessons" / f"{le['id']}.json", build_lesson(le))
+    for a in c.assessments:
+        write(out / "assessments" / f"{a['id']}.json", build_assessment(a))
     search = build_search(c)
     write(out / "search.json", search)
     return {"lessons": len(c.lessons), "resources": len(c.resources), "paths": len(c.paths),
+            "assessments": len(c.assessments),
             "search_docs": len(search)}

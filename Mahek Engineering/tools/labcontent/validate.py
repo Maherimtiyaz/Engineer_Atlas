@@ -13,6 +13,10 @@ LANGUAGES = {"en", "hi"}
 RESOURCE_TYPES = {"playlist", "video", "doc", "course", "book", "lab", "repo"}
 LESSON_TYPES = {"video", "text", "note", "exercise"}
 STAGE_ITEM_TYPES = {"lesson", "course", "chapter"}
+ASSESSMENT_KINDS = {"diagnostic", "stage_gate", "mock"}
+# M2 acceptance: every diagnostic has at least this many questions and coding tasks.
+DIAGNOSTIC_MIN_QUESTIONS = 12
+DIAGNOSTIC_MIN_CODING = 3
 LESSON_REQUIRED = ("id", "title", "type", "track", "objectives", "completion")
 
 
@@ -72,11 +76,15 @@ def collect_errors(c: Content) -> list[str]:
     course_ids = _ids(c.courses, "course", errors)
     path_ids = _ids(c.paths, "path", errors)
     lesson_ids = _ids(c.lessons, "lesson", errors)
+    assessment_ids = _ids(c.assessments, "assessment", errors)
     chapter_ids = [str(ch.get("id")) for co in c.courses for ch in co.get("chapters") or [] if ch.get("id")]
     stage_ids = [str(s.get("id")) for p in c.paths for s in p.get("stages") or [] if s.get("id")]
 
+    question_ids = [str(q.get("id")) for le in c.lessons for q in le.get("quiz") or [] if q.get("id")]
+    question_ids += [str(q.get("id")) for a in c.assessments for q in a.get("questions") or [] if q.get("id")]
+    coding_ids = [str(x.get("id")) for a in c.assessments for x in a.get("coding") or [] if x.get("id")]
     all_ids = (track_ids + subject_ids + provider_ids + resource_ids + course_ids + path_ids + lesson_ids
-               + chapter_ids + stage_ids)
+               + chapter_ids + stage_ids + assessment_ids + question_ids + coding_ids)
     for dup, n in Counter(all_ids).items():
         if n > 1:
             errors.append(f"duplicate id '{dup}' is used {n} times; ids must be unique across all content")
@@ -159,8 +167,15 @@ def collect_errors(c: Content) -> list[str]:
     # Paths
     chapters = set(chapter_ids)
     courses = set(course_ids)
+    known_topics = {t for tr in c.tracks + c.cs_subjects for t in tr.get("topics") or []}
+    assessments = set(assessment_ids)
     for p in c.paths:
+        if p.get("diagnostic") and p["diagnostic"] not in assessments:
+            errors.append(f"path '{p.get('id')}': unknown diagnostic '{p['diagnostic']}'")
         for st in p.get("stages") or []:
+            for topic in st.get("topics") or []:
+                if topic not in known_topics:
+                    errors.append(f"path '{p.get('id')}': stage '{st.get('id')}' names unknown topic '{topic}'")
             items = st.get("items") or []
             if not items and not st.get("planned"):
                 errors.append(f"path '{p.get('id')}': stage '{st.get('id')}' has no items "
@@ -173,6 +188,39 @@ def collect_errors(c: Content) -> list[str]:
                                   f"{sorted(STAGE_ITEM_TYPES)}")
                 elif ref not in target:
                     errors.append(f"path '{p.get('id')}': unknown {kind} '{ref}'")
+
+    # Assessments
+    path_stages = {str(p.get("id")): {str(s.get("id")) for s in p.get("stages") or []} for p in c.paths}
+    for a in c.assessments:
+        aid = a.get("id", a.get("_file", "?"))
+        if a.get("kind") not in ASSESSMENT_KINDS:
+            errors.append(f"assessment '{aid}': kind must be one of {sorted(ASSESSMENT_KINDS)}")
+        stages = path_stages.get(str(a.get("path")))
+        if stages is None:
+            errors.append(f"assessment '{aid}': unknown path '{a.get('path')}'")
+            stages = set()
+        questions = a.get("questions") or []
+        coding = a.get("coding") or []
+        for q in questions:
+            opts, ans = q.get("options") or [], q.get("answer")
+            if not q.get("id") or not q.get("stem") or len(opts) < 2:
+                errors.append(f"assessment '{aid}': question needs id, stem and at least 2 options")
+            elif not isinstance(ans, int) or not 0 <= ans < len(opts):
+                errors.append(f"assessment '{aid}': question '{q.get('id')}' answer index is out of range")
+            if q.get("stage") not in stages:
+                errors.append(f"assessment '{aid}': question '{q.get('id')}' names a stage not in its path")
+        for x in coding:
+            if not x.get("id") or not x.get("prompt") or not x.get("solved_when"):
+                errors.append(f"assessment '{aid}': coding task needs id, prompt and solved_when")
+            if x.get("stage") not in stages:
+                errors.append(f"assessment '{aid}': coding task '{x.get('id')}' names a stage not in its path")
+        if a.get("kind") == "diagnostic":
+            if len(questions) < DIAGNOSTIC_MIN_QUESTIONS:
+                errors.append(f"assessment '{aid}': a diagnostic needs at least {DIAGNOSTIC_MIN_QUESTIONS} "
+                              f"questions (has {len(questions)})")
+            if len(coding) < DIAGNOSTIC_MIN_CODING:
+                errors.append(f"assessment '{aid}': a diagnostic needs at least {DIAGNOSTIC_MIN_CODING} "
+                              f"coding tasks (has {len(coding)})")
 
     return errors
 

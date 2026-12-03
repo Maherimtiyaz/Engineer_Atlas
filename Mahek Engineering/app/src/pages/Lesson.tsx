@@ -108,7 +108,7 @@ export function LessonPage() {
   const { id = '' } = useParams();
   const cat = useCatalog();
   const lesson = useAsync(() => loadLesson(id), [id]);
-  const { done, setStatus } = useLearner();
+  const { done, skipped, completed, setStatus } = useLearner();
   if (cat.status === 'loading' || lesson.status === 'loading') return <Loading />;
   if (cat.status === 'error') return <ErrorBox error={cat.error} />;
   if (lesson.status === 'error') return <ErrorBox error={lesson.error} />;
@@ -117,7 +117,8 @@ export function LessonPage() {
   const summary = lessonById(c, l.id);
   const course = c.courses.find((x) => x.id === summary?.course);
   const isDone = done.has(l.id);
-  const missingPrereqs = (l.prerequisites ?? []).filter((p) => !done.has(p));
+  const isSkipped = skipped.has(l.id);
+  const missingPrereqs = (l.prerequisites ?? []).filter((p) => !completed.has(p));
 
   return (
     <article>
@@ -126,6 +127,7 @@ export function LessonPage() {
         {l.est_min && <Pill>About {l.est_min} min</Pill>}
         {l.topics.map((t) => <Pill key={t}>{t}</Pill>)}
         {isDone && <Pill>Done</Pill>}
+        {isSkipped && <Pill>Skipped as known</Pill>}
       </div>
 
       {missingPrereqs.length > 0 && (
@@ -164,6 +166,10 @@ export function LessonPage() {
 
       <Section title="Finish">
         <p className="text-muted">Done when: {l.completion_html ? <Compiled html={l.completion_html} /> : l.completion}</p>
+        {isSkipped && (
+          <p className="text-sm text-muted">You skipped this lesson because your diagnostic marked its stage as Known.
+            {' '}<button type="button" className="underline" onClick={() => void setStatus(l.id, 'in_progress')}>Undo the skip</button></p>
+        )}
         <button
           type="button"
           onClick={() => void setStatus(l.id, isDone ? 'in_progress' : 'done')}

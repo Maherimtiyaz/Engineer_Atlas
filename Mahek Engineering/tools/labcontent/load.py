@@ -19,6 +19,7 @@ class Content:
     courses: list[dict[str, Any]] = field(default_factory=list)
     paths: list[dict[str, Any]] = field(default_factory=list)
     lessons: list[dict[str, Any]] = field(default_factory=list)
+    assessments: list[dict[str, Any]] = field(default_factory=list)
     # Problems found while reading files (bad YAML, missing front matter). Reported by validate().
     load_errors: list[str] = field(default_factory=list)
 
@@ -82,6 +83,12 @@ def load_content(root: Path | str) -> Content:
         if data:
             data["_file"] = f.name
             c.paths.append(data)
+
+    for f in sorted((root / "assessments").glob("*.yaml")):
+        data = _read_yaml(f, errors)
+        if data:
+            data["_file"] = f.name
+            c.assessments.append(data)
 
     for f in sorted((root / "lessons").glob("*.md")):
         lesson = _read_lesson(f, errors)
