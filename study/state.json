@@ -5,7 +5,7 @@
     "site": "https://maherimtiyaz.github.io/Islamic_Studies_Atlas/",
     "daily_minutes": 90,
     "topic": "fa_aqidah",
-    "day": 8,
+    "day": 9,
     "completed": [],
     "alongside": {
       "quran": "b_tajweed",
@@ -19,26 +19,29 @@
     "roadmap": "study/roadmap.md",
     "repo": "ai-engineering-lab (the learner's own)",
     "week": 1,
-    "day": 2,
+    "day": 3,
     "backend": {
       "stage": "weeks 1-4: build what was learned from Sriniously (already completed by the learner, do not assign its lectures except as optional refresh); weeks 5-12: CMU 15-445 F24, Hussein Nasser Intermediate, Hello Interview Deep Dives, ByteByteGo per roadmap",
-      "next": "Week 1 Day 2: get one note, update, delete; 404 for missing notes",
+      "next": "Week 1 Day 3: validation rules + search and limit in the URL",
       "done": [
-        "W1D1 FastAPI create + list notes"
+        "W1D1 FastAPI create + list notes",
+        "W1D2 get/update/delete + 404"
       ]
     },
     "ai_track": {
       "course": "anthropics/courses",
-      "next": "Week 1 Day 2: a chat that remembers (history list); chat.py without streaming",
+      "next": "Week 1 Day 3: streaming + token cost",
       "done": [
         "3B1B LLMs briefly",
-        "hello.py"
+        "hello.py",
+        "W1D2 chat with memory (history list)"
       ]
     },
-    "neetcode_next": "1 Two Sum",
+    "neetcode_next": "49 Group Anagrams",
     "neetcode_done": [
       "217 Contains Duplicate",
-      "242 Valid Anagram"
+      "242 Valid Anagram",
+      "1 Two Sum"
     ],
     "atlas_path_paused": {
       "track": "ceiling",
@@ -93,6 +96,11 @@
       "date": "2026-12-02",
       "islamic": "fa_aqidah day 7 (project 2 part 2: comparison write-up)",
       "ai": "W1D1 (simple format restart): FastAPI create+list notes; hello.py; LC 242"
+    },
+    {
+      "date": "2026-12-03",
+      "islamic": "fa_aqidah day 8 (conviction, the muqallid)",
+      "ai": "W1D2 (planned): get/update/delete + 404; chat with memory; LC 1 Two Sum"
     }
   ]
 }

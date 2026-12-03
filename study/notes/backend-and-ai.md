@@ -7,3 +7,9 @@ Compiled from the daily plans. Add your own notes under each day.
 1. What does POST /notes return, and why 201 and not 200?
 2. The 3 things Claude sends back (text, stop_reason, usage), in my words:
 3. What confused me today?
+
+## 2026-12-03 (Day 2)
+
+1. Why is a missing note a 404 and not a 500?
+2. Where does the chat's "memory" actually live?
+3. What confused me today?

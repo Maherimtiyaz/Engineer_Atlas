@@ -329,3 +329,36 @@ ______
 ## Questions for a teacher
 -
 ```
+
+## 2026-12-03
+
+```
+# 0.1 Basic creed — Day 8: conviction and the muqallid
+Date: 2026-12-03
+
+## Key ideas in plain words
+- Farḍ ʿayn creed = knowing and firmly believing the content of the six
+  pillars. It does not require mastering kalām (theological argument).
+- muqallid = someone who believes by following others, without knowing a
+  proof. Later Ashʿarī manuals debated whether such faith is valid; the
+  prevailing view among them is that it is valid, though some held that a
+  capable person who neglects reflection is sinful.
+- yaqīn = certainty: firm conviction without doubt. The article
+  describes how it grows or weakens: ______
+
+## Definitions
+- taqlīd: following another's view without knowing its proof
+- naẓar: reflection / reasoning about the proofs
+- yaqīn: certainty    - shakk: doubt
+
+## Three questions
+1. What is the minimum creed every Muslim must hold?
+2. Why did scholars distinguish firm belief from knowing the proofs?
+3. One thing from the article I can practise this week: ______
+
+## Tajwīd (alongside)
+- What lesson 7 covered: ______
+
+## Questions for a teacher
+-
+```
