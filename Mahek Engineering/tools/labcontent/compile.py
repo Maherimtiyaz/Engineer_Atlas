@@ -16,7 +16,7 @@ from typing import Any
 
 from markdown_it import MarkdownIt
 
-from .harness import problem_test_filename, runner_source
+from .harness import HELPER_SOURCE, problem_test_filename, runner_source
 from .load import Content
 from .validate import validate
 
@@ -152,6 +152,9 @@ def build_problem(p: dict[str, Any]) -> dict[str, Any]:
     out.pop("tests", None)
     # The downloadable test file contains every case (hidden ones too): in this browser-only version tests are
     # for self-practice, not tamper-proof grading (docs/CODE_EXECUTION_SECURITY.md §2).
+    # All cases, for in-browser Check (M5a). Hidden cases are shown only as pass/fail in the app.
+    out["check_tests"] = [{"args": t["args"], "expected": t["expected"], "visible": bool(t.get("visible"))}
+                          for t in p.get("tests") or []]
     out["test_file_name"] = problem_test_filename(p)
     out["test_file"] = runner_source(p)
     return out
@@ -200,6 +203,8 @@ def compile_content(c: Content, out: Path | str) -> dict[str, int]:
         write(out / "assessments" / f"{a['id']}.json", build_assessment(a))
     for p in c.problems:
         write(out / "problems" / f"{p['id']}.json", build_problem(p))
+    # The same helper code the downloadable test files use, for the in-browser runner.
+    (out / "harness.py").write_text(HELPER_SOURCE, encoding="utf-8")
     for rid, pl in c.playlists.items():
         write(out / "playlists" / f"{rid}.json", _clean(pl))
     search = build_search(c)

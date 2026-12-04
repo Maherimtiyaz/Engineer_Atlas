@@ -227,11 +227,17 @@ test('an imported playlist lists videos in order and remembers what was watched'
     'href', 'https://www.youtube.com/watch?v=ccc&list=PLKnIA16_Rmva_oZ9F4ayUu9qcWgF7Fyc0');
   await page.getByLabel('Watched: Sample video one').check();
   await expect(page.getByText('1 of 3 watched')).toBeVisible();
-  // The tick is saved to IndexedDB right after the click; reload until the stored value is read back.
-  await expect(async () => {
-    await page.reload();
-    await expect(page.getByLabel('Watched: Sample video one')).toBeChecked({ timeout: 1000 });
-  }).toPass({ timeout: 10_000 });
+  // Wait until the tick is stored in IndexedDB (reloading earlier could abort the write), then reload.
+  await expect.poll(() => page.evaluate(() => new Promise<number>((resolve) => {
+    const req = indexedDB.open('mahek-lab');
+    req.onsuccess = () => {
+      const tx = req.result.transaction('videoProgress', 'readonly');
+      const count = tx.objectStore('videoProgress').count();
+      count.onsuccess = () => { resolve(count.result); req.result.close(); };
+    };
+  })), { timeout: 10_000 }).toBe(1);
+  await page.reload();
+  await expect(page.getByLabel('Watched: Sample video one')).toBeChecked();
 });
 
 test('resources show quality notes and unconfirmed free status', async ({ page }) => {
@@ -257,7 +263,7 @@ test('problem flow: hints, test file download, submissions, revision and progres
   const errors = trackErrors(page);
   await page.goto('./#/practice/problem.two-sum');
   await expect(page.getByText('two_sum([2,7,11,15], 9) → [0,1]')).toBeVisible();
-  await expect(page.getByText('Plus 3 more tests in the test file.')).toBeVisible();
+  await expect(page.getByText('Plus 3 hidden tests, run by Check.')).toBeVisible();
 
   // Hints appear one at a time.
   await page.getByRole('button', { name: 'Show hint 1 of 2' }).click();
@@ -265,6 +271,7 @@ test('problem flow: hints, test file download, submissions, revision and progres
   await expect(page.getByText(/Store each value/)).toHaveCount(0);
 
   // The downloaded file is a pytest file with every case, ready to run against solution.py.
+  await page.getByText('Prefer your own editor? Run the tests locally').click();
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download test_two_sum.py' }).click()]);
   expect(download.suggestedFilename()).toBe('test_two_sum.py');
   const fs = await import('node:fs/promises');
@@ -272,7 +279,7 @@ test('problem flow: hints, test file download, submissions, revision and progres
   expect(text).toContain('from solution import two_sum');
   expect(text).toContain('[1, 5, 9, 14], 23');   // a hidden case is included
 
-  // A partial result puts the problem on the revision list in 3 days.
+  // A partial result puts the problem on the revision list in 3 days (recorded by hand after a local run).
   await page.getByLabel('Your solution').fill('def two_sum(nums, target):\n    return [0, 1]');
   await page.getByLabel('Some tests passed').check();
   await page.getByRole('button', { name: 'Save submission' }).click();
@@ -284,8 +291,8 @@ test('problem flow: hints, test file download, submissions, revision and progres
   await page.getByRole('button', { name: 'Save submission' }).click();
   await expect(page.getByText(/Saved. Next review on/)).toBeVisible();
   await expect(page.getByText('Solved', { exact: true })).toBeVisible();
-  await expect(page.getByText(/^All tests passed · /)).toBeVisible();
-  await expect(page.getByText(/^Some tests passed · /)).toBeVisible();
+  await expect(page.getByText(/^All tests passed · .* · self-reported/)).toBeVisible();
+  await expect(page.getByText(/^Some tests passed · .* · self-reported/)).toBeVisible();
 
   await page.goto('./#/practice');
   const hashing = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Hashing', exact: true }) });

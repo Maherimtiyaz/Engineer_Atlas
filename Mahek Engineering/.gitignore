@@ -9,6 +9,7 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 app/public/data/
+app/public/pyodide/
 app/test-results/
 app/playwright-report/
 # Learner data must never be committed (the repository is public)

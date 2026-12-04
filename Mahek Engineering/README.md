@@ -55,6 +55,8 @@ npm install
 npm run content     # validate content/ and compile it to app/public/data/
 npm run dev         # open the printed http://localhost:5173 address
 ```
+`npm run dev` and `npm run build` first copy the pinned Pyodide runtime from `node_modules` into
+`app/public/pyodide/` (git-ignored), so Python runs in the browser with no CDN.
 
 Checks (the same ones the proposed CI runs):
 ```bash
@@ -75,6 +77,8 @@ Your progress, notes and quiz attempts are stored only in your browser (IndexedD
   `content/link-status.yaml`; the build uses its dates as "last verified".
 - Playlists: `YOUTUBE_API_KEY=... uv run labcontent playlists ../content [--only <resource-id>]` writes
   `content/playlists/<resource-id>.yaml` with every video in the playlist's own order (official YouTube Data API).
+- Problems open in a browser editor: **Run examples** and **Check all tests** run your Python with Pyodide in a
+  locked-down Web Worker (5 s limit, no network). See `docs/CODE_EXECUTION_SECURITY.md` §2.
 - Problems: `content/problems/*.yaml` (statement, starter, hints, tests with `visible: true/false`, and a
   `reference` solution that is never shipped). `cd tools && uv run labcontent check-problems ../content` proves
   every reference passes every test. Sheets: `content/sheets/*.yaml` list problem IDs.

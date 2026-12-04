@@ -15,7 +15,7 @@ Claude Code]. Writing content (lessons, quizzes, problems) is the biggest cost a
 | Daily research drop | Yes, GitHub Action | **Not necessary for the first release** (stays in Atlas) | — |
 | Reading modes | Light/Paper/Night | **Implemented** (port it) | M1 |
 | Search | Topic titles only | **Needs improvement** | M1 |
-| Quizzes, coding problems, editor, Pyodide | None | **Not implemented** | M4–M5 |
+| Quizzes, coding problems, editor, Pyodide | None | **Implemented** (M4, M5a) | M4–M5 |
 | AI tutor | None | **Not implemented** | M6 |
 | Projects workflow, skill evidence | Project ideas only | **Not implemented** | M7–M8 |
 | Accounts, sync | None | **Not implemented** | M6 |
@@ -100,11 +100,20 @@ Claude Code]. Writing content (lessons, quizzes, problems) is the biggest cost a
   tree problems), and fails for a wrong one. The learner records the result; M5 adds in-browser Run/Check that
   records results automatically.
 
-**M5a: Browser coding environment**, M
-- [ ] Monaco editor; Run and Check; the worker restarts after a timeout (test: `while True: pass` stops
-  within 6 s and the next run works).
-- [ ] CSP blocks network calls from exercise code (Playwright test); packages come only from our bundle.
-- [ ] The Pyodide runtime loads only on exercise pages; time to first run < 4 s on broadband.
+**M5a: Browser coding environment**, M. **Status 2026-12-04: done.**
+- [x] Monaco editor (0.57.0, loaded only on problem pages, with a plain text area while it loads) with
+  **Run examples** (visible cases, shows return values and printed output) and **Check all tests** (visible and
+  hidden). Check records the submission automatically ("checked in the browser") and updates the revision
+  list. Ctrl/Cmd+Enter runs. The downloadable pytest file stays available for learners who prefer their own editor.
+- [x] Time limit 5 s: the worker is terminated and replaced. Test: `while True: pass` stops in under 7 s
+  measured from the click (6 s from job start) and the next Check passes.
+- [x] Exercise code cannot make network calls: inline worker inherits the page CSP, plus an API lockdown
+  (`CODE_EXECUTION_SECURITY.md` §2). Playwright test: 8 attempts blocked, no request to another host.
+  Packages: standard library only, from our own bundle (Pyodide 314.0.8, pinned).
+- [x] Pyodide loads only on problem pages (test: none on Practice or lessons); first run under 4 s locally
+  (ready in about 2.6 s). Broadband timing on the deployed site is still to be measured once D2 is decided.
+- [x] Linked-list and tree problems work with the learner's own node classes; the editor and results pass
+  an axe accessibility check in light and night modes.
 
 **M5b: Server execution (only if D6 approves)**, L
 - [ ] The full isolation test plan (`CODE_EXECUTION_SECURITY.md` §4) passes in CI.

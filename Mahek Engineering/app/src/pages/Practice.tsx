@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Card, ErrorBox, Loading, PageHeader, Pill } from '../components/ui';
 import { loadProblem } from '../lib/catalog';
@@ -7,6 +7,11 @@ import { isDue } from '../lib/revision';
 import { useAsync } from '../lib/useAsync';
 import { useCatalog } from '../lib/useCatalog';
 import type { Catalog, Problem, ProblemSummary } from '../lib/types';
+import type { RunOutcome } from '../runner/protocol';
+import { PythonRunner, TIME_LIMIT_MS, type RunnerState } from '../runner/runner';
+
+// Monaco is large: load it only when a problem page opens.
+const CodeEditor = lazy(() => import('../components/CodeEditor').then((m) => ({ default: m.CodeEditor })));
 
 /** HTML compiled at build time from our own Markdown with raw HTML disabled. Never learner text. */
 function Compiled({ html, as: Tag = 'span' }: { html: string; as?: 'span' | 'div' }) {
@@ -136,6 +141,110 @@ const call = (p: Problem, args: unknown[]) => `${p.function}(${args.map((a) => J
 
 const RESULT_LABEL: Record<SubmissionResult, string> = { passed: 'All tests passed', partly: 'Some tests passed', failed: 'No tests passed' };
 
+const RUNNER_LABEL: Record<RunnerState, string> = {
+  idle: 'Python starts when you press Run.', loading: 'Loading Python in your browser…', ready: 'Python is ready.',
+  running: 'Running…', failed: 'Python could not start in this browser. Use the test file below instead.',
+};
+
+function OutcomeView({ problem, outcome, mode }: { problem: Problem; outcome: RunOutcome; mode: 'run' | 'check' }) {
+  if (outcome.status !== 'ok') {
+    return <pre role="alert" className="code mt-3 whitespace-pre-wrap">{outcome.error}</pre>;
+  }
+  const tests = mode === 'run' ? problem.visible_tests : problem.check_tests;
+  const passed = outcome.cases.filter((c) => c.passed).length;
+  return (
+    <div className="mt-3">
+      {mode === 'check' && (
+        <p role="status" className="font-semibold">
+          {passed === tests.length ? `All ${tests.length} tests passed.` : `${passed} of ${tests.length} tests passed.`}
+          <span className="font-normal text-muted"> ({Math.round(outcome.ms)} ms)</span>
+        </p>
+      )}
+      <ul className="mt-2 space-y-1 font-mono text-sm">
+        {outcome.cases.map((c, i) => {
+          const t = tests[i];
+          if (mode === 'check' && !t.visible) {
+            return <li key={i}>{c.passed ? '✓' : '✗'} Hidden test {i + 1}: {c.passed ? 'passed' : c.error ? 'error' : 'failed'}</li>;
+          }
+          return (
+            <li key={i}>
+              {mode === 'check' ? (c.passed ? '✓ ' : '✗ ') : ''}
+              {call(problem, t.args)} → {c.error ? <span>{c.error}</span> : JSON.stringify(c.actual)}
+              {mode === 'check' && !c.passed && !c.error && <span className="text-muted"> (expected {JSON.stringify(t.expected)})</span>}
+            </li>
+          );
+        })}
+      </ul>
+      {outcome.stdout && (
+        <>
+          <p className="mt-2 text-sm font-semibold">Printed output</p>
+          <pre className="code mt-1 whitespace-pre-wrap">{outcome.stdout}</pre>
+        </>
+      )}
+    </div>
+  );
+}
+
+function Workbench({ problem, onChecked }: { problem: Problem; onChecked: () => void }) {
+  const runner = useMemo(() => new PythonRunner(), []);
+  const [state, setState] = useState<RunnerState>('idle');
+  const [code, setCode] = useState(problem.starter);
+  const [result, setResult] = useState<{ outcome: RunOutcome; mode: 'run' | 'check' } | null>(null);
+  const [saved, setSaved] = useState('');
+  const busy = useRef(false);
+
+  useEffect(() => {
+    runner.onState = setState;
+    // Start loading Python as soon as an exercise page opens, so the first Run is quick.
+    runner.start().catch(() => undefined);
+    return () => runner.reset();
+  }, [runner]);
+
+  async function go(mode: 'run' | 'check') {
+    if (busy.current) return;
+    busy.current = true;
+    setSaved('');
+    try {
+      const cases = mode === 'run' ? problem.visible_tests : problem.check_tests;
+      const outcome = await runner.run({ mode, code, function: problem.function, helpers: problem.helpers,
+        compare: problem.compare, cases });
+      setResult({ outcome, mode });
+      if (mode === 'check') {
+        const passed = outcome.status === 'ok' ? outcome.cases.filter((c) => c.passed).length : 0;
+        const verdict: SubmissionResult = passed === cases.length ? 'passed' : passed > 0 ? 'partly' : 'failed';
+        await recordSubmission(db, { problemId: problem.id, code, result: verdict, notes: '', source: 'browser' });
+        const rev = await db.revisions.get(`problem:${problem.id}`);
+        setSaved(verdict === 'passed'
+          ? rev ? `Saved to your submissions. Next review on ${rev.dueAt.slice(0, 10)}.` : 'Saved to your submissions. Solved!'
+          : `Saved to your submissions. This problem is on your revision list for ${rev?.dueAt.slice(0, 10)}.`);
+        onChecked();
+      }
+    } finally {
+      busy.current = false;
+    }
+  }
+
+  const disabled = state === 'loading' || state === 'running' || state === 'failed';
+  return (
+    <section aria-labelledby="workbench-h">
+      <h2 id="workbench-h" className="mt-6 text-xl font-semibold">Write and run</h2>
+      <div className="mt-2">
+        <Suspense fallback={<p className="text-muted">Loading the editor…</p>}>
+          <CodeEditor value={code} onChange={setCode} label={`Python code for ${problem.title}`} onRun={() => void go('run')} />
+        </Suspense>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <button type="button" onClick={() => void go('run')} disabled={disabled} className="rounded-lg border border-line px-4 py-2 font-semibold disabled:opacity-50">Run examples</button>
+        <button type="button" onClick={() => void go('check')} disabled={disabled} className="rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent disabled:opacity-50">Check all tests</button>
+        <button type="button" onClick={() => { setCode(problem.starter); setResult(null); }} className="rounded-lg border border-line px-3 py-2 text-sm">Reset to starter code</button>
+        <span role="status" className="text-sm text-muted">{RUNNER_LABEL[state]} Time limit {TIME_LIMIT_MS / 1000} s. Ctrl+Enter runs.</span>
+      </div>
+      {result && <OutcomeView problem={problem} outcome={result.outcome} mode={result.mode} />}
+      {saved && <p role="status" className="mt-2">{saved}</p>}
+    </section>
+  );
+}
+
 function SubmitForm({ problem, onSaved }: { problem: Problem; onSaved: () => void }) {
   const [code, setCode] = useState('');
   const [result, setResult] = useState<SubmissionResult | null>(null);
@@ -187,7 +296,6 @@ export function ProblemPage() {
   const problem = useAsync(() => loadProblem(id), [id]);
   const [history, setHistory] = useState<SubmissionRow[]>([]);
   const [hints, setHints] = useState(0);
-  const [copied, setCopied] = useState('');
   const loadHistory = useCallback(() => {
     void db.submissions.where('problemId').equals(id).reverse().sortBy('createdAt').then(setHistory);
   }, [id]);
@@ -196,11 +304,6 @@ export function ProblemPage() {
   if (problem.status === 'loading') return <Loading />;
   if (problem.status === 'error') return <ErrorBox error={problem.error} />;
   const p = problem.value;
-
-  async function copyStarter() {
-    try { await navigator.clipboard.writeText(p.starter); setCopied('Starter code copied.'); }
-    catch { setCopied('Copy is blocked in this browser; select the code and copy it by hand.'); }
-  }
 
   return (
     <article>
@@ -223,24 +326,7 @@ export function ProblemPage() {
       <ul className="mt-2 space-y-1 font-mono text-sm">
         {p.visible_tests.map((t, i) => <li key={i}>{call(p, t.args)} → {JSON.stringify(t.expected)}</li>)}
       </ul>
-      <p className="mt-1 text-sm text-muted">Plus {p.hidden_test_count} more test{p.hidden_test_count === 1 ? '' : 's'} in the test file.</p>
-
-      <h2 className="mt-6 text-xl font-semibold">{p.kind === 'debug' ? 'Code to fix' : 'Starter code'}</h2>
-      <pre className="code mt-2"><code>{p.starter}</code></pre>
-      <button type="button" onClick={() => void copyStarter()} className="mt-2 rounded-lg border border-line px-3 py-1 text-sm">Copy</button>
-      {copied && <span role="status" className="ml-2 text-sm text-muted">{copied}</span>}
-
-      <h2 className="mt-6 text-xl font-semibold">Run the tests</h2>
-      <ol className="mt-2 list-decimal space-y-1 pl-6">
-        <li>Save your function as <code>solution.py</code>.</li>
-        <li>
-          <button type="button" onClick={() => download(p.test_file_name, p.test_file)} className="rounded-lg border border-line px-3 py-1 text-sm">
-            Download {p.test_file_name}
-          </button>{' '}into the same folder.
-        </li>
-        <li>Run <code>python -m pytest -q {p.test_file_name}</code>.</li>
-      </ol>
-      <p className="mt-1 text-sm text-muted">In-browser Run and Check arrive in M5 and will record results automatically.</p>
+      <p className="mt-1 text-sm text-muted">Plus {p.hidden_test_count} hidden test{p.hidden_test_count === 1 ? '' : 's'}, run by Check.</p>
 
       <h2 className="mt-6 text-xl font-semibold">Hints</h2>
       <ol className="mt-2 list-decimal space-y-1 pl-6">
@@ -250,8 +336,21 @@ export function ProblemPage() {
         ? <button type="button" onClick={() => setHints(hints + 1)} className="mt-1 rounded-lg border border-line px-3 py-1 text-sm">Show hint {hints + 1} of {p.hints_html.length}</button>
         : <p className="text-sm text-muted">No more hints.</p>}
 
-      <h2 className="mt-6 text-xl font-semibold">Record a submission</h2>
-      <SubmitForm problem={p} onSaved={loadHistory} />
+      <Workbench key={p.id} problem={p} onChecked={loadHistory} />
+
+      <details className="mt-6">
+        <summary className="cursor-pointer font-semibold">Prefer your own editor? Run the tests locally</summary>
+        <ol className="mt-2 list-decimal space-y-1 pl-6">
+          <li>Save your function as <code>solution.py</code>.</li>
+          <li>
+            <button type="button" onClick={() => download(p.test_file_name, p.test_file)} className="rounded-lg border border-line px-3 py-1 text-sm">
+              Download {p.test_file_name}
+            </button>{' '}into the same folder.
+          </li>
+          <li>Run <code>python -m pytest -q {p.test_file_name}</code>, then record the result below.</li>
+        </ol>
+        <div className="mt-3"><SubmitForm problem={p} onSaved={loadHistory} /></div>
+      </details>
 
       <h2 className="mt-6 text-xl font-semibold">Your submissions</h2>
       {history.length ? (
@@ -259,7 +358,7 @@ export function ProblemPage() {
           {history.map((s) => (
             <li key={s.id}>
               <details>
-                <summary>{RESULT_LABEL[s.result]} · {s.createdAt.slice(0, 16).replace('T', ' ')}{s.notes ? ` · ${s.notes}` : ''}</summary>
+                <summary>{RESULT_LABEL[s.result]} · {s.createdAt.slice(0, 16).replace('T', ' ')} · {s.source === 'browser' ? 'checked in the browser' : 'self-reported'}{s.notes ? ` · ${s.notes}` : ''}</summary>
                 {/* Learner code is shown as text, never rendered as HTML. */}
                 <pre className="code mt-1"><code>{s.code}</code></pre>
               </details>

@@ -79,6 +79,8 @@ export interface Problem extends ProblemSummary {
   hidden_test_count: number;
   test_file_name: string;
   test_file: string;
+  /** Every case, for in-browser Check; hidden ones are shown only as pass/fail. */
+  check_tests: ProblemTest[];
 }
 
 export interface AssessmentSummary { id: string; kind: 'diagnostic' | 'stage_gate' | 'mock'; path: string; title: string; questions: number; coding: number }

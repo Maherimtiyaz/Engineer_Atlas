@@ -11,15 +11,22 @@ victim. It costs $0 and has no server to escape from. Pyodide is maintained [V: 
 docs 200].
 
 ## 2. Mode A: browser security model
-| Control | Detail |
+**Status 2026-12-04: built in M5a.** The table describes what the code does (`app/src/runner/`), and the
+Playwright tests in `app/e2e/runner.spec.ts` check it.
+
+| Control | As built |
 |---|---|
-| Isolation from the page | Code runs in a dedicated **Web Worker**: no DOM, no access to app storage APIs from Python unless explicitly bridged (they are not) |
-| Timeout | The main thread terminates the worker after N seconds (default 5 s; up to 20 s for heavier problems) and starts a fresh one |
-| Memory | The browser caps WebAssembly memory; the runner also limits input/output size (1 MB stdout) |
-| Network | Pyodide can reach JavaScript `fetch` through its `js` module. Controls: a strict **Content-Security-Policy** `connect-src 'self'` for the worker, and the runner removes the `js`/`pyodide.http` imports from exercise code before execution. *Limitation:* this is defence in depth, not a security boundary; acceptable because the only person affected is the learner |
-| Packages | Only a pinned allowlist (standard library + e.g. NumPy) loaded from our own static bundle, never from arbitrary URLs |
-| Hidden tests | **Not secret in mode A**: they ship to the browser. That is fine for self-practice. Assessments that must be tamper-proof are marked "server-graded" and wait for mode B |
-| Supply chain | Pyodide and Monaco served from our own build with Subresource Integrity, pinned versions |
+| Isolation from the page | Code runs in a dedicated **Web Worker**: no DOM and no access to the page's objects. Messages are plain data (`protocol.ts`) |
+| Timeout | The main thread terminates the worker 5 s after a job starts and creates a fresh one on the next run. Test: `while True: pass` shows "Time limit exceeded" in under 7 s, and the next Check passes |
+| Output | stdout/stderr forwarded per job is capped at 100,000 characters, then truncated with a note. The browser caps WebAssembly memory |
+| Network, layer 1 (CSP) | GitHub Pages cannot send headers, so the policy is a `<meta>` CSP added at build time: `connect-src 'self'`, `script-src 'self' 'wasm-unsafe-eval'`, `worker-src 'self' blob:`. A worker loaded from a separate file would **not** inherit a meta CSP, so the worker is bundled inline and started from a `blob:` URL, which does inherit the page's policy |
+| Network, layer 2 (lockdown) | After Pyodide loads, the worker replaces `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `WebTransport`, `importScripts`, `Worker`, `SharedWorker`, `indexedDB`, `caches`, `BroadcastChannel`, `RTCPeerConnection`, `Request`, `Response` and `navigator` with non-configurable `undefined` on the worker's global object and every prototype in its chain. Python reaching them through `import js` gets nothing, even for same-origin requests. Test: 8 attempts from Python (cross-site and same-origin `fetch`, `XMLHttpRequest`, `WebSocket`, `importScripts`, `indexedDB`, a nested `Worker`, and `fetch` through `js.eval`) are all blocked, and the browser records no request to another host |
+| What was not done | The plan proposed stripping `import js` from learner code. Source filtering is easy to bypass, so the lockdown above replaces it. *Limitation:* this is defence in depth, not a security boundary; acceptable because the only person affected is the learner |
+| Packages | Standard library only (`packages: []`). Pyodide 314.0.8 is pinned in `package.json` and copied from `node_modules` into the build by `scripts/copy-pyodide.mjs`; it never loads from a CDN, and the CSP would block one |
+| Hidden tests | **Not secret in mode A**: they ship to the browser (`check_tests`). Fine for self-practice. Reference solutions are never shipped. Assessments that must be tamper-proof wait for mode B |
+| Result integrity | Code in the worker could post a fake "passed" result. That only fools the learner, so browser results are labelled "checked in the browser" and are self-practice evidence, not grades |
+| Supply chain | Pyodide and Monaco 0.57.0 are pinned exact versions served from our own build. Subresource Integrity is **not** added: the files come from our own origin with the same trust as the app's code |
+| Loading | Pyodide and Monaco load only on a problem page (separate chunks). Test: no `/pyodide/` request on Practice or a lesson; first run under 4 s locally (Pyodide ready in about 2.6 s) |
 
 ## 3. Mode B: server sandbox design (for approval, not build)
 ```mermaid
