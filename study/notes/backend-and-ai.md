@@ -13,3 +13,9 @@ Compiled from the daily plans. Add your own notes under each day.
 1. Why is a missing note a 404 and not a 500?
 2. Where does the chat's "memory" actually live?
 3. What confused me today?
+
+## 2026-12-04 (Day 3)
+
+1. Why is a bad request a 422, and who checks it before your function runs?
+2. Why do input tokens grow each turn, and what does that mean for cost?
+3. What confused me today?

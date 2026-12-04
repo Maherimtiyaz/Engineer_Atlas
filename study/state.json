@@ -5,7 +5,7 @@
     "site": "https://maherimtiyaz.github.io/Islamic_Studies_Atlas/",
     "daily_minutes": 90,
     "topic": "fa_aqidah",
-    "day": 9,
+    "day": 10,
     "completed": [],
     "alongside": {
       "quran": "b_tajweed",
@@ -19,29 +19,32 @@
     "roadmap": "study/roadmap.md",
     "repo": "ai-engineering-lab (the learner's own)",
     "week": 1,
-    "day": 3,
+    "day": 4,
     "backend": {
       "stage": "weeks 1-4: build what was learned from Sriniously (already completed by the learner, do not assign its lectures except as optional refresh); weeks 5-12: CMU 15-445 F24, Hussein Nasser Intermediate, Hello Interview Deep Dives, ByteByteGo per roadmap",
-      "next": "Week 1 Day 3: validation rules + search and limit in the URL",
+      "next": "Week 1 Day 4: split the app into files (routes, models, storage)",
       "done": [
         "W1D1 FastAPI create + list notes",
-        "W1D2 get/update/delete + 404"
+        "W1D2 get/update/delete + 404",
+        "W1D3 validation + search/limit"
       ]
     },
     "ai_track": {
       "course": "anthropics/courses",
-      "next": "Week 1 Day 3: streaming + token cost",
+      "next": "Week 1 Day 4: system prompts, max_tokens, stop_reason",
       "done": [
         "3B1B LLMs briefly",
         "hello.py",
-        "W1D2 chat with memory (history list)"
+        "W1D2 chat with memory (history list)",
+        "W1D3 streaming + token cost"
       ]
     },
-    "neetcode_next": "49 Group Anagrams",
+    "neetcode_next": "347 Top K Frequent Elements",
     "neetcode_done": [
       "217 Contains Duplicate",
       "242 Valid Anagram",
-      "1 Two Sum"
+      "1 Two Sum",
+      "49 Group Anagrams"
     ],
     "atlas_path_paused": {
       "track": "ceiling",
@@ -101,6 +104,11 @@
       "date": "2026-12-03",
       "islamic": "fa_aqidah day 8 (conviction, the muqallid)",
       "ai": "W1D2 (planned): get/update/delete + 404; chat with memory; LC 1 Two Sum"
+    },
+    {
+      "date": "2026-12-04",
+      "islamic": "fa_aqidah day 9 (review)",
+      "ai": "W1D3 (planned): validation + search/limit; streaming + token cost; LC 49 Group Anagrams"
     }
   ]
 }

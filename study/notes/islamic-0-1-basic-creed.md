@@ -362,3 +362,32 @@ Date: 2026-12-03
 ## Questions for a teacher
 -
 ```
+
+## 2026-12-04
+
+```
+# 0.1 Basic creed — Day 9: review
+Date: 2026-12-04
+
+## The four key ideas, from memory (check against days 1–8)
+1. The Ḥadīth of Jibrīl (Muslim 8): six pillars; islām, īmān, iḥsān:
+   ______
+2. How the Sunni schools define īmān (Māturīdī / Ashʿarī / Atharī), and
+   what all three agree on about a Muslim who sins gravely:
+   ______
+3. How the primers frame the creed (al-Nasafī, the Ashʿarī poems,
+   al-Uṣūl al-Thalāthah):
+   ______
+4. Farḍ ʿayn creed vs mastering kalām; the faith of the muqallid:
+   ______
+
+## Evidence table check
+- Rows recalled without notes: __ / 7
+- Rows to revise: ______
+
+## Tajwīd (alongside)
+- What lesson 8 covered: ______
+
+## Questions for a teacher
+-
+```
