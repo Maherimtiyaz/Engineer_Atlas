@@ -1,0 +1,41 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.reverse-linked-list
+kind: solve
+title: Reverse a linked list
+pattern: Linked lists
+difficulty: easy
+function: reverse_list
+helpers: linked_list
+statement: Reverse a singly linked list and return its new head. Nodes have `.val` and `.next`. (Tests build the
+  list from a Python list and read your result back.)
+starter: |
+  class ListNode:
+      def __init__(self, val=0, next=None):
+          self.val = val
+          self.next = next
+
+
+  def reverse_list(head):
+      ...
+hints:
+- Walk the list once, pointing each node's next at the previous node.
+complexity: O(n) time, O(1) space
+time_limit_ms: 2000
+tests:
+- {args: [[1, 2, 3, 4, 5]], expected: [5, 4, 3, 2, 1], visible: true}
+- {args: [[1, 2]], expected: [2, 1], visible: true}
+- {args: [[]], expected: [], visible: false}
+- {args: [[7]], expected: [7], visible: false}
+reference: |
+  class ListNode:
+      def __init__(self, val=0, next=None):
+          self.val = val
+          self.next = next
+
+
+  def reverse_list(head):
+      prev = None
+      while head:
+          head.next, prev, head = prev, head, head.next
+      return prev

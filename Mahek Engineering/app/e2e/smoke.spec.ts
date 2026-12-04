@@ -9,7 +9,9 @@ const ROUTES: Array<[string, RegExp]> = [
   ['/topics/python', /^Python$/],
   ['/videos', /Free video courses/],
   ['/cs', /Networks, operating systems and databases/],
-  ['/practice', /Problems, quizzes and revision/],
+  ['/practice', /Problems, sheets and revision/],
+  ['/practice/problem.two-sum', /Two sum/],
+  ['/practice/sheets/sheet.core-patterns', /Core patterns: one of each/],
   ['/projects', /Guided and capstone projects/],
   ['/progress', /Where you stand/],
   ['/notes', /Your notes/],
@@ -42,7 +44,7 @@ for (const [route, heading] of ROUTES) {
 for (const mode of ['light', 'paper', 'night'] as const) {
   for (const route of ['/', '/lessons/lesson.python.async.coroutines-and-the-loop', '/progress',
     '/paths/path.python-backend-engineer/diagnostic', '/paths/path.ai-engineer-with-python', '/cs', '/videos',
-    '/lessons/lesson.cs.dbms.isolation-levels']) {
+    '/lessons/lesson.cs.dbms.isolation-levels', '/practice', '/practice/problem.reverse-linked-list']) {
     test(`no serious accessibility violations: ${route} (${mode})`, async ({ page }) => {
       await page.goto('./#/');
       await page.getByLabel('Reading mode').selectOption(mode);
@@ -74,8 +76,12 @@ test('study flow: continue, quiz, note, mark done, progress moves on', async ({ 
   // Quiz: answer both questions correctly.
   await page.getByLabel('A coroutine object').check();
   await page.getByLabel('time.sleep(1)', { exact: true }).check();
+  // Multi-select: the three blocking calls.
+  await page.getByLabel('time.sleep(2)', { exact: true }).check();
+  await page.getByLabel(/requests.get\(url\)/).check();
+  await page.getByLabel(/A pure-Python loop/).check();
   await page.getByRole('button', { name: 'Check answers' }).click();
-  await expect(page.getByText('Score: 2 of 2')).toBeVisible();
+  await expect(page.getByText('Score: 3 of 3')).toBeVisible();
 
   // Note is saved and survives a reload.
   await page.getByLabel('Your notes for this lesson').fill('await yields to the event loop');
@@ -233,4 +239,69 @@ test('resources show quality notes and unconfirmed free status', async ({ page }
   const row = page.getByRole('listitem').filter({ has: page.getByRole('link', { name: 'LangChain Academy' }) });
   await expect(row).toContainText('Free status taken from the research report');
   await expect(row).toContainText('(to confirm)');
+});
+
+test('multi-select is all-or-nothing, and a failed quiz goes on the revision list', async ({ page }) => {
+  await page.goto('./#/lessons/lesson.python.async.coroutines-and-the-loop');
+  await page.getByLabel('A coroutine object').check();
+  await page.getByLabel('time.sleep(1)', { exact: true }).check();
+  await page.getByLabel('time.sleep(2)', { exact: true }).check();   // only one of the three right options
+  await page.getByRole('button', { name: 'Check answers' }).click();
+  await expect(page.getByText('Score: 2 of 3')).toBeVisible();
+  await expect(page.getByText(/Not quite \(the answer is 3 options\)/)).toBeVisible();
+  await page.goto('./#/practice');
+  await expect(page.getByText(/Coming up: Quiz: Coroutines and the event loop/)).toBeVisible();
+});
+
+test('problem flow: hints, test file download, submissions, revision and progress', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto('./#/practice/problem.two-sum');
+  await expect(page.getByText('two_sum([2,7,11,15], 9) → [0,1]')).toBeVisible();
+  await expect(page.getByText('Plus 3 more tests in the test file.')).toBeVisible();
+
+  // Hints appear one at a time.
+  await page.getByRole('button', { name: 'Show hint 1 of 2' }).click();
+  await expect(page.getByText('For each number, the partner you need is target − number.')).toBeVisible();
+  await expect(page.getByText(/Store each value/)).toHaveCount(0);
+
+  // The downloaded file is a pytest file with every case, ready to run against solution.py.
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download test_two_sum.py' }).click()]);
+  expect(download.suggestedFilename()).toBe('test_two_sum.py');
+  const fs = await import('node:fs/promises');
+  const text = await fs.readFile((await download.path())!, 'utf8');
+  expect(text).toContain('from solution import two_sum');
+  expect(text).toContain('[1, 5, 9, 14], 23');   // a hidden case is included
+
+  // A partial result puts the problem on the revision list in 3 days.
+  await page.getByLabel('Your solution').fill('def two_sum(nums, target):\n    return [0, 1]');
+  await page.getByLabel('Some tests passed').check();
+  await page.getByRole('button', { name: 'Save submission' }).click();
+  await expect(page.getByText(/This problem is on your revision list for/)).toBeVisible();
+
+  // Solving it later moves the review out to 7 days and marks it solved.
+  await page.getByLabel('Your solution').fill('def two_sum(nums, target): ...  # hash map version');
+  await page.getByLabel('All tests passed').check();
+  await page.getByRole('button', { name: 'Save submission' }).click();
+  await expect(page.getByText(/Saved. Next review on/)).toBeVisible();
+  await expect(page.getByText('Solved', { exact: true })).toBeVisible();
+  await expect(page.getByText(/^All tests passed · /)).toBeVisible();
+  await expect(page.getByText(/^Some tests passed · /)).toBeVisible();
+
+  await page.goto('./#/practice');
+  const hashing = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Hashing', exact: true }) });
+  await expect(hashing).toContainText('1/4');
+  await page.goto('./#/progress');
+  await expect(page.getByText('1 / 42')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('practice hub lists every pattern and the debugging challenges', async ({ page }) => {
+  await page.goto('./#/practice');
+  for (const pattern of ['Arrays', 'Hashing', 'Two pointers', 'Sliding window', 'Binary search', 'Stack and queues',
+    'Linked lists', 'Trees', 'Graphs', 'Heaps', 'Backtracking', 'Greedy algorithms', 'Dynamic programming']) {
+    await expect(page.getByRole('heading', { level: 3, name: pattern, exact: true })).toBeVisible();
+  }
+  await expect(page.getByRole('link', { name: 'Debug: binary search that never ends' })).toBeVisible();
+  await page.getByRole('link', { name: 'Core patterns: one of each' }).click();
+  await expect(page.getByText('0 of 13 solved.')).toBeVisible();
 });

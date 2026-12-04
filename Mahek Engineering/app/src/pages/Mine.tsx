@@ -22,7 +22,8 @@ function download(name: string, text: string) {
 export function ProgressPage() {
   const cat = useCatalog();
   const { done, completed, skipped, refresh } = useLearner();
-  const attempts = useAsync<QuizAttemptRow[]>(() => db.quizAttempts.orderBy('createdAt').reverse().limit(20).toArray(), [done]);
+  const attempts = useAsync<QuizAttemptRow[]>(() => db.quizAttempts.orderBy('createdAt').reverse().toArray(), [done]);
+  const subs = useAsync(() => db.submissions.toArray(), [done]);
   const [msg, setMsg] = useState('');
   if (cat.status === 'loading') return <Loading />;
   if (cat.status === 'error') return <ErrorBox error={cat.error} />;
@@ -32,15 +33,36 @@ export function ProgressPage() {
     try {
       const res = await importAll(db, JSON.parse(await file.text()));
       await refresh();
-      setMsg(`Imported ${res.progress} progress records, ${res.notes} notes, ${res.saved} saved resources, ${res.quizAttempts} quiz attempts, ${res.enrollments} path enrolments and ${res.assessmentAttempts} diagnostic attempts. ${res.skippedOlder} older records were kept as they were.`);
+      setMsg(`Imported ${res.progress} progress records, ${res.notes} notes, ${res.saved} saved resources, ${res.quizAttempts} quiz attempts, ${res.enrollments} path enrolments, ${res.assessmentAttempts} diagnostic attempts and ${res.submissions} problem submissions. ${res.skippedOlder} older records were kept as they were.`);
     } catch (e) {
       setMsg(e instanceof Error ? e.message : 'Import failed.');
     }
   }
 
+  // Conceptual and practical skill are tracked separately (Phase 0 brief §9).
+  const latestQuiz = new Map<string, number>();
+  if (attempts.status === 'ready') for (const a of attempts.value) if (!latestQuiz.has(a.lessonId)) latestQuiz.set(a.lessonId, a.score);
+  const quizAvg = latestQuiz.size ? Math.round([...latestQuiz.values()].reduce((x, y) => x + y, 0) / latestQuiz.size) : null;
+  const solvedIds = new Set(subs.status === 'ready' ? subs.value.filter((s) => s.result === 'passed').map((s) => s.problemId) : []);
+  const solveProblems = c.problems.filter((p) => p.kind === 'solve');
+  const patterns = c.tracks.find((t) => t.id === 'dsa')?.topics ?? [];
+  const patternsStarted = patterns.filter((pt) => solveProblems.some((p) => p.pattern === pt && solvedIds.has(p.id))).length;
+
   return (
     <>
       <PageHeader eyebrow="My Progress" title="Where you stand" lede="Everything here is stored in this browser only. Export a backup now and then." />
+      <div className="mb-4 grid gap-4 md:grid-cols-2">
+        <Card>
+          <h2 className="text-lg font-semibold">Conceptual</h2>
+          <p className="mt-1 text-3xl font-bold">{quizAvg === null ? '–' : `${quizAvg}%`}</p>
+          <p className="text-sm text-muted">Average of your latest score on {latestQuiz.size} lesson quiz{latestQuiz.size === 1 ? '' : 'zes'}.</p>
+        </Card>
+        <Card>
+          <h2 className="text-lg font-semibold">Practical</h2>
+          <p className="mt-1 text-3xl font-bold">{[...solvedIds].filter((id) => solveProblems.some((p) => p.id === id)).length} / {solveProblems.length}</p>
+          <p className="text-sm text-muted">Problems solved, in {patternsStarted} of {patterns.length} patterns. <Link to="/practice">Practice</Link></p>
+        </Card>
+      </div>
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
           <h2 className="text-lg font-semibold">Paths</h2>
@@ -60,7 +82,7 @@ export function ProgressPage() {
           <h2 className="text-lg font-semibold">Recent quiz attempts</h2>
           {attempts.status === 'ready' && attempts.value.length ? (
             <ul className="mt-2">
-              {attempts.value.map((a) => <li key={a.id}>{lessonById(c, a.lessonId)?.title ?? a.lessonId}: {a.score}% <span className="text-sm text-muted">({a.createdAt.slice(0, 10)})</span></li>)}
+              {attempts.value.slice(0, 10).map((a) => <li key={a.id}>{lessonById(c, a.lessonId)?.title ?? a.lessonId}: {a.score}% <span className="text-sm text-muted">({a.createdAt.slice(0, 10)})</span></li>)}
             </ul>
           ) : <p className="text-muted">None yet.</p>}
           <h2 className="mt-4 text-lg font-semibold">Backup</h2>

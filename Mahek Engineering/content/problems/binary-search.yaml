@@ -1,0 +1,36 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.binary-search
+kind: solve
+title: Binary search
+pattern: Binary search
+difficulty: easy
+function: search
+statement: '`nums` is sorted in ascending order with distinct values. Return the index of `target`, or -1 if it
+  is absent. Use O(log n) time.'
+starter: |
+  def search(nums: list[int], target: int) -> int:
+      ...
+hints:
+- Keep a range [lo, hi] that must contain the target if it exists, and halve it each step.
+complexity: O(log n) time, O(1) space
+time_limit_ms: 2000
+tests:
+- {args: [[-1, 0, 3, 5, 9, 12], 9], expected: 4, visible: true}
+- {args: [[-1, 0, 3, 5, 9, 12], 2], expected: -1, visible: true}
+- {args: [[], 1], expected: -1, visible: false}
+- {args: [[5], 5], expected: 0, visible: false}
+- {args: [[1, 3], 3], expected: 1, visible: false}
+- {args: [[1, 3, 5, 7, 9, 11, 13], 1], expected: 0, visible: false}
+reference: |
+  def search(nums, target):
+      lo, hi = 0, len(nums) - 1
+      while lo <= hi:
+          mid = (lo + hi) // 2
+          if nums[mid] == target:
+              return mid
+          if nums[mid] < target:
+              lo = mid + 1
+          else:
+              hi = mid - 1
+      return -1

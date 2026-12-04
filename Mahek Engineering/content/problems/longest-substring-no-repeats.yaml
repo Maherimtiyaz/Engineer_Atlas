@@ -1,0 +1,33 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.longest-substring-no-repeats
+kind: solve
+title: Longest substring without repeats
+pattern: Sliding window
+difficulty: medium
+function: length_of_longest_substring
+statement: Return the length of the longest substring of `s` in which no character repeats.
+starter: |
+  def length_of_longest_substring(s: str) -> int:
+      ...
+hints:
+- Keep a window with no repeats and the last index of each character.
+- When a character repeats inside the window, move the window's start just past its previous position.
+complexity: O(n) time, O(alphabet) space
+time_limit_ms: 2000
+tests:
+- {args: ["abcabcbb"], expected: 3, visible: true}
+- {args: ["bbbbb"], expected: 1, visible: true}
+- {args: ["pwwkew"], expected: 3, visible: false}
+- {args: [""], expected: 0, visible: false}
+- {args: ["dvdf"], expected: 3, visible: false}
+- {args: ["abba"], expected: 2, visible: false}
+reference: |
+  def length_of_longest_substring(s):
+      last, start, best = {}, 0, 0
+      for i, ch in enumerate(s):
+          if ch in last and last[ch] >= start:
+              start = last[ch] + 1
+          last[ch] = i
+          best = max(best, i - start + 1)
+      return best

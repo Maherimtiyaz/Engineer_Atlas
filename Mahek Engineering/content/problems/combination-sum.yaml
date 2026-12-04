@@ -1,0 +1,42 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.combination-sum
+kind: solve
+title: Combinations that reach a target
+pattern: Backtracking
+difficulty: medium
+function: combination_sum
+compare: unordered_nested
+statement: Return every combination of values from the distinct positive integers `candidates` that adds up to `target`.
+  A value may be used any number of times. Combinations are sets with repetition, so `[2, 2, 3]` and `[3, 2, 2]`
+  count once; any order is fine.
+starter: |
+  def combination_sum(candidates: list[int], target: int) -> list[list[int]]:
+      ...
+hints:
+- Recurse with a starting index so each combination is built in non-decreasing order and never repeats.
+complexity: Exponential in the worst case; prune when a value exceeds what remains
+time_limit_ms: 2000
+tests:
+- {args: [[2, 3, 6, 7], 7], expected: [[2, 2, 3], [7]], visible: true}
+- {args: [[2, 3, 5], 8], expected: [[2, 2, 2, 2], [2, 3, 3], [3, 5]], visible: true}
+- {args: [[2], 1], expected: [], visible: false}
+- {args: [[1], 2], expected: [[1, 1]], visible: false}
+reference: |
+  def combination_sum(candidates, target):
+      out = []
+      cands = sorted(candidates)
+
+      def go(start, remain, cur):
+          if remain == 0:
+              out.append(cur[:])
+              return
+          for i in range(start, len(cands)):
+              if cands[i] > remain:
+                  break
+              cur.append(cands[i])
+              go(i, remain - cands[i], cur)
+              cur.pop()
+
+      go(0, target, [])
+      return out

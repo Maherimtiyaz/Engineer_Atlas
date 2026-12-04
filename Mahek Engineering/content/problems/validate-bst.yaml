@@ -1,0 +1,47 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.validate-bst
+kind: solve
+title: Is it a binary search tree?
+pattern: Trees
+difficulty: medium
+function: is_valid_bst
+helpers: binary_tree
+statement: Return `True` if every node's value is strictly greater than all values in its left subtree and strictly
+  less than all values in its right subtree.
+starter: |
+  class TreeNode:
+      def __init__(self, val=0, left=None, right=None):
+          self.val = val
+          self.left = left
+          self.right = right
+
+
+  def is_valid_bst(root) -> bool:
+      ...
+hints:
+- 'Checking only a node against its children is not enough: [5, 4, 6, null, null, 3, 7] fails deeper down.'
+- Pass down the allowed (low, high) range for each subtree.
+complexity: O(n) time, O(h) space
+time_limit_ms: 2000
+tests:
+- {args: [[2, 1, 3]], expected: true, visible: true}
+- {args: [[5, 1, 4, null, null, 3, 6]], expected: false, visible: true}
+- {args: [[]], expected: true, visible: false}
+- {args: [[5, 4, 6, null, null, 3, 7]], expected: false, visible: false}
+- {args: [[2, 2, 2]], expected: false, visible: false}
+- {args: [[10, 5, 15, 2, 7, 12, 20]], expected: true, visible: false}
+reference: |
+  class TreeNode:
+      def __init__(self, val=0, left=None, right=None):
+          self.val = val
+          self.left = left
+          self.right = right
+
+
+  def is_valid_bst(root, low=float('-inf'), high=float('inf')):
+      if root is None:
+          return True
+      if not low < root.val < high:
+          return False
+      return is_valid_bst(root.left, low, root.val) and is_valid_bst(root.right, root.val, high)

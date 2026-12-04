@@ -1,0 +1,31 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.best-time-to-buy-and-sell
+kind: solve
+title: Best time to buy and sell once
+pattern: Sliding window
+difficulty: easy
+function: max_profit
+statement: '`prices[i]` is a share price on day `i`. Return the largest profit from buying on one day and selling
+  on a later day, or 0 if no profit is possible.'
+starter: |
+  def max_profit(prices: list[int]) -> int:
+      ...
+hints:
+- Track the lowest price so far; each day, the best sale is today's price minus that low.
+complexity: O(n) time, O(1) space
+time_limit_ms: 2000
+tests:
+- {args: [[7, 1, 5, 3, 6, 4]], expected: 5, visible: true}
+- {args: [[7, 6, 4, 3, 1]], expected: 0, visible: true}
+- {args: [[]], expected: 0, visible: false}
+- {args: [[2, 4, 1]], expected: 2, visible: false}
+- {args: [[3, 3, 3]], expected: 0, visible: false}
+- {args: [[1, 2, 4, 2, 5, 7, 2, 4, 9, 0]], expected: 8, visible: false}
+reference: |
+  def max_profit(prices):
+      low, best = float('inf'), 0
+      for p in prices:
+          low = min(low, p)
+          best = max(best, p - low)
+      return best

@@ -45,6 +45,19 @@ quiz:
   - Three
   answer: 1
   explanation: TLS 1.3 cut the full handshake to one round trip (TLS 1.2 needed two).
+- id: q.cs.networks.tls.3
+  stem: Which guarantees does TLS give a connection? Select all that apply.
+  options:
+  - Confidentiality
+  - Integrity
+  - Authentication of the server
+  - Faster page loads
+  answers:
+  - 0
+  - 1
+  - 2
+  explanation: TLS protects secrecy and integrity and proves the server's identity; it adds a handshake, so it does
+    not make pages faster.
 completion: quiz >= 50% and the key ideas written in your notes
 not_applicable:
 - walkthrough

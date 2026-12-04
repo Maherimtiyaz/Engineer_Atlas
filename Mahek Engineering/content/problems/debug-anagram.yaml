@@ -1,0 +1,29 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.debug-anagram
+kind: debug
+title: 'Debug: anagram check'
+pattern: Hashing
+difficulty: easy
+function: is_anagram
+statement: This should return `True` when `a` and `b` contain exactly the same letters with the same counts, but
+  it says 'aab' and 'abb' are anagrams. Fix it.
+starter: |
+  def is_anagram(a: str, b: str) -> bool:
+      return set(a) == set(b)
+hints:
+- A set forgets how many times each letter appears.
+complexity: O(n) time
+time_limit_ms: 2000
+tests:
+- {args: ["aab", "abb"], expected: false, visible: true}
+- {args: ["listen", "silent"], expected: true, visible: true}
+- {args: ["", ""], expected: true, visible: false}
+- {args: ["rat", "car"], expected: false, visible: false}
+- {args: ["aa", "a"], expected: false, visible: false}
+reference: |
+  from collections import Counter
+
+
+  def is_anagram(a, b):
+      return Counter(a) == Counter(b)

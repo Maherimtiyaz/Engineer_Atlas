@@ -1,0 +1,32 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.two-sum
+kind: solve
+title: Two sum
+pattern: Hashing
+difficulty: easy
+function: two_sum
+statement: Return the indices `[i, j]` (with `i < j`) of the two numbers in `nums` that add up to `target`. Exactly
+  one answer exists, and the same element may not be used twice.
+starter: |
+  def two_sum(nums: list[int], target: int) -> list[int]:
+      ...
+hints:
+- For each number, the partner you need is target − number.
+- Store each value's index in a dict as you go, and check for the partner before storing.
+complexity: O(n) time, O(n) space
+time_limit_ms: 2000
+tests:
+- {args: [[2, 7, 11, 15], 9], expected: [0, 1], visible: true}
+- {args: [[3, 2, 4], 6], expected: [1, 2], visible: true}
+- {args: [[3, 3], 6], expected: [0, 1], visible: false}
+- {args: [[-3, 4, 3, 90], 0], expected: [0, 2], visible: false}
+- {args: [[1, 5, 9, 14], 23], expected: [2, 3], visible: false}
+reference: |
+  def two_sum(nums, target):
+      seen = {}
+      for j, x in enumerate(nums):
+          if target - x in seen:
+              return [seen[target - x], j]
+          seen[x] = j
+      return []

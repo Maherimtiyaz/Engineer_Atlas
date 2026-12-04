@@ -1,0 +1,41 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.invert-tree
+kind: solve
+title: Mirror a binary tree
+pattern: Trees
+difficulty: easy
+function: invert_tree
+helpers: binary_tree
+statement: Swap the left and right children of every node and return the root.
+starter: |
+  class TreeNode:
+      def __init__(self, val=0, left=None, right=None):
+          self.val = val
+          self.left = left
+          self.right = right
+
+
+  def invert_tree(root):
+      ...
+hints:
+- Invert both subtrees, then swap them.
+complexity: O(n) time, O(h) space
+time_limit_ms: 2000
+tests:
+- {args: [[4, 2, 7, 1, 3, 6, 9]], expected: [4, 7, 2, 9, 6, 3, 1], visible: true}
+- {args: [[2, 1, 3]], expected: [2, 3, 1], visible: true}
+- {args: [[]], expected: [], visible: false}
+- {args: [[1, 2]], expected: [1, null, 2], visible: false}
+reference: |
+  class TreeNode:
+      def __init__(self, val=0, left=None, right=None):
+          self.val = val
+          self.left = left
+          self.right = right
+
+
+  def invert_tree(root):
+      if root:
+          root.left, root.right = invert_tree(root.right), invert_tree(root.left)
+      return root

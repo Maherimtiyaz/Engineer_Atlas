@@ -60,6 +60,11 @@ quiz:
     options: ["await asyncio.sleep(1)", "time.sleep(1)", "await asyncio.to_thread(time.sleep, 1)", "await some_async_client.get(url)"]
     answer: 1
     explanation: "`time.sleep` is a normal blocking call: the loop's only thread stops, so no other coroutine can run."
+  - id: q.async.5
+    stem: Inside a coroutine, which of these block the event loop? Select all that apply.
+    options: ["time.sleep(2)", "requests.get(url) (a synchronous HTTP client)", "await asyncio.sleep(2)", "A pure-Python loop of 100 million iterations"]
+    answers: [0, 1, 3]
+    explanation: Blocking I/O and long CPU work both hold the loop's only thread; `await asyncio.sleep` hands control back to the loop.
 assignment: >
   In a small FastAPI app, add one endpoint that uses `time.sleep(2)` and one that uses
   `await asyncio.sleep(2)`. Call each 3 times at once and record the total time for each.

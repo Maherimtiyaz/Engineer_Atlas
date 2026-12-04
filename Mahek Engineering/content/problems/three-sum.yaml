@@ -1,0 +1,46 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.three-sum
+kind: solve
+title: Three numbers that sum to zero
+pattern: Two pointers
+difficulty: medium
+function: three_sum
+compare: unordered_nested
+statement: Return every distinct triple of values from `nums` that adds up to 0. No triple may repeat; the order
+  of triples and of values inside them does not matter.
+starter: |
+  def three_sum(nums: list[int]) -> list[list[int]]:
+      ...
+hints:
+- Sort first. Fix one number, then find pairs for the rest with two pointers.
+- Skip equal neighbours to avoid repeating a triple.
+complexity: O(n²) time, O(1) extra space besides the output
+time_limit_ms: 2000
+tests:
+- {args: [[-1, 0, 1, 2, -1, -4]], expected: [[-1, -1, 2], [-1, 0, 1]], visible: true}
+- {args: [[0, 1, 1]], expected: [], visible: true}
+- {args: [[0, 0, 0, 0]], expected: [[0, 0, 0]], visible: false}
+- {args: [[-2, 0, 1, 1, 2]], expected: [[-2, 0, 2], [-2, 1, 1]], visible: false}
+- {args: [[]], expected: [], visible: false}
+reference: |
+  def three_sum(nums):
+      nums = sorted(nums)
+      out = []
+      for i in range(len(nums) - 2):
+          if i and nums[i] == nums[i - 1]:
+              continue
+          lo, hi = i + 1, len(nums) - 1
+          while lo < hi:
+              s = nums[i] + nums[lo] + nums[hi]
+              if s < 0:
+                  lo += 1
+              elif s > 0:
+                  hi -= 1
+              else:
+                  out.append([nums[i], nums[lo], nums[hi]])
+                  lo += 1
+                  while lo < hi and nums[lo] == nums[lo - 1]:
+                      lo += 1
+                  hi -= 1
+      return out

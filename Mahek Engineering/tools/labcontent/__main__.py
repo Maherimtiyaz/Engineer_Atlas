@@ -28,7 +28,18 @@ def main(argv: list[str] | None = None) -> int:
     pls = sub.add_parser("playlists", help="expand YouTube playlists into ordered videos (needs YOUTUBE_API_KEY)")
     pls.add_argument("content")
     pls.add_argument("--only", help="expand only this resource id")
+    cp = sub.add_parser("check-problems", help="run every reference solution against its tests")
+    cp.add_argument("content")
     args = parser.parse_args(argv)
+
+    if args.cmd == "check-problems":
+        from .problems import check_all
+        results = check_all(load_content(args.content).problems)
+        for r in results:
+            if not r.ok:
+                print(f"FAIL {r.id}: {r.detail}", file=sys.stderr)
+        print(f"{sum(r.ok for r in results)} of {len(results)} problems verified")
+        return 0 if all(r.ok for r in results) else 1
 
     if args.cmd == "playlists":
         from .playlists import PlaylistError, expand_all

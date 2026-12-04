@@ -16,6 +16,7 @@ from typing import Any
 
 from markdown_it import MarkdownIt
 
+from .harness import problem_test_filename, runner_source
 from .load import Content
 from .validate import validate
 
@@ -89,6 +90,11 @@ def build_catalog(c: Content) -> dict[str, Any]:
         "courses": courses,
         "paths": c.paths,
         "lessons": lessons,
+        "problems": [{
+            "id": p["id"], "kind": p["kind"], "title": p["title"], "pattern": p["pattern"],
+            "difficulty": p["difficulty"],
+        } for p in c.problems],
+        "sheets": [_clean(s) for s in c.sheets],
         "assessments": [{
             "id": a["id"], "kind": a["kind"], "path": a["path"], "title": a.get("title", ""),
             "questions": len(a.get("questions") or []), "coding": len(a.get("coding") or []),
@@ -135,6 +141,22 @@ def build_assessment(a: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def build_problem(p: dict[str, Any]) -> dict[str, Any]:
+    """Everything the app needs, minus the reference solution."""
+    out = _clean(p)
+    out.pop("reference", None)
+    out["statement_html"] = _md_to_html(p.get("statement"))
+    out["hints_html"] = [_inline(h) for h in p.get("hints") or []]
+    out["visible_tests"] = [t for t in p.get("tests") or [] if t.get("visible")]
+    out["hidden_test_count"] = sum(1 for t in p.get("tests") or [] if not t.get("visible"))
+    out.pop("tests", None)
+    # The downloadable test file contains every case (hidden ones too): in this browser-only version tests are
+    # for self-practice, not tamper-proof grading (docs/CODE_EXECUTION_SECURITY.md §2).
+    out["test_file_name"] = problem_test_filename(p)
+    out["test_file"] = runner_source(p)
+    return out
+
+
 def build_search(c: Content) -> list[dict[str, str]]:
     docs = []
     for le in c.lessons:
@@ -149,6 +171,9 @@ def build_search(c: Content) -> list[dict[str, str]]:
     for t in c.tracks:
         docs.append({"id": f"track:{t['id']}", "kind": "topic", "title": t["title"],
                      "text": " ".join(t.get("topics") or []), "href": f"#/topics/{t['id']}"})
+    for pr in c.problems:
+        docs.append({"id": pr["id"], "kind": "problem", "title": pr["title"],
+                     "text": f"{pr.get('pattern', '')} {pr.get('statement', '')}", "href": f"#/practice/{pr['id']}"})
     for p in c.paths:
         docs.append({"id": p["id"], "kind": "path", "title": p["title"], "text": p.get("summary", ""),
                      "href": f"#/paths/{p['id']}"})
@@ -163,6 +188,7 @@ def compile_content(c: Content, out: Path | str) -> dict[str, int]:
     (out / "lessons").mkdir(parents=True)
     (out / "assessments").mkdir()
     (out / "playlists").mkdir()
+    (out / "problems").mkdir()
 
     def write(path: Path, data: Any) -> None:
         path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -172,10 +198,12 @@ def compile_content(c: Content, out: Path | str) -> dict[str, int]:
         write(out / "lessons" / f"{le['id']}.json", build_lesson(le))
     for a in c.assessments:
         write(out / "assessments" / f"{a['id']}.json", build_assessment(a))
+    for p in c.problems:
+        write(out / "problems" / f"{p['id']}.json", build_problem(p))
     for rid, pl in c.playlists.items():
         write(out / "playlists" / f"{rid}.json", _clean(pl))
     search = build_search(c)
     write(out / "search.json", search)
     return {"lessons": len(c.lessons), "resources": len(c.resources), "paths": len(c.paths),
-            "assessments": len(c.assessments),
+            "assessments": len(c.assessments), "problems": len(c.problems),
             "search_docs": len(search)}

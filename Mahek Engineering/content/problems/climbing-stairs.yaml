@@ -1,0 +1,29 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.climbing-stairs
+kind: solve
+title: Climbing stairs
+pattern: Dynamic programming
+difficulty: easy
+function: climb_stairs
+statement: You can climb 1 or 2 steps at a time. Return the number of distinct ways to reach step `n` (n ≥ 1).
+starter: |
+  def climb_stairs(n: int) -> int:
+      ...
+hints:
+- ways(n) = ways(n − 1) + ways(n − 2).
+complexity: O(n) time, O(1) space
+time_limit_ms: 2000
+tests:
+- {args: [2], expected: 2, visible: true}
+- {args: [3], expected: 3, visible: true}
+- {args: [1], expected: 1, visible: false}
+- {args: [5], expected: 8, visible: false}
+- {args: [10], expected: 89, visible: false}
+- {args: [30], expected: 1346269, visible: false}
+reference: |
+  def climb_stairs(n):
+      a, b = 1, 1
+      for _ in range(n):
+          a, b = b, a + b
+      return a

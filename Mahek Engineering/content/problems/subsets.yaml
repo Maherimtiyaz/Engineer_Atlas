@@ -1,0 +1,37 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.subsets
+kind: solve
+title: All subsets
+pattern: Backtracking
+difficulty: medium
+function: subsets
+compare: unordered_nested
+statement: Return every subset of the distinct integers `nums` (including the empty set), in any order.
+starter: |
+  def subsets(nums: list[int]) -> list[list[int]]:
+      ...
+hints:
+- 'For each number, branch: include it, or skip it.'
+complexity: O(n · 2ⁿ) time
+time_limit_ms: 2000
+tests:
+- {args: [[1, 2, 3]], expected: [[], [1], [2], [3], [1, 2], [1, 3], [2, 3], [1, 2, 3]], visible: true}
+- {args: [[0]], expected: [[], [0]], visible: true}
+- {args: [[]], expected: [[]], visible: false}
+- {args: [[5, 9]], expected: [[], [5], [9], [5, 9]], visible: false}
+reference: |
+  def subsets(nums):
+      out = []
+
+      def go(i, cur):
+          if i == len(nums):
+              out.append(cur[:])
+              return
+          cur.append(nums[i])
+          go(i + 1, cur)
+          cur.pop()
+          go(i + 1, cur)
+
+      go(0, [])
+      return out

@@ -1,0 +1,33 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.longest-common-subsequence
+kind: solve
+title: Longest common subsequence
+pattern: Dynamic programming
+difficulty: medium
+function: longest_common_subsequence
+statement: Return the length of the longest sequence of characters that appears, in order but not necessarily next
+  to each other, in both strings.
+starter: |
+  def longest_common_subsequence(a: str, b: str) -> int:
+      ...
+hints:
+- 'Compare the last characters: equal → 1 + LCS of both shortened; different → the better of shortening either.'
+- A table (or two rows of it) of LCS for every pair of prefixes.
+complexity: O(n × m) time, O(m) space
+time_limit_ms: 2000
+tests:
+- {args: ["abcde", "ace"], expected: 3, visible: true}
+- {args: ["abc", "def"], expected: 0, visible: true}
+- {args: ["", "abc"], expected: 0, visible: false}
+- {args: ["abc", "abc"], expected: 3, visible: false}
+- {args: ["oxcpqrsvwf", "shmtulqrypy"], expected: 2, visible: false}
+reference: |
+  def longest_common_subsequence(a, b):
+      prev = [0] * (len(b) + 1)
+      for ch in a:
+          cur = [0]
+          for j, ch2 in enumerate(b):
+              cur.append(prev[j] + 1 if ch == ch2 else max(prev[j + 1], cur[j]))
+          prev = cur
+      return prev[-1]

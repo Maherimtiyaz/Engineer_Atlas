@@ -1,0 +1,16 @@
+id: sheet.interview-warm-up
+title: Interview warm-up (medium)
+description: Twelve medium problems that come up again and again in interviews.
+problems:
+- problem.group-anagrams
+- problem.longest-consecutive
+- problem.three-sum
+- problem.longest-substring-no-repeats
+- problem.search-rotated
+- problem.daily-temperatures
+- problem.remove-nth-from-end
+- problem.validate-bst
+- problem.course-schedule
+- problem.top-k-frequent
+- problem.coin-change
+- problem.longest-common-subsequence

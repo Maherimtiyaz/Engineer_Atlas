@@ -1,0 +1,31 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.rotate-right
+kind: solve
+title: Rotate a list to the right
+pattern: Arrays
+difficulty: easy
+function: rotate_right
+statement: Return a new list that is `nums` rotated to the right by `k` steps. `k` may be larger than the length.
+  An empty list stays empty.
+starter: |
+  def rotate_right(nums: list[int], k: int) -> list[int]:
+      ...
+hints:
+- Rotating by the length gives back the same list, so reduce k first.
+- 'Slicing: the last k items, then the rest.'
+complexity: O(n) time, O(n) space
+time_limit_ms: 2000
+tests:
+- {args: [[1, 2, 3, 4, 5], 2], expected: [4, 5, 1, 2, 3], visible: true}
+- {args: [[1, 2], 5], expected: [2, 1], visible: true}
+- {args: [[], 3], expected: [], visible: false}
+- {args: [[7], 0], expected: [7], visible: false}
+- {args: [[1, 2, 3], 3], expected: [1, 2, 3], visible: false}
+- {args: [[1, 2, 3, 4], 6], expected: [3, 4, 1, 2], visible: false}
+reference: |
+  def rotate_right(nums, k):
+      if not nums:
+          return []
+      k %= len(nums)
+      return nums[-k:] + nums[:-k] if k else list(nums)

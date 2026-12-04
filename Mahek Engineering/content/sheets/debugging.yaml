@@ -1,0 +1,7 @@
+id: sheet.debugging
+title: Find the bug
+description: 'Short functions with real bugs: off-by-one ranges, wrong window updates, the wrong data structure.'
+problems:
+- problem.debug-binary-search
+- problem.debug-max-window-sum
+- problem.debug-anagram

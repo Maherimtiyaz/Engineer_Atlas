@@ -1,0 +1,46 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.remove-nth-from-end
+kind: solve
+title: Remove the n-th node from the end
+pattern: Linked lists
+difficulty: medium
+function: remove_nth_from_end
+helpers: linked_list
+statement: Remove the `n`-th node from the end of the list (n = 1 is the last node) and return the head. `n` is
+  always valid. Try to do it in one pass.
+starter: |
+  class ListNode:
+      def __init__(self, val=0, next=None):
+          self.val = val
+          self.next = next
+
+
+  def remove_nth_from_end(head, n: int):
+      ...
+hints:
+- Move one pointer n + 1 steps ahead of another, then move both until the first falls off the end.
+complexity: O(n) time, O(1) space
+time_limit_ms: 2000
+tests:
+- {args: [[1, 2, 3, 4, 5], 2], expected: [1, 2, 3, 5], visible: true}
+- {args: [[1], 1], expected: [], visible: true}
+- {args: [[1, 2], 1], expected: [1], visible: false}
+- {args: [[1, 2], 2], expected: [2], visible: false}
+- {args: [[1, 2, 3], 3], expected: [2, 3], visible: false}
+reference: |
+  class ListNode:
+      def __init__(self, val=0, next=None):
+          self.val = val
+          self.next = next
+
+
+  def remove_nth_from_end(head, n):
+      dummy = ListNode(0, head)
+      fast = slow = dummy
+      for _ in range(n + 1):
+          fast = fast.next
+      while fast:
+          fast, slow = fast.next, slow.next
+      slow.next = slow.next.next
+      return dummy.next

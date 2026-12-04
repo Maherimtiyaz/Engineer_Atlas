@@ -17,6 +17,22 @@ ASSESSMENT_KINDS = {"diagnostic", "stage_gate", "mock"}
 # M2 acceptance: every diagnostic has at least this many questions and coding tasks.
 DIAGNOSTIC_MIN_QUESTIONS = 12
 DIAGNOSTIC_MIN_CODING = 3
+PROBLEM_KINDS = {"solve", "debug"}
+DIFFICULTIES = {"easy", "medium", "hard"}
+
+
+def _question_errors(where: str, q: dict[str, Any]) -> list[str]:
+    """A question has either `answer` (one index) or `answers` (several indices: multi-select)."""
+    opts = q.get("options") or []
+    if not q.get("id") or not q.get("stem") or len(opts) < 2:
+        return [f"{where}: question needs id, stem and at least 2 options"]
+    single, multi = q.get("answer"), q.get("answers")
+    if (single is None) == (multi is None):
+        return [f"{where}: question '{q.get('id')}' needs exactly one of 'answer' or 'answers'"]
+    picks = [single] if multi is None else multi
+    if not picks or not all(isinstance(a, int) and 0 <= a < len(opts) for a in picks) or len(set(picks)) != len(picks):
+        return [f"{where}: question '{q.get('id')}' answer index is out of range"]
+    return []
 LESSON_REQUIRED = ("id", "title", "type", "track", "objectives", "completion")
 # The 12-part lesson template (Phase 0 brief §8). Each part must be present, or named in `not_applicable`.
 # `prerequisites` may be an empty list; `explanation` is the Markdown body below the front matter.
@@ -83,6 +99,8 @@ def collect_errors(c: Content) -> list[str]:
     path_ids = _ids(c.paths, "path", errors)
     lesson_ids = _ids(c.lessons, "lesson", errors)
     assessment_ids = _ids(c.assessments, "assessment", errors)
+    problem_ids = _ids(c.problems, "problem", errors)
+    sheet_ids = _ids(c.sheets, "sheet", errors)
     chapter_ids = [str(ch.get("id")) for co in c.courses for ch in co.get("chapters") or [] if ch.get("id")]
     stage_ids = [str(s.get("id")) for p in c.paths for s in p.get("stages") or [] if s.get("id")]
 
@@ -90,7 +108,7 @@ def collect_errors(c: Content) -> list[str]:
     question_ids += [str(q.get("id")) for a in c.assessments for q in a.get("questions") or [] if q.get("id")]
     coding_ids = [str(x.get("id")) for a in c.assessments for x in a.get("coding") or [] if x.get("id")]
     all_ids = (track_ids + subject_ids + provider_ids + resource_ids + course_ids + path_ids + lesson_ids
-               + chapter_ids + stage_ids + assessment_ids + question_ids + coding_ids)
+               + chapter_ids + stage_ids + assessment_ids + question_ids + coding_ids + problem_ids + sheet_ids)
     for dup, n in Counter(all_ids).items():
         if n > 1:
             errors.append(f"duplicate id '{dup}' is used {n} times; ids must be unique across all content")
@@ -199,12 +217,7 @@ def collect_errors(c: Content) -> list[str]:
             if ref.get("resource") not in resources:
                 errors.append(f"lesson '{lid}': unknown resource '{ref.get('resource')}'")
         for q in le.get("quiz") or []:
-            opts = q.get("options") or []
-            ans = q.get("answer")
-            if not q.get("id") or not q.get("stem") or len(opts) < 2:
-                errors.append(f"lesson '{lid}': quiz question needs id, stem and at least 2 options")
-            elif not isinstance(ans, int) or not 0 <= ans < len(opts):
-                errors.append(f"lesson '{lid}': quiz '{q.get('id')}' answer index is out of range")
+            errors.extend(_question_errors(f"lesson '{lid}'", q))
 
     cycle = _find_cycle(graph)
     if cycle:
@@ -248,11 +261,7 @@ def collect_errors(c: Content) -> list[str]:
         questions = a.get("questions") or []
         coding = a.get("coding") or []
         for q in questions:
-            opts, ans = q.get("options") or [], q.get("answer")
-            if not q.get("id") or not q.get("stem") or len(opts) < 2:
-                errors.append(f"assessment '{aid}': question needs id, stem and at least 2 options")
-            elif not isinstance(ans, int) or not 0 <= ans < len(opts):
-                errors.append(f"assessment '{aid}': question '{q.get('id')}' answer index is out of range")
+            errors.extend(_question_errors(f"assessment '{aid}'", q))
             if q.get("stage") not in stages:
                 errors.append(f"assessment '{aid}': question '{q.get('id')}' names a stage not in its path")
         for x in coding:
@@ -267,6 +276,42 @@ def collect_errors(c: Content) -> list[str]:
             if len(coding) < DIAGNOSTIC_MIN_CODING:
                 errors.append(f"assessment '{aid}': a diagnostic needs at least {DIAGNOSTIC_MIN_CODING} "
                               f"coding tasks (has {len(coding)})")
+
+    # Problems and sheets
+    from .harness import COMPARE_MODES, HELPERS
+    dsa_topics = {t for tr in c.tracks if tr.get("id") == "dsa" for t in tr.get("topics") or []}
+    for pr in c.problems:
+        pid = pr.get("id", pr.get("_file", "?"))
+        for key in ("title", "statement", "function", "starter", "reference", "complexity"):
+            if not pr.get(key):
+                errors.append(f"problem '{pid}': missing '{key}'")
+        if pr.get("kind") not in PROBLEM_KINDS:
+            errors.append(f"problem '{pid}': kind must be one of {sorted(PROBLEM_KINDS)}")
+        if pr.get("difficulty") not in DIFFICULTIES:
+            errors.append(f"problem '{pid}': difficulty must be one of {sorted(DIFFICULTIES)}")
+        if pr.get("pattern") not in dsa_topics:
+            errors.append(f"problem '{pid}': pattern '{pr.get('pattern')}' is not a DSA topic")
+        if pr.get("compare", "exact") not in COMPARE_MODES:
+            errors.append(f"problem '{pid}': compare must be one of {sorted(COMPARE_MODES)}")
+        if pr.get("helpers") and pr["helpers"] not in HELPERS:
+            errors.append(f"problem '{pid}': helpers must be one of {sorted(HELPERS)}")
+        tests = pr.get("tests") or []
+        if not any(tc.get("visible") for tc in tests) or all(tc.get("visible") for tc in tests):
+            errors.append(f"problem '{pid}': needs at least one visible and one hidden test")
+        for i, tc in enumerate(tests):
+            if not isinstance(tc.get("args"), list) or "expected" not in tc:
+                errors.append(f"problem '{pid}': test {i + 1} needs 'args' (a list) and 'expected'")
+        if pr.get("function") and f"def {pr['function']}(" not in (pr.get("starter") or ""):
+            errors.append(f"problem '{pid}': starter code must define {pr['function']}()")
+        if not pr.get("hints"):
+            errors.append(f"problem '{pid}': needs at least one hint")
+    problems = set(problem_ids)
+    for sh in c.sheets:
+        for ref in sh.get("problems") or []:
+            if ref not in problems:
+                errors.append(f"sheet '{sh.get('id')}': unknown problem '{ref}'")
+        if not sh.get("problems"):
+            errors.append(f"sheet '{sh.get('id')}': has no problems")
 
     return errors
 

@@ -7,7 +7,7 @@ const lesson = (id: string, prerequisites: string[] = []) => ({
 });
 
 const catalog: Catalog = {
-  schema_version: 1, tracks: [], cs_subjects: [], providers: [], resources: [], assessments: [],
+  schema_version: 1, tracks: [], cs_subjects: [], providers: [], resources: [], assessments: [], problems: [], sheets: [],
   courses: [{ id: 'c', title: 'C', track: 't', summary: '', chapters: [{ id: 'ch', title: 'Ch', lessons: ['a', 'b', 'c'] }] }],
   lessons: [lesson('a'), lesson('b', ['a']), lesson('c'), lesson('x')],
   paths: [

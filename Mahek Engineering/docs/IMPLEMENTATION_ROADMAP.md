@@ -83,11 +83,22 @@ Claude Code]. Writing content (lessons, quizzes, problems) is the biggest cost a
   broken, blocked, playlist owner mismatch) plus `ci/lab-link-check.yml`, which opens or updates an issue.
   The workflow is a proposal until it may go into `.github/workflows/`.
 
-**M4: Practice engine and assessments**, L (+ content)
-- [ ] Quiz engine: multiple choice and multi-select, explanations, separate conceptual scores.
-- [ ] At least 40 problems across the 13 patterns, each with visible and hidden tests.
-- [ ] Revision list with 3/7/21-day intervals; practice sheets.
-- [ ] Submissions history per problem.
+**M4: Practice engine and assessments**, L (+ content). **Status 2026-12-03: done.**
+- [x] Quiz engine: single-answer and multi-select questions (all-or-nothing, any order), explanations
+  after checking. Used by lesson quizzes and diagnostics; the validator checks both kinds. My Progress shows
+  **conceptual** (latest quiz scores) and **practical** (problems solved, patterns covered) separately.
+- [x] **42 original Python problems across all 13 DSA patterns** (3–4 each), plus 3 debugging challenges.
+  Each has a statement, starter code, 1–2 progressive hints, a complexity target, visible examples and
+  hidden tests (every problem has both). `labcontent check-problems` runs each reference solution against
+  every test in a separate process with a time limit, and checks that each debugging challenge's buggy code
+  really fails. **45 of 45 verified.** Reference solutions never reach the app.
+- [x] Revision list with 3/7/21-day intervals for failed problems and quizzes under 80% (unit-tested
+  schedule); 3 practice sheets (core patterns, interview warm-up, find the bug).
+- [x] Submission history per problem (code, result, notes, date), included in export/import (store v4).
+- Until M5: tests run on the learner's machine. Each problem offers a downloadable pytest file with every case.
+  A test proves that file passes with the reference solution for all 42 problems (including linked-list and
+  tree problems), and fails for a wrong one. The learner records the result; M5 adds in-browser Run/Check that
+  records results automatically.
 
 **M5a: Browser coding environment**, M
 - [ ] Monaco editor; Run and Check; the worker restarts after a timeout (test: `while True: pass` stops

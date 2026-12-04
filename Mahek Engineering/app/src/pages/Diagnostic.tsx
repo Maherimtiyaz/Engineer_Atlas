@@ -22,7 +22,7 @@ export function DiagnosticPage() {
   const assessment = useAsync(() => (path?.diagnostic ? loadAssessment(path.diagnostic) : Promise.resolve(null)), [path?.diagnostic]);
   const { enrollPath, refresh } = useLearner();
   const navigate = useNavigate();
-  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [answers, setAnswers] = useState<Record<string, number[]>>({});
   const [coding, setCoding] = useState<Record<string, CodingRating>>({});
 
   if (cat.status === 'loading' || assessment.status === 'loading') return <Loading />;
@@ -65,7 +65,16 @@ export function DiagnosticPage() {
                 <legend className="px-1 font-medium"><Compiled html={q.stem_html} /></legend>
                 {q.options_html.map((opt, j) => (
                   <label key={j} className="mt-1 flex items-start gap-2">
-                    <input type="radio" name={q.id} checked={answers[q.id] === j} onChange={() => setAnswers({ ...answers, [q.id]: j })} className="mt-1.5" />
+                    <input
+                      type={q.answers ? 'checkbox' : 'radio'}
+                      name={q.id}
+                      checked={(answers[q.id] ?? []).includes(j)}
+                      onChange={() => setAnswers((prev) => {
+                        const cur = prev[q.id] ?? [];
+                        return { ...prev, [q.id]: q.answers ? (cur.includes(j) ? cur.filter((x) => x !== j) : [...cur, j]) : [j] };
+                      })}
+                      className="mt-1.5"
+                    />
                     <Compiled html={opt} />
                   </label>
                 ))}

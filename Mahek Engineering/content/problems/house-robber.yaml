@@ -1,0 +1,31 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.house-robber
+kind: solve
+title: Non-adjacent maximum sum
+pattern: Dynamic programming
+difficulty: medium
+function: rob
+statement: Pick values from `nums` with no two picked values next to each other, and return the largest possible
+  sum.
+starter: |
+  def rob(nums: list[int]) -> int:
+      ...
+hints:
+- 'At each value: either take it (and skip the previous) or skip it.'
+- Two running totals are enough.
+complexity: O(n) time, O(1) space
+time_limit_ms: 2000
+tests:
+- {args: [[1, 2, 3, 1]], expected: 4, visible: true}
+- {args: [[2, 7, 9, 3, 1]], expected: 12, visible: true}
+- {args: [[]], expected: 0, visible: false}
+- {args: [[5]], expected: 5, visible: false}
+- {args: [[2, 1, 1, 2]], expected: 4, visible: false}
+- {args: [[10, 1, 1, 10, 1, 1, 10]], expected: 30, visible: false}
+reference: |
+  def rob(nums):
+      take, skip = 0, 0
+      for x in nums:
+          take, skip = skip + x, max(take, skip)
+      return max(take, skip)

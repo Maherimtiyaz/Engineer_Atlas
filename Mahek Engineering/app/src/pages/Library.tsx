@@ -136,15 +136,6 @@ export function CsFundamentals() {
   );
 }
 
-export function Practice() {
-  return (
-    <>
-      <PageHeader eyebrow="Practice" title="Problems, quizzes and revision" />
-      <Planned milestone="M4 and M5">Python problems grouped by the 13 DSA patterns, debugging challenges and revision lists (M4), solved in an in-browser editor that runs your code with Pyodide (M5). Lesson quizzes already work on lesson pages.</Planned>
-    </>
-  );
-}
-
 export function Projects() {
   return (
     <>

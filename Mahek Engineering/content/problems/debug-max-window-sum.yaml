@@ -1,0 +1,37 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.debug-max-window-sum
+kind: debug
+title: 'Debug: maximum sum of k consecutive values'
+pattern: Sliding window
+difficulty: easy
+function: max_window_sum
+statement: This function should return the largest sum of any `k` consecutive values in `nums` (k ≤ len(nums)),
+  but some answers are wrong. Find and fix the bug.
+starter: |
+  def max_window_sum(nums: list[int], k: int) -> int:
+      window = sum(nums[:k])
+      best = 0
+      for i in range(k, len(nums)):
+          window += nums[i] - nums[i - k + 1]
+          best = max(best, window)
+      return best
+hints:
+- Check what leaves the window when index i enters it.
+- What if the best window is the first one, or all values are negative?
+complexity: O(n) time
+time_limit_ms: 2000
+tests:
+- {args: [[1, 4, 2, 10, 2, 3, 1, 0, 20], 4], expected: 24, visible: true}
+- {args: [[5, 1, 1], 1], expected: 5, visible: true}
+- {args: [[-3, -1, -2], 2], expected: -3, visible: false}
+- {args: [[2, 2, 2], 3], expected: 6, visible: false}
+- {args: [[1, 2, 3, 4], 2], expected: 7, visible: false}
+reference: |
+  def max_window_sum(nums, k):
+      window = sum(nums[:k])
+      best = window
+      for i in range(k, len(nums)):
+          window += nums[i] - nums[i - k]
+          best = max(best, window)
+      return best

@@ -1,0 +1,44 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.course-schedule
+kind: solve
+title: Can every course be finished?
+pattern: Graphs
+difficulty: medium
+function: can_finish
+statement: There are `n` courses numbered 0 to n − 1. Each pair `[a, b]` in `prereqs` means course `b` must be taken
+  before course `a`. Return `True` if all courses can be finished (there is no cycle).
+starter: |
+  def can_finish(n: int, prereqs: list[list[int]]) -> bool:
+      ...
+hints:
+- This is cycle detection in a directed graph.
+- 'Topological sort (Kahn''s algorithm): repeatedly take courses with no remaining prerequisites.'
+complexity: O(V + E) time and space
+time_limit_ms: 2000
+tests:
+- {args: [2, [[1, 0]]], expected: true, visible: true}
+- {args: [2, [[1, 0], [0, 1]]], expected: false, visible: true}
+- {args: [1, []], expected: true, visible: false}
+- {args: [4, [[1, 0], [2, 1], [3, 2]]], expected: true, visible: false}
+- {args: [3, [[0, 1], [1, 2], [2, 0]]], expected: false, visible: false}
+reference: |
+  from collections import deque
+
+
+  def can_finish(n, prereqs):
+      indeg = [0] * n
+      graph = [[] for _ in range(n)]
+      for a, b in prereqs:
+          graph[b].append(a)
+          indeg[a] += 1
+      q = deque(i for i in range(n) if indeg[i] == 0)
+      done = 0
+      while q:
+          x = q.popleft()
+          done += 1
+          for y in graph[x]:
+              indeg[y] -= 1
+              if indeg[y] == 0:
+                  q.append(y)
+      return done == n

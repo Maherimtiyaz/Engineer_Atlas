@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it } from 'vitest';
 import Dexie from 'dexie';
-import { LabDB, doneLessonIds, enroll, toggleVideoWatched, exportAll, importAll, latestAttempt, saveLessonNote, setLessonStatus, skipLessons, skippedLessonIds, toggleSaved } from './db';
+import { LabDB, doneLessonIds, enroll, recordQuizAttempt, recordSubmission, toggleVideoWatched, exportAll, importAll, latestAttempt, saveLessonNote, setLessonStatus, skipLessons, skippedLessonIds, toggleSaved } from './db';
 
 let n = 0;
 const dbs: LabDB[] = [];
@@ -39,13 +39,14 @@ describe('learner store', () => {
     await src.meta.put({ key: 'currentPath', value: 'path.p' });
     await enroll(src, 'path.p');
     await toggleVideoWatched(src, 'yt-x', 3, 'vid3');
+    await recordSubmission(src, { problemId: 'problem.p', code: 'def f(): ...', result: 'failed', notes: '', source: 'self' });
     await src.assessmentAttempts.add({ assessmentId: 'd', pathId: 'path.p', answers: { q1: 0 }, coding: { c1: 'solved' },
       stageResults: [{ stageId: 's', correct: 2, total: 2, score: 1, verdict: 'known', missed: [] }], createdAt: '2026-12-03T09:00:00.000Z' });
 
     const file = JSON.parse(JSON.stringify(await exportAll(src)));
     const dst = fresh();
     const res = await importAll(dst, file);
-    expect(res).toMatchObject({ progress: 1, notes: 1, saved: 1, quizAttempts: 1, enrollments: 1, assessmentAttempts: 1, videos: 1 });
+    expect(res).toMatchObject({ progress: 1, notes: 1, saved: 1, quizAttempts: 1, enrollments: 1, assessmentAttempts: 1, videos: 1, submissions: 1, revisions: 1 });
 
     const again = await exportAll(dst);
     expect(again.data.progress).toEqual(file.data.progress);
@@ -56,6 +57,8 @@ describe('learner store', () => {
     expect(again.data.meta).toEqual(file.data.meta);
     expect(again.data.enrollments).toEqual(file.data.enrollments);
     expect(again.data.videoProgress).toEqual(file.data.videoProgress);
+    expect(again.data.revisions).toEqual(file.data.revisions);
+    expect(withoutId(again.data.submissions ?? [])).toEqual(withoutId(file.data.submissions));
     expect(withoutId(again.data.assessmentAttempts ?? [])).toEqual(withoutId(file.data.assessmentAttempts));
   });
 
@@ -128,6 +131,24 @@ describe('learner store', () => {
     expect(await d.videoProgress.count()).toBe(1);
     expect(await toggleVideoWatched(d, 'yt-x', 1, 'v1')).toBe(false);
     expect(await d.videoProgress.count()).toBe(0);
+  });
+
+  it('a failed submission goes on the revision list; solving it at review moves it to 7 days', async () => {
+    const d = fresh();
+    const t0 = new Date('2026-12-03T10:00:00.000Z');
+    await recordSubmission(d, { problemId: 'problem.p', code: 'x', result: 'partly', notes: '', source: 'self' }, t0);
+    expect(await d.revisions.get('problem:problem.p')).toMatchObject({ stage: 0, dueAt: '2026-12-06T10:00:00.000Z' });
+    await recordSubmission(d, { problemId: 'problem.p', code: 'y', result: 'passed', notes: '', source: 'self' }, t0);
+    expect(await d.revisions.get('problem:problem.p')).toMatchObject({ stage: 1, dueAt: '2026-12-10T10:00:00.000Z' });
+    expect(await d.submissions.where('problemId').equals('problem.p').count()).toBe(2);
+  });
+
+  it('a quiz under 80% goes on the revision list; a pass does not add it', async () => {
+    const d = fresh();
+    await recordQuizAttempt(d, 'lesson.a', [[1]], 100);
+    expect(await d.revisions.count()).toBe(0);
+    await recordQuizAttempt(d, 'lesson.b', [[0], [2]], 50);
+    expect(await d.revisions.get('quiz:lesson.b')).toMatchObject({ itemType: 'quiz', stage: 0 });
   });
 
   it('rejects files that are not Lab exports', async () => {

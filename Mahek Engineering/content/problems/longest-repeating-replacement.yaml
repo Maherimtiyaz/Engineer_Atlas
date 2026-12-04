@@ -1,0 +1,39 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.longest-repeating-replacement
+kind: solve
+title: Longest run after k replacements
+pattern: Sliding window
+difficulty: medium
+function: character_replacement
+statement: You may replace at most `k` characters of the uppercase string `s` with any letter. Return the length
+  of the longest substring of one repeated letter you can make.
+starter: |
+  def character_replacement(s: str, k: int) -> int:
+      ...
+hints:
+- A window is valid when (window length − count of its most common letter) ≤ k.
+- Grow the window to the right; shrink from the left only when it becomes invalid.
+complexity: O(n) time, O(26) space
+time_limit_ms: 2000
+tests:
+- {args: ["ABAB", 2], expected: 4, visible: true}
+- {args: ["AABABBA", 1], expected: 4, visible: true}
+- {args: ["", 2], expected: 0, visible: false}
+- {args: ["AAAA", 0], expected: 4, visible: false}
+- {args: ["ABCDE", 1], expected: 2, visible: false}
+- {args: ["ABBB", 2], expected: 4, visible: false}
+reference: |
+  from collections import Counter
+
+
+  def character_replacement(s, k):
+      count, start, top, best = Counter(), 0, 0, 0
+      for i, ch in enumerate(s):
+          count[ch] += 1
+          top = max(top, count[ch])
+          while (i - start + 1) - top > k:
+              count[s[start]] -= 1
+              start += 1
+          best = max(best, i - start + 1)
+      return best

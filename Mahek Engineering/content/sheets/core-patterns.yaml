@@ -1,0 +1,18 @@
+id: sheet.core-patterns
+title: 'Core patterns: one of each'
+description: Thirteen problems, one per pattern, in the order the DSA path teaches them. A quick map of where you
+  stand.
+problems:
+- problem.contains-duplicate
+- problem.product-except-self
+- problem.valid-palindrome
+- problem.best-time-to-buy-and-sell
+- problem.binary-search
+- problem.valid-parentheses
+- problem.reverse-linked-list
+- problem.max-depth
+- problem.number-of-islands
+- problem.kth-largest
+- problem.subsets
+- problem.jump-game
+- problem.climbing-stairs

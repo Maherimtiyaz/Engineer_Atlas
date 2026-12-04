@@ -75,6 +75,9 @@ Your progress, notes and quiz attempts are stored only in your browser (IndexedD
   `content/link-status.yaml`; the build uses its dates as "last verified".
 - Playlists: `YOUTUBE_API_KEY=... uv run labcontent playlists ../content [--only <resource-id>]` writes
   `content/playlists/<resource-id>.yaml` with every video in the playlist's own order (official YouTube Data API).
+- Problems: `content/problems/*.yaml` (statement, starter, hints, tests with `visible: true/false`, and a
+  `reference` solution that is never shipped). `cd tools && uv run labcontent check-problems ../content` proves
+  every reference passes every test. Sheets: `content/sheets/*.yaml` list problem IDs.
 - Atlas import: `cd tools && uv run labcontent atlas-import ../../index.html ../content/review/atlas-import.yaml`
   writes a review file. Nothing in `content/review/` is published; accepted topics are copied into
   `content/lessons/` by hand after review.

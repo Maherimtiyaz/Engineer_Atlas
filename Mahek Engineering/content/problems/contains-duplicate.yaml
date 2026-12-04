@@ -1,0 +1,31 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.contains-duplicate
+kind: solve
+title: Contains duplicate
+pattern: Hashing
+difficulty: easy
+function: contains_duplicate
+statement: Return `True` if any value appears at least twice in `nums`, otherwise `False`.
+starter: |
+  def contains_duplicate(nums: list[int]) -> bool:
+      ...
+hints:
+- A set answers 'have I seen this?' in O(1) on average.
+complexity: O(n) time, O(n) space
+time_limit_ms: 2000
+tests:
+- {args: [[1, 2, 3, 1]], expected: true, visible: true}
+- {args: [[1, 2, 3, 4]], expected: false, visible: true}
+- {args: [[]], expected: false, visible: false}
+- {args: [[0, 0]], expected: true, visible: false}
+- {args: [[-1, -2, -3, -1]], expected: true, visible: false}
+- {args: [[10]], expected: false, visible: false}
+reference: |
+  def contains_duplicate(nums):
+      seen = set()
+      for x in nums:
+          if x in seen:
+              return True
+          seen.add(x)
+      return False

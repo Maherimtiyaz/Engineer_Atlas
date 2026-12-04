@@ -20,6 +20,8 @@ class Content:
     paths: list[dict[str, Any]] = field(default_factory=list)
     lessons: list[dict[str, Any]] = field(default_factory=list)
     assessments: list[dict[str, Any]] = field(default_factory=list)
+    problems: list[dict[str, Any]] = field(default_factory=list)
+    sheets: list[dict[str, Any]] = field(default_factory=list)
     # Expanded playlists (content/playlists/*.yaml), by resource id.
     playlists: dict[str, dict[str, Any]] = field(default_factory=dict)
     # Results of the last link check (content/link-status.yaml), by resource id.
@@ -79,6 +81,13 @@ def load_content(root: Path | str) -> Content:
     status_file = root / "link-status.yaml"
     if status_file.exists():
         c.link_status = dict(_read_yaml(status_file, errors) or {})
+
+    for kind, target in (("problems", c.problems), ("sheets", c.sheets)):
+        for f in sorted((root / kind).glob("*.yaml")):
+            data = _read_yaml(f, errors)
+            if data:
+                data["_file"] = f.name
+                target.append(data)
 
     for f in sorted((root / "playlists").glob("*.yaml")):
         data = _read_yaml(f, errors)

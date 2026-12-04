@@ -4,7 +4,8 @@ import { LearnerProvider } from './lib/learner';
 import { Dashboard } from './pages/Dashboard';
 import { DiagnosticPage } from './pages/Diagnostic';
 import { LessonPage } from './pages/Lesson';
-import { CsFundamentals, PlaylistPage, Practice, Projects, Tutor, VideoCourses } from './pages/Library';
+import { CsFundamentals, PlaylistPage, Projects, Tutor, VideoCourses } from './pages/Library';
+import { PracticeHub, ProblemPage, SheetPage } from './pages/Practice';
 import { NotFound, NotesPage, ProgressPage, SavedPage, SearchPage } from './pages/Mine';
 import { PathDetail, Paths } from './pages/Paths';
 import { Topics, TrackDetail } from './pages/Topics';
@@ -25,7 +26,9 @@ export function App() {
             <Route path="videos" element={<VideoCourses />} />
             <Route path="videos/:id" element={<PlaylistPage />} />
             <Route path="cs" element={<CsFundamentals />} />
-            <Route path="practice" element={<Practice />} />
+            <Route path="practice" element={<PracticeHub />} />
+            <Route path="practice/sheets/:id" element={<SheetPage />} />
+            <Route path="practice/:id" element={<ProblemPage />} />
             <Route path="projects" element={<Projects />} />
             <Route path="progress" element={<ProgressPage />} />
             <Route path="notes" element={<NotesPage />} />

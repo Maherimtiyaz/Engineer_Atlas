@@ -1,4 +1,5 @@
 import Dexie, { type Table } from 'dexie';
+import { nextRevision, revisionKey, type RevisionState } from './revision';
 
 // Learner data, stored only in this browser until sync arrives (M6).
 // Rows carry updatedAt and version so the same shape can later sync to Postgres (one row = one record
@@ -10,7 +11,17 @@ export type LessonStatus = 'in_progress' | 'done' | 'skipped_known';
 export interface ProgressRow { lessonId: string; status: LessonStatus; completedAt?: string; updatedAt: string; version: number }
 export interface NoteRow { id: string; lessonId?: string; title: string; body: string; createdAt: string; updatedAt: string; version: number }
 export interface SavedRow { resourceId: string; createdAt: string }
-export interface QuizAttemptRow { id?: number; lessonId: string; answers: number[]; score: number; createdAt: string }
+// answers: one entry per question; a number for single-answer questions (older attempts) or a list of chosen
+// option indices (multi-select, and all attempts from M4 on). -1 or [] means unanswered.
+export interface QuizAttemptRow { id?: number; lessonId: string; answers: Array<number | number[]>; score: number; createdAt: string }
+
+export type SubmissionResult = 'passed' | 'partly' | 'failed';
+export interface SubmissionRow {
+  id?: number; problemId: string; code: string; result: SubmissionResult; notes: string; createdAt: string;
+  /** 'self' = the learner ran the downloaded tests locally and reported the result (M4). M5 adds 'browser'. */
+  source: 'self' | 'browser';
+}
+export type RevisionRow = RevisionState;
 export interface MetaRow { key: string; value: string }
 export interface VideoProgressRow { key: string; resourceId: string; position: number; videoId: string; watchedAt: string }
 export interface EnrollmentRow { pathId: string; startedAt: string; updatedAt: string }
@@ -18,7 +29,8 @@ export interface AssessmentAttemptRow {
   id?: number;
   assessmentId: string;
   pathId: string;
-  answers: Record<string, number>;
+  /** Chosen option indices per question (a single number in attempts saved before M4). */
+  answers: Record<string, number | number[]>;
   coding: Record<string, 'solved' | 'partly' | 'not_yet'>;
   stageResults: Array<{ stageId: string; correct: number; total: number; score: number; verdict: string; missed: string[] }>;
   createdAt: string;
@@ -33,6 +45,8 @@ export class LabDB extends Dexie {
   enrollments!: Table<EnrollmentRow, string>;
   assessmentAttempts!: Table<AssessmentAttemptRow, number>;
   videoProgress!: Table<VideoProgressRow, string>;
+  submissions!: Table<SubmissionRow, number>;
+  revisions!: Table<RevisionRow, string>;
 
   constructor(name = 'mahek-lab') {
     super(name);
@@ -50,6 +64,11 @@ export class LabDB extends Dexie {
     });
     // v3 (M3): which videos of a playlist the learner has watched.
     this.version(3).stores({ videoProgress: 'key, resourceId, watchedAt' });
+    // v4 (M4): problem submissions and the spaced-revision list.
+    this.version(4).stores({
+      submissions: '++id, problemId, createdAt',
+      revisions: 'key, itemType, dueAt',
+    });
   }
 }
 
@@ -88,6 +107,30 @@ export async function toggleVideoWatched(d: LabDB, resourceId: string, position:
   }
   await d.videoProgress.put({ key, resourceId, position, videoId, watchedAt: now() });
   return true;
+}
+
+/** Update the revision list after an attempt (see revision.ts for the 3/7/21-day rule). */
+export async function applyRevision(d: LabDB, itemType: RevisionRow['itemType'], itemId: string, success: boolean,
+  now = new Date()): Promise<RevisionRow | null> {
+  const key = revisionKey(itemType, itemId);
+  const next = nextRevision(await d.revisions.get(key), itemType, itemId, success, now);
+  if (next) await d.revisions.put(next);
+  else await d.revisions.delete(key);
+  return next;
+}
+
+export async function recordSubmission(d: LabDB, sub: Omit<SubmissionRow, 'id' | 'createdAt'>, now = new Date()): Promise<void> {
+  await d.submissions.add({ ...sub, createdAt: now.toISOString() });
+  await applyRevision(d, 'problem', sub.problemId, sub.result === 'passed', now);
+}
+
+/** A lesson quiz under 80% goes on the revision list. */
+export const QUIZ_PASS = 80;
+
+export async function recordQuizAttempt(d: LabDB, lessonId: string, answers: Array<number | number[]>, score: number,
+  now = new Date()): Promise<void> {
+  await d.quizAttempts.add({ lessonId, answers, score, createdAt: now.toISOString() });
+  await applyRevision(d, 'quiz', lessonId, score >= QUIZ_PASS, now);
 }
 
 /** Enrol in a path (idempotent) and make it the current path. */
@@ -141,7 +184,7 @@ export async function toggleSaved(d: LabDB, resourceId: string): Promise<boolean
 // ---- Export / import ---------------------------------------------------------------------------
 
 export const EXPORT_FORMAT = 'mahek-lab-export';
-export const EXPORT_SCHEMA = 3; // v1 (M1) and v2 (M2) files are still accepted
+export const EXPORT_SCHEMA = 4; // v1–v3 files (M1–M3) are still accepted
 
 export interface ExportFile {
   format: typeof EXPORT_FORMAT;
@@ -150,23 +193,26 @@ export interface ExportFile {
   data: {
     progress: ProgressRow[]; notes: NoteRow[]; saved: SavedRow[]; quizAttempts: QuizAttemptRow[]; meta: MetaRow[];
     enrollments?: EnrollmentRow[]; assessmentAttempts?: AssessmentAttemptRow[]; videoProgress?: VideoProgressRow[];
+    submissions?: SubmissionRow[]; revisions?: RevisionRow[];
   };
 }
 
 export async function exportAll(d: LabDB): Promise<ExportFile> {
-  const [progress, notes, saved, quizAttempts, meta, enrollments, assessmentAttempts, videoProgress] = await Promise.all([
-    d.progress.toArray(), d.notes.toArray(), d.saved.toArray(), d.quizAttempts.toArray(), d.meta.toArray(),
-    d.enrollments.toArray(), d.assessmentAttempts.toArray(), d.videoProgress.toArray(),
-  ]);
+  const [progress, notes, saved, quizAttempts, meta, enrollments, assessmentAttempts, videoProgress, submissions, revisions] =
+    await Promise.all([
+      d.progress.toArray(), d.notes.toArray(), d.saved.toArray(), d.quizAttempts.toArray(), d.meta.toArray(),
+      d.enrollments.toArray(), d.assessmentAttempts.toArray(), d.videoProgress.toArray(), d.submissions.toArray(),
+      d.revisions.toArray(),
+    ]);
   return {
     format: EXPORT_FORMAT, schemaVersion: EXPORT_SCHEMA, exportedAt: now(),
-    data: { progress, notes, saved, quizAttempts, meta, enrollments, assessmentAttempts, videoProgress },
+    data: { progress, notes, saved, quizAttempts, meta, enrollments, assessmentAttempts, videoProgress, submissions, revisions },
   };
 }
 
 export interface ImportResult {
   progress: number; notes: number; saved: number; quizAttempts: number; enrollments: number; assessmentAttempts: number;
-  videos: number; skippedOlder: number;
+  videos: number; submissions: number; revisions: number; skippedOlder: number;
 }
 
 /**
@@ -180,13 +226,14 @@ export async function importAll(d: LabDB, input: unknown): Promise<ImportResult>
   }
   if (file.schemaVersion > EXPORT_SCHEMA) throw new Error('This export comes from a newer version of the app.');
   const { progress = [], notes = [], saved = [], quizAttempts = [], meta = [], enrollments = [], assessmentAttempts = [],
-    videoProgress = [] } = file.data;
+    videoProgress = [], submissions = [], revisions = [] } = file.data;
   const result: ImportResult = {
-    progress: 0, notes: 0, saved: 0, quizAttempts: 0, enrollments: 0, assessmentAttempts: 0, videos: 0, skippedOlder: 0,
+    progress: 0, notes: 0, saved: 0, quizAttempts: 0, enrollments: 0, assessmentAttempts: 0, videos: 0, submissions: 0,
+    revisions: 0, skippedOlder: 0,
   };
 
   await d.transaction('rw', [d.progress, d.notes, d.saved, d.quizAttempts, d.meta, d.enrollments, d.assessmentAttempts,
-    d.videoProgress], async () => {
+    d.videoProgress, d.submissions, d.revisions], async () => {
     for (const row of progress) {
       const cur = await d.progress.get(row.lessonId);
       if (cur && cur.updatedAt >= row.updatedAt) { result.skippedOlder++; continue; }
@@ -223,6 +270,18 @@ export async function importAll(d: LabDB, input: unknown): Promise<ImportResult>
     }
     for (const row of videoProgress) {
       if (!(await d.videoProgress.get(row.key))) { await d.videoProgress.put(row); result.videos++; }
+    }
+    const seenSubs = new Set((await d.submissions.toArray()).map((s) => `${s.problemId}|${s.createdAt}`));
+    for (const row of submissions) {
+      if (seenSubs.has(`${row.problemId}|${row.createdAt}`)) continue;
+      const rest = { ...row };
+      delete rest.id;
+      await d.submissions.add(rest); result.submissions++;
+    }
+    for (const row of revisions) {
+      const cur = await d.revisions.get(row.key);
+      if (cur && cur.updatedAt >= row.updatedAt) continue;
+      await d.revisions.put(row); result.revisions++;
     }
   });
   return result;

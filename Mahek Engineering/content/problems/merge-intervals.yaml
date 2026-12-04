@@ -1,0 +1,34 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.merge-intervals
+kind: solve
+title: Merge overlapping intervals
+pattern: Arrays
+difficulty: medium
+function: merge_intervals
+statement: Given a list of `[start, end]` intervals, merge every group that overlaps or touches (`[1, 3]` and `[3,
+  5]` touch) and return the merged intervals sorted by start.
+starter: |
+  def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:
+      ...
+hints:
+- Sort by start first; then only neighbours can overlap.
+- Keep the last merged interval; extend it when the next one starts before (or at) its end.
+complexity: O(n log n) time for the sort, O(n) space
+time_limit_ms: 2000
+tests:
+- {args: [[[1, 3], [2, 6], [8, 10], [15, 18]]], expected: [[1, 6], [8, 10], [15, 18]], visible: true}
+- {args: [[[1, 4], [4, 5]]], expected: [[1, 5]], visible: true}
+- {args: [[]], expected: [], visible: false}
+- {args: [[[5, 7], [1, 2]]], expected: [[1, 2], [5, 7]], visible: false}
+- {args: [[[1, 10], [2, 3], [4, 5]]], expected: [[1, 10]], visible: false}
+- {args: [[[2, 3], [1, 2], [5, 6], [3, 4]]], expected: [[1, 4], [5, 6]], visible: false}
+reference: |
+  def merge_intervals(intervals):
+      out = []
+      for s, e in sorted(intervals):
+          if out and s <= out[-1][1]:
+              out[-1][1] = max(out[-1][1], e)
+          else:
+              out.append([s, e])
+      return out

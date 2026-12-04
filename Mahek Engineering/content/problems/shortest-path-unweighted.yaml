@@ -1,0 +1,42 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.shortest-path-unweighted
+kind: solve
+title: Shortest path in an unweighted graph
+pattern: Graphs
+difficulty: medium
+function: shortest_path
+statement: An undirected graph has nodes 0 to n − 1 and the given `edges`. Return the fewest edges on a path from
+  `src` to `dst`, or -1 if `dst` cannot be reached.
+starter: |
+  def shortest_path(n: int, edges: list[list[int]], src: int, dst: int) -> int:
+      ...
+hints:
+- Breadth-first search visits nodes in order of distance from the start.
+complexity: O(V + E) time and space
+time_limit_ms: 2000
+tests:
+- {args: [4, [[0, 1], [1, 2], [2, 3], [0, 3]], 0, 2], expected: 2, visible: true}
+- {args: [3, [[0, 1]], 0, 2], expected: -1, visible: true}
+- {args: [1, [], 0, 0], expected: 0, visible: false}
+- {args: [6, [[0, 1], [1, 2], [2, 5], [0, 3], [3, 4], [4, 5]], 0, 5], expected: 3, visible: false}
+reference: |
+  from collections import deque
+
+
+  def shortest_path(n, edges, src, dst):
+      graph = [[] for _ in range(n)]
+      for a, b in edges:
+          graph[a].append(b)
+          graph[b].append(a)
+      dist = {src: 0}
+      q = deque([src])
+      while q:
+          x = q.popleft()
+          if x == dst:
+              return dist[x]
+          for y in graph[x]:
+              if y not in dist:
+                  dist[y] = dist[x] + 1
+                  q.append(y)
+      return -1

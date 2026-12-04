@@ -1,0 +1,34 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.group-anagrams
+kind: solve
+title: Group anagrams
+pattern: Hashing
+difficulty: medium
+function: group_anagrams
+compare: unordered_nested
+statement: Group the words that are anagrams of each other. Return a list of groups in any order; the order inside
+  each group does not matter either.
+starter: |
+  def group_anagrams(words: list[str]) -> list[list[str]]:
+      ...
+hints:
+- Anagrams share the same letters, so a canonical key (the sorted word, or a letter count) groups them.
+- Use a dict from key to list of words.
+complexity: O(n · k log k) time for n words of length up to k
+time_limit_ms: 2000
+tests:
+- {args: [["eat", "tea", "tan", "ate", "nat", "bat"]], expected: [["eat", "tea", "ate"], ["tan", "nat"], ["bat"]], visible: true}
+- {args: [[""]], expected: [[""]], visible: true}
+- {args: [["a"]], expected: [["a"]], visible: false}
+- {args: [["ab", "ba", "abc", "cab", "bca", "x"]], expected: [["ab", "ba"], ["abc", "cab", "bca"], ["x"]], visible: false}
+- {args: [[]], expected: [], visible: false}
+reference: |
+  from collections import defaultdict
+
+
+  def group_anagrams(words):
+      groups = defaultdict(list)
+      for w in words:
+          groups[''.join(sorted(w))].append(w)
+      return list(groups.values())

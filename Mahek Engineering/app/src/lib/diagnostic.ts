@@ -1,3 +1,4 @@
+import { isCorrect } from './quiz';
 import type { Assessment, LearningPath } from './types';
 
 // How a diagnostic turns into a verdict per stage (docs/USER_JOURNEYS.md J1).
@@ -35,7 +36,7 @@ export function verdictFor(score: number, total: number): Verdict {
 export function scoreDiagnostic(
   path: LearningPath,
   assessment: Assessment,
-  answers: Record<string, number>,
+  answers: Record<string, readonly number[]>,
   coding: Record<string, CodingRating>,
 ): StageResult[] {
   return path.stages.map((stage) => {
@@ -44,7 +45,7 @@ export function scoreDiagnostic(
     const missed: string[] = [];
     let correct = 0;
     for (const q of qs) {
-      if (answers[q.id] === q.answer) correct += 1;
+      if (isCorrect(q, answers[q.id])) correct += 1;
       else missed.push(q.id);
     }
     for (const c of cs) {

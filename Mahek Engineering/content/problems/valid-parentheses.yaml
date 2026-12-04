@@ -1,0 +1,35 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.valid-parentheses
+kind: solve
+title: Balanced brackets
+pattern: Stack and queues
+difficulty: easy
+function: is_valid
+statement: Return `True` if every bracket in `s` (only `()[]{}` characters) is closed by the same type, in the right
+  order.
+starter: |
+  def is_valid(s: str) -> bool:
+      ...
+hints:
+- 'The most recent unmatched opener must close first: last in, first out.'
+complexity: O(n) time, O(n) space
+time_limit_ms: 2000
+tests:
+- {args: ["()[]{}"], expected: true, visible: true}
+- {args: ["(]"], expected: false, visible: true}
+- {args: [""], expected: true, visible: false}
+- {args: ["([)]"], expected: false, visible: false}
+- {args: ["{[]}"], expected: true, visible: false}
+- {args: ["(("], expected: false, visible: false}
+reference: |
+  def is_valid(s):
+      pairs = {')': '(', ']': '[', '}': '{'}
+      stack = []
+      for ch in s:
+          if ch in pairs:
+              if not stack or stack.pop() != pairs[ch]:
+                  return False
+          else:
+              stack.append(ch)
+      return not stack

@@ -58,6 +58,27 @@ export interface Catalog {
   paths: LearningPath[];
   lessons: LessonSummary[];
   assessments: AssessmentSummary[];
+  problems: ProblemSummary[];
+  sheets: Sheet[];
+}
+
+export type Difficulty = 'easy' | 'medium' | 'hard';
+export interface ProblemSummary { id: string; kind: 'solve' | 'debug'; title: string; pattern: string; difficulty: Difficulty }
+export interface Sheet { id: string; title: string; description?: string; problems: string[] }
+export interface ProblemTest { args: unknown[]; expected: unknown; visible: boolean }
+export interface Problem extends ProblemSummary {
+  function: string;
+  helpers?: 'linked_list' | 'binary_tree';
+  compare?: 'exact' | 'unordered' | 'unordered_nested' | 'float';
+  statement_html: string;
+  starter: string;
+  hints_html: string[];
+  complexity: string;
+  time_limit_ms: number;
+  visible_tests: ProblemTest[];
+  hidden_test_count: number;
+  test_file_name: string;
+  test_file: string;
 }
 
 export interface AssessmentSummary { id: string; kind: 'diagnostic' | 'stage_gate' | 'mock'; path: string; title: string; questions: number; coding: number }
@@ -75,7 +96,9 @@ export interface Assessment extends Omit<AssessmentSummary, 'questions' | 'codin
 }
 
 export interface QuizQuestion {
-  id: string; stem: string; options: string[]; answer: number; explanation?: string;
+  id: string; stem: string; options: string[]; explanation?: string;
+  /** Single-answer questions have `answer`; multi-select questions have `answers`. */
+  answer?: number; answers?: number[];
   // Compiled from Markdown at build time with raw HTML disabled (tools/labcontent/compile.py).
   stem_html: string; options_html: string[]; explanation_html?: string;
 }

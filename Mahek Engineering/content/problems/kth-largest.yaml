@@ -1,0 +1,33 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.kth-largest
+kind: solve
+title: k-th largest element
+pattern: Heaps
+difficulty: medium
+function: find_kth_largest
+statement: 'Return the `k`-th largest value in `nums` (counting duplicates: in [3, 3, 1], the 2nd largest is 3).'
+starter: |
+  def find_kth_largest(nums: list[int], k: int) -> int:
+      ...
+hints:
+- Keep a min-heap of the k largest values seen so far; its top is the answer.
+complexity: O(n log k) time, O(k) space
+time_limit_ms: 2000
+tests:
+- {args: [[3, 2, 1, 5, 6, 4], 2], expected: 5, visible: true}
+- {args: [[3, 2, 3, 1, 2, 4, 5, 5, 6], 4], expected: 4, visible: true}
+- {args: [[1], 1], expected: 1, visible: false}
+- {args: [[3, 3, 1], 2], expected: 3, visible: false}
+- {args: [[-1, -5, -3], 3], expected: -5, visible: false}
+reference: |
+  import heapq
+
+
+  def find_kth_largest(nums, k):
+      heap = []
+      for x in nums:
+          heapq.heappush(heap, x)
+          if len(heap) > k:
+              heapq.heappop(heap)
+      return heap[0]

@@ -1,0 +1,35 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.min-eating-speed
+kind: solve
+title: Slowest speed to finish on time
+pattern: Binary search
+difficulty: medium
+function: min_eating_speed
+statement: There are piles of tasks `piles`. Working at speed `k` per hour, a pile of size `p` takes ceil(p / k)
+  hours (you work on one pile per hour slot). Return the smallest integer speed that finishes every pile within
+  `h` hours. `h` is at least the number of piles.
+starter: |
+  def min_eating_speed(piles: list[int], h: int) -> int:
+      ...
+hints:
+- The answer is between 1 and max(piles), and 'can finish at speed k' is monotonic in k.
+- Binary-search on the speed, not on the piles.
+complexity: O(n log max(piles)) time, O(1) space
+time_limit_ms: 2000
+tests:
+- {args: [[3, 6, 7, 11], 8], expected: 4, visible: true}
+- {args: [[30, 11, 23, 4, 20], 5], expected: 30, visible: true}
+- {args: [[30, 11, 23, 4, 20], 6], expected: 23, visible: false}
+- {args: [[1], 1], expected: 1, visible: false}
+- {args: [[312884470], 312884469], expected: 2, visible: false}
+reference: |
+  def min_eating_speed(piles, h):
+      lo, hi = 1, max(piles)
+      while lo < hi:
+          mid = (lo + hi) // 2
+          if sum((p + mid - 1) // mid for p in piles) <= h:
+              hi = mid
+          else:
+              lo = mid + 1
+      return lo

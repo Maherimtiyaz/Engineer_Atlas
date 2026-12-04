@@ -1,4 +1,4 @@
-import type { Assessment, Catalog, Lesson, LessonSummary, Playlist, SearchDoc, Stage } from './types';
+import type { Assessment, Catalog, Lesson, LessonSummary, Playlist, Problem, SearchDoc, Stage } from './types';
 
 const SUPPORTED_SCHEMA = 1;
 let catalogPromise: Promise<Catalog> | null = null;
@@ -39,6 +39,11 @@ export async function loadPlaylist(resourceId: string): Promise<Playlist | null>
   if (res.status === 404 || !(res.headers.get('content-type') ?? '').includes('json')) return null;
   if (!res.ok) throw new Error(`Could not load the playlist (HTTP ${res.status})`);
   return (await res.json()) as Playlist;
+}
+
+export function loadProblem(id: string): Promise<Problem> {
+  if (!/^[\w.-]+$/.test(id)) return Promise.reject(new Error('Invalid problem id'));
+  return getJson<Problem>(`data/problems/${id}.json`);
 }
 
 export function loadSearchDocs(): Promise<SearchDoc[]> {

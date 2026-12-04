@@ -1,0 +1,38 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.valid-palindrome
+kind: solve
+title: Valid palindrome
+pattern: Two pointers
+difficulty: easy
+function: is_palindrome
+statement: Return `True` if `s` reads the same forwards and backwards after keeping only letters and digits and
+  ignoring case.
+starter: |
+  def is_palindrome(s: str) -> bool:
+      ...
+hints:
+- Move one pointer from each end, skipping characters that are not letters or digits.
+complexity: O(n) time, O(1) space
+time_limit_ms: 2000
+tests:
+- {args: ["A man, a plan, a canal: Panama"], expected: true, visible: true}
+- {args: ["race a car"], expected: false, visible: true}
+- {args: [" "], expected: true, visible: false}
+- {args: ["0P"], expected: false, visible: false}
+- {args: ["No 'x' in Nixon"], expected: true, visible: false}
+- {args: ["ab_a"], expected: true, visible: false}
+reference: |
+  def is_palindrome(s):
+      i, j = 0, len(s) - 1
+      while i < j:
+          if not s[i].isalnum():
+              i += 1
+          elif not s[j].isalnum():
+              j -= 1
+          elif s[i].lower() != s[j].lower():
+              return False
+          else:
+              i += 1
+              j -= 1
+      return True

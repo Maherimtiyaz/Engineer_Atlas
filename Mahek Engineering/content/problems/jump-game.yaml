@@ -1,0 +1,31 @@
+# Original problem statement written for the Lab. `reference` is a known-good solution used only to
+# check the tests (`labcontent check-problems`); it is never shipped to the app.
+id: problem.jump-game
+kind: solve
+title: Can you reach the end?
+pattern: Greedy algorithms
+difficulty: medium
+function: can_jump
+statement: '`nums[i]` is the farthest you can jump forward from position `i`. Starting at index 0, return `True`
+  if you can reach the last index.'
+starter: |
+  def can_jump(nums: list[int]) -> bool:
+      ...
+hints:
+- Track the farthest index reachable so far; fail if you ever stand beyond it.
+complexity: O(n) time, O(1) space
+time_limit_ms: 2000
+tests:
+- {args: [[2, 3, 1, 1, 4]], expected: true, visible: true}
+- {args: [[3, 2, 1, 0, 4]], expected: false, visible: true}
+- {args: [[0]], expected: true, visible: false}
+- {args: [[1, 0, 1]], expected: false, visible: false}
+- {args: [[2, 0, 0]], expected: true, visible: false}
+reference: |
+  def can_jump(nums):
+      reach = 0
+      for i, step in enumerate(nums):
+          if i > reach:
+              return False
+          reach = max(reach, i + step)
+      return True

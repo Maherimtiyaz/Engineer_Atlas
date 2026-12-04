@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Card, ErrorBox, Loading, PageHeader, Pill, ResourceRow } from '../components/ui';
 import { lessonById, loadLesson } from '../lib/catalog';
-import { db, saveLessonNote } from '../lib/db';
+import { QuizForm } from '../components/QuizForm';
+import { db, QUIZ_PASS, recordQuizAttempt, saveLessonNote } from '../lib/db';
 import { useLearner } from '../lib/learner';
 import { useAsync } from '../lib/useAsync';
 import { useCatalog } from '../lib/useCatalog';
-import type { Lesson, QuizQuestion } from '../lib/types';
+
 
 /** Renders HTML compiled at build time from our own Markdown with raw HTML disabled. Never use for learner text. */
 function Compiled({ html, as: Tag = 'span' }: { html: string; as?: 'span' | 'p' | 'div' }) {
@@ -19,54 +20,6 @@ function Section({ title, children }: { title: string; children: React.ReactNode
       <h2 className="mb-2 text-xl font-semibold">{title}</h2>
       {children}
     </section>
-  );
-}
-
-function Quiz({ lesson }: { lesson: Lesson }) {
-  const questions = lesson.quiz ?? [];
-  const [answers, setAnswers] = useState<Record<string, number>>({});
-  const [checked, setChecked] = useState(false);
-  const score = questions.filter((q) => answers[q.id] === q.answer).length;
-
-  async function check() {
-    setChecked(true);
-    await db.quizAttempts.add({
-      lessonId: lesson.id,
-      answers: questions.map((q) => answers[q.id] ?? -1),
-      score: Math.round((100 * score) / questions.length),
-      createdAt: new Date().toISOString(),
-    });
-  }
-
-  return (
-    <form onSubmit={(e) => { e.preventDefault(); void check(); }}>
-      {questions.map((q: QuizQuestion, i) => (
-        <fieldset key={q.id} className="mb-4 rounded-xl border border-line p-4">
-          <legend className="px-1 font-medium">{i + 1}. <Compiled html={q.stem_html} /></legend>
-          {q.options.map((opt, j) => (
-            <label key={j} className="mt-1 flex items-start gap-2">
-              <input
-                type="radio"
-                name={q.id}
-                checked={answers[q.id] === j}
-                onChange={() => { setAnswers({ ...answers, [q.id]: j }); setChecked(false); }}
-                className="mt-1.5"
-              />
-              <Compiled html={q.options_html[j] ?? opt} />
-            </label>
-          ))}
-          {checked && (
-            <p role="status" className="mt-2 text-sm">
-              {answers[q.id] === q.answer ? <strong className="text-good">Correct.</strong> : <strong>Not quite.</strong>} {q.explanation_html && <Compiled html={q.explanation_html} />}
-            </p>
-          )}
-        </fieldset>
-      ))}
-      <button type="submit" disabled={Object.keys(answers).length < questions.length} className="rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent disabled:opacity-50">
-        Check answers
-      </button>
-      {checked && <p className="mt-2" role="status">Score: {score} of {questions.length}</p>}
-    </form>
   );
 }
 
@@ -183,7 +136,12 @@ export function LessonPage() {
       {l.walkthrough && <Section title="7. Code walkthrough"><pre className="code"><code>{l.walkthrough}</code></pre></Section>}
       {l.guided_exercise_html && <Section title="8. Guided exercise"><Compiled as="p" html={l.guided_exercise_html} /><p className="text-sm text-muted">The in-browser editor arrives in M5. Use your local Python for now.</p></Section>}
       {l.independent_exercise_html && <Section title="9. Independent exercise"><Compiled as="p" html={l.independent_exercise_html} /></Section>}
-      {l.quiz && l.quiz.length > 0 && <Section title="10. Quiz"><Quiz lesson={l} /></Section>}
+      {l.quiz && l.quiz.length > 0 && (
+        <Section title="10. Quiz">
+          <QuizForm questions={l.quiz} onChecked={(answers, percent) => recordQuizAttempt(db, l.id, answers, percent)} />
+          <p className="mt-2 text-sm text-muted">Under {QUIZ_PASS}% puts this quiz on your revision list (3, 7, then 21 days).</p>
+        </Section>
+      )}
       {l.assignment_html && <Section title="11. Practical assignment"><Compiled as="p" html={l.assignment_html} /></Section>}
 
       <Section title="My notes"><NoteBox lessonId={l.id} title={l.title} /></Section>

@@ -30,7 +30,7 @@ describe('diagnostic scoring', () => {
 
   it('scores each stage from its questions and self-rated coding tasks', () => {
     const r = scoreDiagnostic(path, assessment,
-      { q1: 0, q2: 0, q3: 0, q4: 0, q5: 1, q6: 1 },
+      { q1: [0], q2: [0], q3: [0], q4: [0], q5: [1], q6: [1] },
       { c1: 'solved', c2: 'partly' });
     const by = Object.fromEntries(r.map((x) => [x.stageId, x]));
     expect(by.s1).toMatchObject({ correct: 4, total: 4, verdict: 'known', missed: [] });
