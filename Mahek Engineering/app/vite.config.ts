@@ -34,6 +34,11 @@ export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss(), cspPlugin()],
   worker: { format: 'es' },
+  // In development the Lab server runs separately (labserver serve, port 8000); in production it serves the
+  // app itself, so the API is always same-origin under api/.
+  server: { proxy: { '/api': 'http://127.0.0.1:8000' } },
+  // `vite preview` stands for a static host (GitHub Pages): no API behind it.
+  preview: { proxy: {} },
   test: {
     include: ['src/**/*.test.ts'],
     environment: 'node',

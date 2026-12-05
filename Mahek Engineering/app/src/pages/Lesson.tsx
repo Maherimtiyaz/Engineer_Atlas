@@ -109,7 +109,9 @@ export function LessonPage() {
         )}
       </Section>
 
-      <Section title="3. Explanation"><div className="prose max-w-3xl"><Compiled as="div" html={l.explanation_html} /></div></Section>
+      <Section title="3. Explanation"><div className="prose max-w-3xl"><Compiled as="div" html={l.explanation_html} /></div>
+        <p className="mt-2 text-sm"><Link to={`/tutor?lesson=${encodeURIComponent(l.id)}`}>Ask the AI tutor about this lesson</Link></p>
+      </Section>
 
       {l.real_world_html && <Section title="4. Where this matters"><Compiled as="p" html={l.real_world_html} /></Section>}
 
@@ -134,7 +136,7 @@ export function LessonPage() {
       )}
 
       {l.walkthrough && <Section title="7. Code walkthrough"><pre className="code"><code>{l.walkthrough}</code></pre></Section>}
-      {l.guided_exercise_html && <Section title="8. Guided exercise"><Compiled as="p" html={l.guided_exercise_html} /><p className="text-sm text-muted">The in-browser editor arrives in M5. Use your local Python for now.</p></Section>}
+      {l.guided_exercise_html && <Section title="8. Guided exercise"><Compiled as="p" html={l.guided_exercise_html} /><p className="text-sm text-muted">Use your local Python for this one; the in-browser editor is on the Practice problems.</p></Section>}
       {l.independent_exercise_html && <Section title="9. Independent exercise"><Compiled as="p" html={l.independent_exercise_html} /></Section>}
       {l.quiz && l.quiz.length > 0 && (
         <Section title="10. Quiz">

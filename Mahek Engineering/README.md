@@ -43,7 +43,10 @@ Mahek Engineering/
 ├── docs/            approved Phase 0 package (start with docs/OVERVIEW.md)
 ├── content/         curriculum source: YAML + Markdown (M1+)
 ├── tools/           Python content validator and compiler (M1+)
-└── app/             the web app: React + TypeScript + Vite (M1+)
+├── app/             the web app: React + TypeScript + Vite (M1+)
+├── server/          FastAPI + PostgreSQL: sign-in, sync, AI tutor (M6; see server/README.md)
+├── ci/              proposed CI workflow (not active)
+└── Dockerfile       one container: the built app and the API from the same origin (M6)
 ```
 
 ## Run it (Windows, macOS or Linux)
@@ -64,7 +67,19 @@ cd "Mahek Engineering/tools" && uv run ruff check . && uv run pytest -q
 cd "Mahek Engineering/app" && npm run lint && npm run typecheck && npm test && npm run build && npx playwright test
 ```
 
-Your progress, notes and quiz attempts are stored only in your browser (IndexedDB). Use
+### The server (optional, M6): sign-in, sync and the AI tutor
+The app works without it. To run it locally you need PostgreSQL 16; every setting is in
+`server/README.md`.
+```bash
+cd "Mahek Engineering/server"
+uv sync
+LAB_ENV=development LAB_TUTOR_PROVIDER=fake uv run labserver migrate
+LAB_ENV=development LAB_TUTOR_PROVIDER=fake uv run labserver serve   # API on http://127.0.0.1:8000
+```
+With the server running, `npm run dev` sends `/api` to it. In development, **Tutor → Sign in (local development)**
+signs in without GitHub, and the fake tutor answers without calling any AI model.
+
+Without the server, your progress, notes and quiz attempts are stored only in your browser (IndexedDB). Use
 **My Progress → Export my data** for a backup. Never commit an export: this repository is public.
 
 ## Adding content

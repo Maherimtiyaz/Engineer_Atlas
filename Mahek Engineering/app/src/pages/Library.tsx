@@ -145,11 +145,3 @@ export function Projects() {
   );
 }
 
-export function Tutor() {
-  return (
-    <>
-      <PageHeader eyebrow="AI Tutor" title="AI tutor" />
-      <Planned milestone="M6">The tutor needs a small server so the model API key never reaches your browser. It will explain, give progressive hints and cite the lessons it draws on.</Planned>
-    </>
-  );
-}

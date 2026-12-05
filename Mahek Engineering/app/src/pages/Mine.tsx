@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Card, ErrorBox, Loading, PageHeader, Pill, ResourceRow } from '../components/ui';
 import { lessonById, loadSearchDocs } from '../lib/catalog';
 import { db, exportAll, importAll, type NoteRow, type QuizAttemptRow } from '../lib/db';
+import { SyncCard } from '../components/SyncCard';
 import { useLearner } from '../lib/learner';
 import { pathProgress } from '../lib/next';
 import { useAsync } from '../lib/useAsync';
@@ -50,7 +51,7 @@ export function ProgressPage() {
 
   return (
     <>
-      <PageHeader eyebrow="My Progress" title="Where you stand" lede="Everything here is stored in this browser only. Export a backup now and then." />
+      <PageHeader eyebrow="My Progress" title="Where you stand" lede="Everything here is stored in this browser. Export a backup now and then, or sign in to sync between browsers when the Lab runs with its server." />
       <div className="mb-4 grid gap-4 md:grid-cols-2">
         <Card>
           <h2 className="text-lg font-semibold">Conceptual</h2>
@@ -98,6 +99,7 @@ export function ProgressPage() {
           {msg && <p role="status" className="mt-2 text-sm">{msg}</p>}
         </Card>
       </div>
+      <SyncCard onSynced={() => void refresh()} />
     </>
   );
 }

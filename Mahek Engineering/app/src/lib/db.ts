@@ -1,7 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 import { nextRevision, revisionKey, type RevisionState } from './revision';
 
-// Learner data, stored only in this browser until sync arrives (M6).
+// Learner data, stored in this browser. From M6 it can also sync to the Lab server (see sync.ts).
 // Rows carry updatedAt and version so the same shape can later sync to Postgres (one row = one record
 // with a user_id added on the server). See docs/DATABASE_DESIGN.md §4.
 
@@ -36,6 +36,9 @@ export interface AssessmentAttemptRow {
   createdAt: string;
 }
 
+/** Per synced record: the server version and data hash at the last sync (see sync.ts). Not learner data. */
+export interface SyncStateRow { id: string; version: number; hash: string }
+
 export class LabDB extends Dexie {
   progress!: Table<ProgressRow, string>;
   notes!: Table<NoteRow, string>;
@@ -47,6 +50,7 @@ export class LabDB extends Dexie {
   videoProgress!: Table<VideoProgressRow, string>;
   submissions!: Table<SubmissionRow, number>;
   revisions!: Table<RevisionRow, string>;
+  syncState!: Table<SyncStateRow, string>;
 
   constructor(name = 'mahek-lab') {
     super(name);
@@ -69,6 +73,8 @@ export class LabDB extends Dexie {
       submissions: '++id, problemId, createdAt',
       revisions: 'key, itemType, dueAt',
     });
+    // v5 (M6): bookkeeping for sync with the Lab server.
+    this.version(5).stores({ syncState: 'id' });
   }
 }
 

@@ -101,3 +101,29 @@ That keeps it from drifting when a path changes.
   - Logs: 30 days, never containing code bodies or notes.
 - **Content mirror** in Postgres is rebuilt from the compiled JSON at deploy time; it is never edited in
   place.
+
+## 6. As built at M6 (2026-12-05): one generic records table
+Code: `server/labserver/models.py`, migration `server/migrations/versions/0001_initial_tables.py`.
+Instead of one Postgres table per learner entity (§4), the server stores learner data in one table:
+
+`records(user_id, kind, key, data jsonb, deleted, version, updated_at)`, primary key `(user_id, kind, key)`.
+
+`kind` is one of the browser's tables (progress, notes, saved, quizAttempts, enrollments,
+assessmentAttempts, videoProgress, submissions, revisions, meta). `key` is the record's natural key
+(for tables with automatic IDs in the browser, for example `lessonId|createdAt`).
+
+Why:
+- The browser (IndexedDB) stays the source of truth for the learning features; the server only keeps a
+  synced copy, export and delete. It never queries inside the records, so per-entity columns would add
+  migrations without adding behaviour.
+- One sync rule for everything: each change carries the version the browser last saw. A stale change is
+  returned as a **conflict** and never overwrites the server copy; the learner chooses.
+- Deletions are kept as tombstones (`deleted = true`) so other browsers learn about them.
+
+Other tables: `users` (GitHub account ID and login; no email is stored), `sessions` (only the SHA-256
+hash of the cookie token), `tutor_turns` (mode, tokens, cost, outcome; no question or code text),
+`hint_states`, `monthly_spend` (kept after account deletion so the budget cannot be reset).
+
+Not yet built: per-entity tables, Row Level Security (there is one allowed account and every query is
+scoped by `user_id` in code), and the retention jobs in §5 (submissions are not trimmed yet).
+Limits: 500 changes per sync request, 64 KB per record.

@@ -16,9 +16,9 @@ Claude Code]. Writing content (lessons, quizzes, problems) is the biggest cost a
 | Reading modes | Light/Paper/Night | **Implemented** (port it) | M1 |
 | Search | Topic titles only | **Needs improvement** | M1 |
 | Quizzes, coding problems, editor, Pyodide | None | **Implemented** (M4, M5a) | M4–M5 |
-| AI tutor | None | **Not implemented** | M6 |
+| AI tutor | None | **Implemented, not deployed** (M6) | M6 |
 | Projects workflow, skill evidence | Project ideas only | **Not implemented** | M7–M8 |
-| Accounts, sync | None | **Not implemented** | M6 |
+| Accounts, sync | None | **Implemented, not deployed** (M6; GitHub sign-in, one account) | M6 |
 | Server execution | None | **Not implemented**; optional (D6) | M5b |
 
 ## 2. Milestones and acceptance criteria
@@ -119,14 +119,29 @@ Claude Code]. Writing content (lessons, quizzes, problems) is the biggest cost a
 - [ ] The full isolation test plan (`CODE_EXECUTION_SECURITY.md` §4) passes in CI.
 - [ ] It is not reachable from the internet until a security review of the test results is signed off.
 
-**M6: AI tutor (and the backend)**, L
-- [ ] FastAPI service deployed; auth (D4); sync of learner data with conflict listing; data export and
-  delete endpoints.
-- [ ] The tutor answers with citations to lesson/resource IDs; hint levels 1–3; budget cap enforced (test
-  with a fake adapter).
-- [ ] A tutor eval of 30 questions with expected references passes ≥ 80% before launch.
-- [ ] Prompt-injection tests: a resource page and a code comment containing instructions do not change
-  the tutor's tools or reveal its system prompt.
+**M6: AI tutor (and the backend)**, L. **Status 2026-12-05: built and tested locally; not deployed; real
+eval run pending.** Code in `server/` (see `server/README.md`).
+- [ ] FastAPI service **deployed**: not done. Hosting (D2) is undecided, and deploying needs approval.
+  Built: the FastAPI service, a container image (`Dockerfile`; built and run in production mode, health check
+  green, non-root), and Alembic migrations on PostgreSQL 16.
+  - [x] Auth (D4 → C19): GitHub OAuth, allowlist of one account ID, HttpOnly first-party session cookie,
+    CSRF header plus Origin check. 14 server tests.
+  - [x] Sync of learner data with a conflict list: the browser sends the version it last saw; a stale change
+    is returned as a conflict and never overwrites. The My data page lists conflicts and lets the learner
+    keep either side or the newer copy. Server tests plus a two-browser Playwright test.
+  - [x] Export (`GET /api/me/export`) and delete (`DELETE /api/me`, typed confirmation) endpoints, with a
+    Playwright test.
+- [x] The tutor answers with citations (`[[lesson/resource/problem ID]]` checked against the content index;
+  unknown IDs are dropped); hint levels 1–3 go up one at a time; a full solution needs a second confirmation.
+  The budget cap (D5 → C20: Haiku 5.5, $10 a month) is checked against the worst-case cost before every model
+  call. Tested with a fake adapter (22 tutor tests) and in the browser.
+- [ ] A tutor eval of 30 questions with expected references passes ≥ 80% before launch. The eval set and
+  runner are ready (`server/evals/tutor_eval.yaml`, `labserver eval`; scored by expected citations, plus 4
+  injection cases that must not leak). **Not yet run against the real model**: it needs an Anthropic API key
+  and spend approval (estimated well under $1).
+- [x] Prompt-injection tests: instructions in a code comment and in content returned by a tool do not change
+  the tool list or the system framing; content is wrapped as untrusted data; answers that contain the system
+  prompt or its canary are withheld; tools the model invents do nothing. Hidden tests never reach the model.
 
 **M7: Progress and skill assessment**, M
 - [ ] Skill evidence comes from quizzes, problems and projects; the My Progress page shows weak skills and
@@ -179,8 +194,8 @@ flowchart LR
 | D1 | Product name and relationship to Engineer's Atlas | "Mahek's Engineering Lab" as the new app; Atlas stays live and unchanged; revisit merging after the MVP |
 | D2 | Where the app lives and deploys | Code in `Mahek Engineering/app/`; deploy to its own Pages path or a separate repo so Atlas is never overwritten |
 | D3 | Architecture option | **B** |
-| D4 | Backend host, database, auth (needed by M6) | Supabase (Postgres + Auth) + one small FastAPI container; decide at M5 |
-| D5 | Tutor model and monthly budget; D5b embeddings provider (only if needed) | Start with Sonnet 5.5 or Haiku 5.5 for hints, cap $10/month; no embeddings at first |
+| D4 | Backend host, database, auth (needed by M6) | **Decided 2026-12-05 (C19): GitHub sign-in, one allowed account.** Database: PostgreSQL. The host is part of D2 and still open |
+| D5 | Tutor model and monthly budget; D5b embeddings provider (only if needed) | **Decided 2026-12-05 (C20): Haiku 5.5, $10/month cap.** No embeddings: BM25 keyword retrieval |
 | D6 | Server-side execution in the first release? | **No.** Revisit after M5a |
 | D7 | `study/` personal journal in a public repo | Move to a private repo, or keep out of the Lab entirely |
 | D8 | MVP paths | Python Backend, AI Engineer, DSA & Interview, Software Engineering Fundamentals |

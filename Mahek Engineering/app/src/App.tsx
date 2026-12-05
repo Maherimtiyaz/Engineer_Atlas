@@ -4,11 +4,12 @@ import { LearnerProvider } from './lib/learner';
 import { Dashboard } from './pages/Dashboard';
 import { DiagnosticPage } from './pages/Diagnostic';
 import { LessonPage } from './pages/Lesson';
-import { CsFundamentals, PlaylistPage, Projects, Tutor, VideoCourses } from './pages/Library';
+import { CsFundamentals, PlaylistPage, Projects, VideoCourses } from './pages/Library';
 import { PracticeHub, ProblemPage, SheetPage } from './pages/Practice';
 import { NotFound, NotesPage, ProgressPage, SavedPage, SearchPage } from './pages/Mine';
 import { PathDetail, Paths } from './pages/Paths';
 import { Topics, TrackDetail } from './pages/Topics';
+import { Tutor } from './pages/Tutor';
 
 // HashRouter: the app is static files, so deep links must work without server rewrites (GitHub Pages).
 export function App() {

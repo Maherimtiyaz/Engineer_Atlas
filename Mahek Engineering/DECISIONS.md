@@ -40,9 +40,16 @@ and the instructions that created this folder (M, 2026-12-02).
 |---|---|---|
 | C18 | **Option B approved**: static, local-first app; FastAPI + PostgreSQL added at M6; no Next.js, Redis or microservices until a measured need. The Phase 0 docs are saved in `docs/`. M1 starts. | Learner, 2026-12-02 |
 
+### M6 decisions
+| # | Decision | Source |
+|---|---|---|
+| C19 | **D4 sign-in: GitHub.** The server signs in with GitHub OAuth and accepts only the GitHub account IDs in `LAB_ALLOWED_GITHUB_IDS` (one account). The session is a secure, HttpOnly, first-party cookie. The GitHub token is discarded after the account ID is read. | Learner, 2026-12-05 |
+| C20 | **D5 tutor model and budget: Claude Haiku 5.5 (`claude-haiku-5-5`), hard cap $10 a month.** The server checks the worst-case cost before every model call and refuses once the month's spend would pass the cap. | Learner, 2026-12-05 |
+
 ### Working defaults until decided (from `docs/IMPLEMENTATION_ROADMAP.md` §7)
 D1 working name "Mahek's Engineering Lab", a new app beside Engineer's Atlas · D2 code in `app/`,
-`content/` and `tools/` inside this folder, with no deployment yet · D4–D9 open (needed by M5/M6).
+`content/`, `tools/` and `server/` inside this folder; **where the server is hosted is still open, so
+nothing is deployed** · D4 and D5 decided (C19, C20) · D6–D9 open.
 
 ## Assumptions (need confirmation)
 | # | Assumption | Why it matters |
@@ -58,8 +65,8 @@ D1 working name "Mahek's Engineering Lab", a new app beside Engineer's Atlas · 
 | Q1 | ~~Provide the Phase 0 requirements and the Deep Research report.~~ Resolved 2026-12-02: both saved in `inputs/`. | — |
 | Q2 | May the recovered generator sources be brought into the repository? If yes, where: inside `Mahek Engineering/` (which C15 now implies) or at the repository root? | P0 risk fix |
 | Q3 | The `study/` journal (daily logs, personal notes, Islamic studies notes) is in a public repository. Keep it, make it private, or connect it to the site? | Privacy, data model |
-| Q4 | Is a small backend host acceptable for the AI tutor and sync? Which provider, and what monthly AI budget? | Architecture choice B vs A |
-| Q5 | Is "no login, single learner, export/import" acceptable until a second user exists? | Data model, auth |
+| Q4 | Is a small backend host acceptable for the AI tutor and sync? Which provider, and what monthly AI budget? Partly resolved 2026-12-05: budget $10 a month (C20). **The hosting provider is still open (D2), so the M6 server is built and tested but not deployed.** | M6 deployment |
+| Q5 | ~~Is "no login, single learner, export/import" acceptable until a second user exists?~~ Resolved 2026-12-05: the static app still needs no login; the server uses GitHub sign-in for one allowed account (C19). | — |
 | Q6 | Should Engineering Atlas keep sharing its engine with the Islamic Studies Atlas? | Generator design |
 | Q7 | Keep plain JavaScript for the frontend, or adopt TypeScript or a framework once the interactive features start? | Technology choice |
 | Q8 | Should the daily-drop bot and the morning-plan session keep pushing straight to `main`, or open pull requests? | CI and review process |

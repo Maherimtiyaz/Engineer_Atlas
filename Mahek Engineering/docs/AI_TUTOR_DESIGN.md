@@ -84,3 +84,33 @@ which model and the monthly cap. [Rec] Set a hard **monthly budget**; when it is
 | Hidden test leakage | Hidden tests are never in context or tools |
 | Cost exhaustion | Per-minute rate limit, per-day turn cap, monthly budget, `max_tokens` per turn |
 | Wrong answers presented as fact | Answers must cite lesson/resource IDs; "AI-generated" label; a tutor evaluation set (30 questions with expected references) runs in CI before model or prompt changes |
+
+## 8. As built at M6 (2026-12-05): differences from this plan
+Code: `server/labserver/tutor/`. Model and budget: Haiku 5.5, $10 a month (DECISIONS.md C20).
+- **Retrieval is BM25 in memory**, not Postgres full-text search. The corpus is small (162 documents,
+  290 chunks), it is the same for every learner, and it ships with the app, so the server builds the index
+  from the compiled JSON at start-up. Postgres search can replace it if the corpus grows; the tool interface
+  stays the same.
+- **No streaming.** The adapter makes ordinary requests (at most 4 model calls per turn; the last one is made
+  with tools turned off so the turn always ends with an answer). Answers are short, so streaming was left
+  for later.
+- **The browser sends the recent conversation** (at most 10 messages) with each question. The server does
+  not store questions, code or answers; each turn log holds only the mode, token counts, cost and
+  outcome. So there is no 180-day message retention job: nothing to retain.
+- **Tools are read-only:** `search_content`, `get_lesson`, `get_problem` (visible tests only),
+  `get_progress_summary` (only the signed-in learner's synced data). The model never chooses a user ID.
+- **Citations:** the model writes `[[id]]`; the server keeps only IDs that exist in the content index and
+  turns them into numbered links. Unknown IDs are dropped, never shown.
+- **Hints:** levels go up one per request, to 3. A full solution needs a second, explicit confirmation and
+  is recorded.
+- **Budget:** before every model call the server adds the worst-case cost of that call (full input plus
+  `max_tokens` of output at the listed price) to the month's spend and refuses if it would pass the cap.
+  The monthly spend ledger survives account deletion so deleting data cannot reset the cap. The server
+  refuses to start if the configured model has no price in its table.
+- **Leak guard:** the system prompt contains a canary string. An answer that contains the canary or any
+  60-character run of the system prompt is withheld and logged as a leak.
+- **Untrusted text** (the learner's code, error output, content from tools) is wrapped in
+  `<untrusted source=...>` tags; fake closing tags inside it are neutralised.
+- **Eval:** `server/evals/tutor_eval.yaml` (30 questions with expected IDs, 4 injection cases) and
+  `labserver eval`. It costs real money, so it asks for confirmation and prints the cost upper bound first.
+  It has not yet been run against the real model.

@@ -15,3 +15,5 @@ app/playwright-report/
 # Learner data must never be committed (the repository is public)
 *.export.json
 mahek-lab-export*.json
+# Tutor eval output (model answers; regenerate with `uv run labserver eval --out ...`)
+server/eval-results*.json

@@ -1,3 +1,4 @@
+import { ProblemTutor } from '../components/ProblemTutor';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Card, ErrorBox, Loading, PageHeader, Pill } from '../components/ui';
@@ -241,6 +242,7 @@ function Workbench({ problem, onChecked }: { problem: Problem; onChecked: () => 
       </div>
       {result && <OutcomeView problem={problem} outcome={result.outcome} mode={result.mode} />}
       {saved && <p role="status" className="mt-2">{saved}</p>}
+      <ProblemTutor problem={problem} code={code} result={result} />
     </section>
   );
 }

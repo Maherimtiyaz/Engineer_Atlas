@@ -74,6 +74,17 @@ flowchart TB
   FastAPI with GitHub OAuth and an allowlist of one account. Session in an HttpOnly, Secure,
   SameSite=Lax cookie.
 
+**As built at M6 (2026-12-05):**
+- **Auth (D4 → C19):** FastAPI with GitHub OAuth and an allowlist of one GitHub account ID. Session in an
+  HttpOnly, SameSite=Lax cookie (`__Host-` prefixed and Secure over https). State-changing requests need
+  the `X-Lab-CSRF` header and a matching Origin. No Supabase.
+- **Same origin:** one container serves the built app at `/` and the API under `/api`, so the app's CSP
+  (`connect-src 'self'`) is unchanged, there is no CORS, and the cookie is first-party. The static copy of
+  the app still works without the server; tutor and sync then say they need the server.
+- **No job queue yet:** nothing needs background work (no embeddings, no retention jobs yet).
+- Container: `Dockerfile` (three stages: compile content, build the app, run the server as a non-root
+  user; migrations run at start). Built and run in production mode locally; not deployed (D2 is open).
+
 ## 6. Security summary (full threat model in `CODE_EXECUTION_SECURITY.md` and `AI_TUTOR_DESIGN.md`)
 | Threat | Control |
 |---|---|

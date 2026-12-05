@@ -1,0 +1,15 @@
+**/node_modules
+**/.venv
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+app/public/data
+app/public/pyodide
+app/test-results
+app/playwright-report
+inputs
+docs
+ci
+*.export.json
+mahek-lab-export*.json
