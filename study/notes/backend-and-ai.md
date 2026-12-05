@@ -19,3 +19,9 @@ Compiled from the daily plans. Add your own notes under each day.
 1. Why is a bad request a 422, and who checks it before your function runs?
 2. Why do input tokens grow each turn, and what does that mean for cost?
 3. What confused me today?
+
+## 2026-12-05 (Day 4)
+
+1. Why keep storage in its own file? What changes when the dict becomes a database?
+2. What does each `stop_reason` mean, and which one tells you the answer was cut off?
+3. What confused me today?

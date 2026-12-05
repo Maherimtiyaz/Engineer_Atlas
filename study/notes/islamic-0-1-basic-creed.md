@@ -391,3 +391,42 @@ Date: 2026-12-04
 ## Questions for a teacher
 -
 ```
+
+## 2026-12-05
+
+```
+# 0.1 Basic creed — Day 10: final day
+Date: 2026-12-05
+
+## Revised today
+- Evidence table rows I missed yesterday, now recalled: ______
+- Project 1 (evidence table): finished?  ___
+- Project 2 (three primers compared): finished?  ___
+
+## Faith and certainty (Yaqeen, second half)
+- How the paper says conviction grows: ______
+- One thing I will do to strengthen my own: ______
+
+## Topic summary in 5 lines (for later review)
+1. Six pillars (Muslim 8): ______
+2. Īmān across the Sunni schools: ______
+3. The primers and how they frame the creed: ______
+4. The farḍ ʿayn minimum: ______
+5. What I still want to ask a teacher: ______
+
+## Next topic: Fiqh of worship (purification and prayer)
+- Why it comes next: purification and the five prayers are personal
+  obligations; the traditional first step is one madhhab's primer.
+- The four school primers named by the site: Nūr al-Īḍāḥ (Ḥanafī),
+  Safīnat al-Najā / Matn Abī Shujāʿ (Shāfiʿī), Mukhtaṣar al-Akhḍarī
+  (Mālikī), ʿUmdat al-Fiqh (Ḥanbalī).
+- My madhhab (ask family, imam or teacher if unsure): ______
+- Pitfall: don't mix rulings from different schools while learning
+  the basics.
+
+## Tajwīd (alongside)
+- What lesson 9 covered: ______
+
+## Questions for a teacher
+-
+```
