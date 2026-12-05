@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Compiled, QuestionField } from '../components/QuestionField';
 import { Card, ErrorBox, Loading, PageHeader } from '../components/ui';
 import { loadAssessment } from '../lib/catalog';
 import { db } from '../lib/db';
@@ -8,10 +9,6 @@ import { useLearner } from '../lib/learner';
 import { useAsync } from '../lib/useAsync';
 import { useCatalog } from '../lib/useCatalog';
 
-/** HTML compiled at build time from our own Markdown with raw HTML disabled. */
-function Compiled({ html }: { html: string }) {
-  return <span dangerouslySetInnerHTML={{ __html: html }} />;
-}
 
 const RATINGS: Array<[CodingRating, string]> = [['solved', 'Solved'], ['partly', 'Partly'], ['not_yet', 'Not yet']];
 
@@ -61,24 +58,7 @@ export function DiagnosticPage() {
           <section key={s.id} aria-labelledby={`h-${s.id}`}>
             <h2 id={`h-${s.id}`} className="mb-2 text-xl font-semibold">{stageTitle(s.id)}</h2>
             {a.questions.filter((q) => q.stage === s.id).map((q) => (
-              <fieldset key={q.id} className="mb-3 rounded-xl border border-line p-4">
-                <legend className="px-1 font-medium"><Compiled html={q.stem_html} /></legend>
-                {q.options_html.map((opt, j) => (
-                  <label key={j} className="mt-1 flex items-start gap-2">
-                    <input
-                      type={q.answers ? 'checkbox' : 'radio'}
-                      name={q.id}
-                      checked={(answers[q.id] ?? []).includes(j)}
-                      onChange={() => setAnswers((prev) => {
-                        const cur = prev[q.id] ?? [];
-                        return { ...prev, [q.id]: q.answers ? (cur.includes(j) ? cur.filter((x) => x !== j) : [...cur, j]) : [j] };
-                      })}
-                      className="mt-1.5"
-                    />
-                    <Compiled html={opt} />
-                  </label>
-                ))}
-              </fieldset>
+              <QuestionField key={q.id} q={q} chosen={answers[q.id] ?? []} onChange={(next) => setAnswers((prev) => ({ ...prev, [q.id]: next }))} />
             ))}
             {a.coding.filter((c) => c.stage === s.id).map((c) => (
               <Card key={c.id} className="mb-3">

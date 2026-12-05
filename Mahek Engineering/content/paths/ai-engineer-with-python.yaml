@@ -5,6 +5,7 @@ diagnostic: assessment.diagnostic.ai-engineer-with-python
 stages:
   - id: stage.aie.python-for-ai
     title: Python for AI apps
+    gate: assessment.gate.async-python
     topics: [Async programming, Type hints]
     items:
       # Shared with the Python Backend Engineer path: written once, counted in both.

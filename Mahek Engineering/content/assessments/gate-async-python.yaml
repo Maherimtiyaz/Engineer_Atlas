@@ -1,0 +1,49 @@
+id: assessment.gate.async-python
+kind: stage_gate
+title: Stage check - async Python
+intro: >
+  Eight questions on the two async lessons. Pass mark: 6 of 8 (75%). You can retake it at any time;
+  your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.async.1
+    stem: "`main` runs `await asyncio.sleep(1)` and then `await asyncio.sleep(1)`. About how long does `main` take?"
+    options: ["About 1 second", "About 2 seconds", "Almost no time", "It depends on the number of CPU cores"]
+    answer: 1
+    explanation: "Each `await` waits for its sleep to finish before the next line runs, so the waits happen one after the other."
+  - id: gq.async.2
+    stem: Which line starts the coroutines `a()` and `b()` so that their waits overlap, and returns both results in the order given?
+    options: ["`x = await a(); y = await b()`", "`x, y = await asyncio.gather(a(), b())`", "`asyncio.run(a()); asyncio.run(b())`", "`x, y = a(), b()`"]
+    answer: 1
+    explanation: "`gather` schedules both awaitables concurrently and returns their results in the order they were passed."
+  - id: gq.async.3
+    stem: An async endpoint must call a blocking function from a library you cannot change. What keeps the event loop free?
+    options: ["Call it directly; FastAPI handles it", "Put the call inside another `async def` function", "`await asyncio.to_thread(func, *args)`", "Call `await asyncio.sleep(0)` just before it"]
+    answer: 2
+    explanation: "`asyncio.to_thread` runs the blocking call in a worker thread and lets the loop run other coroutines while it waits."
+  - id: gq.async.4
+    stem: "Inside `async with asyncio.timeout(3):`, the work is still running after 3 seconds. What happens?"
+    options: ["The work keeps running in the background and a warning is logged", "The work inside the block is cancelled and `TimeoutError` is raised", "The program exits", "Nothing; the timeout only applies to `time.sleep`"]
+    answer: 1
+    explanation: "`asyncio.timeout` cancels the work inside the block when the deadline passes and turns that into a `TimeoutError` at the block."
+  - id: gq.async.5
+    stem: What does `asyncio.Semaphore(5)` do when used as `async with sem:` around a request?
+    options: ["Makes each request 5 times faster", "Retries each request up to 5 times", "Lets at most 5 coroutines be inside the block at once; the rest wait", "Starts 5 threads"]
+    answer: 2
+    explanation: A semaphore caps how many coroutines enter a section at the same time, which protects the service you call.
+  - id: gq.async.6
+    stem: Which statements about the asyncio event loop are true? Select all that apply.
+    options: ["It runs on a single thread", "A coroutine gives up control only where it awaits", "It runs coroutines in parallel on several CPU cores", "A long CPU-bound loop with no await delays every other coroutine"]
+    answers: [0, 1, 3]
+    explanation: One thread runs one coroutine at a time; switching happens at awaits, so CPU-heavy code without awaits holds everyone up.
+  - id: gq.async.7
+    stem: "`results = await asyncio.gather(a(), b(), return_exceptions=True)` and `b()` raises `ValueError`. What is `results[1]`?"
+    options: ["`None`", "The `ValueError` instance", "The string \"ValueError\"", "`gather` raises, so there is no `results`"]
+    answer: 1
+    explanation: With `return_exceptions=True`, exceptions are returned in the result list, at the position of the awaitable that raised.
+  - id: gq.async.8
+    stem: "When does an `async with asyncio.TaskGroup() as tg:` block finish without an error?"
+    options: ["As soon as the first task finishes", "When every task created in the group has finished", "Immediately; the tasks keep running in the background", "After a default timeout of 60 seconds"]
+    answer: 1
+    explanation: The block waits for all tasks created in it, so nothing is left running by accident.

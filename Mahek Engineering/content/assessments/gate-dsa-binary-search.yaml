@@ -1,0 +1,8 @@
+id: assessment.gate.dsa.binary-search
+kind: stage_gate
+title: Stage check - binary search
+intro: >
+  Solve 2 of this stage's problems (Binary search) with "Check all tests" passing in the browser, or with the
+  downloaded tests passing in your own editor. Every solve problem whose pattern is a topic of this stage counts.
+pass_rule:
+  min_problems_solved: 2

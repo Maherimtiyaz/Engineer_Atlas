@@ -148,9 +148,13 @@ export async function enroll(d: LabDB, pathId: string): Promise<void> {
   });
 }
 
-export async function latestAttempt(d: LabDB, pathId: string): Promise<AssessmentAttemptRow | undefined> {
+/**
+ * The latest attempt recorded for a path. Pass `assessmentId` to count only that assessment: from M7 a path also
+ * has stage-check attempts, which must not replace the diagnostic's stage verdicts.
+ */
+export async function latestAttempt(d: LabDB, pathId: string, assessmentId?: string): Promise<AssessmentAttemptRow | undefined> {
   const rows = await d.assessmentAttempts.where('pathId').equals(pathId).sortBy('createdAt');
-  return rows.at(-1);
+  return (assessmentId ? rows.filter((r) => r.assessmentId === assessmentId) : rows).at(-1);
 }
 
 /**

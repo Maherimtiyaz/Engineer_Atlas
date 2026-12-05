@@ -1,0 +1,8 @@
+id: assessment.gate.dsa.backtracking-greedy
+kind: stage_gate
+title: Stage check - backtracking and greedy
+intro: >
+  Solve 3 of this stage's problems (Backtracking, Greedy algorithms) with "Check all tests" passing in the browser, or with the
+  downloaded tests passing in your own editor. Every solve problem whose pattern is a topic of this stage counts.
+pass_rule:
+  min_problems_solved: 3

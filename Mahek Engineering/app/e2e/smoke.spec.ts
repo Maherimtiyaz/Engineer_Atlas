@@ -154,11 +154,13 @@ test('diagnostic marks a stage Known; skipping it completes the shared lessons i
 
   await page.getByRole('button', { name: 'Skip 2 lessons in stages marked Known' }).click();
   await expect(page.getByText('2 lessons marked as skipped')).toBeVisible();
-  await expect(page.getByText('2 of 2 available lessons complete.')).toBeVisible();
+  // Skipping lessons does not pass the stage check (M7): the stage waits for it.
+  await expect(page.getByText('2 of 2 available lessons complete; 0 of 1 available stages complete.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Python for AI apps' }).locator('..')).toContainText('Stage check due');
 
   // The same two lessons belong to the Python Backend path: they count there too, once each.
   await page.goto('./#/paths/path.python-backend-engineer');
-  await expect(page.getByText('2 of 2 available lessons complete.')).toBeVisible();
+  await expect(page.getByText('2 of 2 available lessons complete; 0 of 1 available stages complete.')).toBeVisible();
 
   // The skip can be undone from the lesson page.
   await page.goto('./#/lessons/lesson.python.async.coroutines-and-the-loop');

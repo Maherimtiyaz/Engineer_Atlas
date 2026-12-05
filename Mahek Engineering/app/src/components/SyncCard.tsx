@@ -10,7 +10,7 @@ import { Card } from './ui';
 
 const KIND_LABEL: Record<string, string> = {
   progress: 'Lesson progress', notes: 'Note', saved: 'Saved resource', quizAttempts: 'Quiz attempt',
-  enrollments: 'Path enrolment', assessmentAttempts: 'Diagnostic attempt', videoProgress: 'Watched video',
+  enrollments: 'Path enrolment', assessmentAttempts: 'Diagnostic or stage-check attempt', videoProgress: 'Watched video',
   submissions: 'Submission', revisions: 'Revision item', meta: 'Current path',
 };
 

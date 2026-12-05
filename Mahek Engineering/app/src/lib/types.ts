@@ -33,7 +33,11 @@ export interface Chapter { id: string; title: string; lessons: string[] }
 export interface Course { id: string; title: string; track: string; level?: string; summary: string; chapters: Chapter[] }
 
 export interface StageItem { type: 'lesson' | 'course' | 'chapter'; ref: string }
-export interface Stage { id: string; title: string; topics?: string[]; planned?: boolean; capstone?: boolean; items?: StageItem[] }
+export interface Stage {
+  id: string; title: string; topics?: string[]; planned?: boolean; capstone?: boolean; items?: StageItem[];
+  /** M7: the stage_gate assessment that must be passed for the stage to be complete. */
+  gate?: string;
+}
 export interface LearningPath { id: string; title: string; summary?: string; diagnostic?: string; stages: Stage[] }
 
 export interface LessonSummary {
@@ -83,9 +87,17 @@ export interface Problem extends ProblemSummary {
   check_tests: ProblemTest[];
 }
 
-export interface AssessmentSummary { id: string; kind: 'diagnostic' | 'stage_gate' | 'mock'; path: string; title: string; questions: number; coding: number }
+/** M7: what passing a stage gate takes. min_score: fraction of the gate's questions; min_problems_solved: the stage's
+ * solve problems (pattern is a stage topic) with a passing submission. */
+export interface PassRule { min_score?: number; min_problems_solved?: number }
+/** `path` is '' for stage gates: one gate can serve stages in several paths. */
+export interface AssessmentSummary {
+  id: string; kind: 'diagnostic' | 'stage_gate' | 'mock'; path: string; title: string; questions: number; coding: number;
+  pass_rule?: PassRule;
+}
 
-export interface AssessmentQuestion extends QuizQuestion { stage: string }
+/** Diagnostic questions name a stage; stage-gate questions do not. */
+export interface AssessmentQuestion extends QuizQuestion { stage?: string }
 export interface CodingTask {
   id: string; stage: string; title?: string; prompt: string; solved_when: string;
   prompt_html: string; solved_when_html: string;

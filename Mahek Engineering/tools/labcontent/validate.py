@@ -19,6 +19,9 @@ DIAGNOSTIC_MIN_QUESTIONS = 12
 DIAGNOSTIC_MIN_CODING = 3
 PROBLEM_KINDS = {"solve", "debug"}
 DIFFICULTIES = {"easy", "medium", "hard"}
+# M7 stage gates: a gate with questions needs at least this many, so one lucky guess cannot pass it.
+GATE_MIN_QUESTIONS = 5
+PASS_RULE_KEYS = {"min_score", "min_problems_solved"}
 
 
 def _question_errors(where: str, q: dict[str, Any]) -> list[str]:
@@ -33,6 +36,50 @@ def _question_errors(where: str, q: dict[str, Any]) -> list[str]:
     if not picks or not all(isinstance(a, int) and 0 <= a < len(opts) for a in picks) or len(set(picks)) != len(picks):
         return [f"{where}: question '{q.get('id')}' answer index is out of range"]
     return []
+
+
+def gate_problem_ids(stage: dict[str, Any], problems: list[dict[str, Any]]) -> list[str]:
+    """The problems that count towards a stage gate: every 'solve' problem whose pattern is a stage topic."""
+    topics = set(stage.get("topics") or [])
+    return [str(p["id"]) for p in problems if p.get("kind") == "solve" and p.get("pattern") in topics]
+
+
+def _gate_errors(aid: str, a: dict[str, Any], stages: list[dict[str, Any]], c: Content) -> list[str]:
+    """A stage gate (M7) is used by at least one stage and has a pass rule that can be met."""
+    where = f"assessment '{aid}'"
+    errs: list[str] = []
+    if not stages:
+        errs.append(f"{where}: no stage names this gate")
+    if a.get("coding"):
+        errs.append(f"{where}: a stage gate uses the stage's problems, not self-rated coding tasks")
+    questions = a.get("questions") or []
+    for q in questions:
+        errs.extend(_question_errors(where, q))
+    rule = a.get("pass_rule")
+    if not isinstance(rule, dict) or not rule or set(rule) - PASS_RULE_KEYS:
+        return errs + [f"{where}: pass_rule needs one or both of {sorted(PASS_RULE_KEYS)} and nothing else"]
+    if "min_score" in rule:
+        ms = rule["min_score"]
+        if isinstance(ms, bool) or not isinstance(ms, int | float) or not 0 < ms <= 1:
+            errs.append(f"{where}: pass_rule.min_score must be a fraction above 0 and at most 1")
+        if len(questions) < GATE_MIN_QUESTIONS:
+            errs.append(f"{where}: a gate with min_score needs at least {GATE_MIN_QUESTIONS} questions "
+                        f"(has {len(questions)})")
+    elif questions:
+        errs.append(f"{where}: has questions but no pass_rule.min_score")
+    if "min_problems_solved" in rule:
+        n = rule["min_problems_solved"]
+        if isinstance(n, bool) or not isinstance(n, int) or n < 1:
+            errs.append(f"{where}: pass_rule.min_problems_solved must be a whole number of at least 1")
+        else:
+            for st in stages:
+                have = len(gate_problem_ids(st, c.problems))
+                if have < n:
+                    errs.append(f"{where}: stage '{st.get('id')}' has {have} problems for its topics, fewer than "
+                                f"min_problems_solved ({n})")
+    return errs
+
+
 LESSON_REQUIRED = ("id", "title", "type", "track", "objectives", "completion")
 # The 12-part lesson template (Phase 0 brief §8). Each part must be present, or named in `not_applicable`.
 # `prerequisites` may be an empty list; `explanation` is the Markdown body below the front matter.
@@ -228,10 +275,20 @@ def collect_errors(c: Content) -> list[str]:
     courses = set(course_ids)
     known_topics = {t for tr in c.tracks + c.cs_subjects for t in tr.get("topics") or []}
     assessments = set(assessment_ids)
+    assessment_kind = {str(a.get("id")): a.get("kind") for a in c.assessments}
+    gate_stages: dict[str, list[dict[str, Any]]] = {}
     for p in c.paths:
         if p.get("diagnostic") and p["diagnostic"] not in assessments:
             errors.append(f"path '{p.get('id')}': unknown diagnostic '{p['diagnostic']}'")
         for st in p.get("stages") or []:
+            gate = st.get("gate")
+            if gate is not None:
+                if gate not in assessments:
+                    errors.append(f"path '{p.get('id')}': stage '{st.get('id')}' names unknown gate '{gate}'")
+                elif assessment_kind.get(gate) != "stage_gate":
+                    errors.append(f"path '{p.get('id')}': stage '{st.get('id')}' gate '{gate}' is not a stage_gate")
+                else:
+                    gate_stages.setdefault(gate, []).append(st)
             for topic in st.get("topics") or []:
                 if topic not in known_topics:
                     errors.append(f"path '{p.get('id')}': stage '{st.get('id')}' names unknown topic '{topic}'")
@@ -254,12 +311,15 @@ def collect_errors(c: Content) -> list[str]:
         aid = a.get("id", a.get("_file", "?"))
         if a.get("kind") not in ASSESSMENT_KINDS:
             errors.append(f"assessment '{aid}': kind must be one of {sorted(ASSESSMENT_KINDS)}")
+        questions = a.get("questions") or []
+        coding = a.get("coding") or []
+        if a.get("kind") == "stage_gate":
+            errors.extend(_gate_errors(str(aid), a, gate_stages.get(str(aid), []), c))
+            continue
         stages = path_stages.get(str(a.get("path")))
         if stages is None:
             errors.append(f"assessment '{aid}': unknown path '{a.get('path')}'")
             stages = set()
-        questions = a.get("questions") or []
-        coding = a.get("coding") or []
         for q in questions:
             errors.extend(_question_errors(f"assessment '{aid}'", q))
             if q.get("stage") not in stages:

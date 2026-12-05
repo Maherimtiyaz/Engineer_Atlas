@@ -6,7 +6,11 @@ import { lessonById, loadSearchDocs } from '../lib/catalog';
 import { db, exportAll, importAll, type NoteRow, type QuizAttemptRow } from '../lib/db';
 import { SyncCard } from '../components/SyncCard';
 import { useLearner } from '../lib/learner';
+import { solvedProblemIds } from '../lib/gates';
 import { pathProgress } from '../lib/next';
+import { isDue } from '../lib/revision';
+import { SOURCE_LABEL, collectEvidence, skillLevels, suggestionsFor, weakSkills, type SkillLevel } from '../lib/skills';
+import { useRecords } from '../lib/useRecords';
 import { useAsync } from '../lib/useAsync';
 import { useCatalog } from '../lib/useCatalog';
 import type { SearchDoc } from '../lib/types';
@@ -20,11 +24,72 @@ function download(name: string, text: string) {
   URL.revokeObjectURL(url);
 }
 
+const STATUS_LABEL = { strong: 'Strong', developing: 'Developing', weak: 'Weak', untested: 'No evidence yet' } as const;
+
+function SkillsCard({ levels, completed, solved }: { levels: SkillLevel[]; completed: Set<string>; solved: Set<string> }) {
+  const cat = useCatalog();
+  if (cat.status !== 'ready') return null;
+  const c = cat.value;
+  const weak = weakSkills(levels);
+  const tested = levels.filter((s) => s.status !== 'untested');
+  const count = (st: SkillLevel['status']) => levels.filter((s) => s.status === st).length;
+  const sourceTitle = (e: SkillLevel['evidence'][number]) =>
+    e.source === 'quiz' ? lessonById(c, e.sourceId)?.title ?? e.sourceId
+      : e.source === 'problem' ? c.problems.find((p) => p.id === e.sourceId)?.title ?? e.sourceId
+        : c.assessments.find((a) => a.id === e.sourceId)?.title ?? e.sourceId;
+  return (
+    <Card className="mb-4">
+      <h2 className="text-lg font-semibold">Skills</h2>
+      <p className="text-sm text-muted">
+        {count('strong')} strong · {count('developing')} developing · {count('weak')} weak · {count('untested')} with no evidence yet.
+        Evidence comes from lesson quizzes, problems, diagnostics and stage checks; projects count from M8.
+        Strong is 80% or more, weak is under 60%.
+      </p>
+      <h3 className="mt-3 font-semibold">Weak skills</h3>
+      {weak.length ? (
+        <ul className="mt-1 space-y-2" aria-label="Weak skills">
+          {weak.map((s) => {
+            const next = suggestionsFor(c, s.skill, completed, solved);
+            return (
+              <li key={s.skill}>
+                <strong>{s.skill}</strong> <span className="text-muted">· {Math.round((s.level ?? 0) * 100)}% from {s.evidence.length} piece{s.evidence.length === 1 ? '' : 's'} of evidence</span>
+                {next.length > 0 && (
+                  <span className="block text-sm">Next: {next.map((n, i) => (
+                    <span key={n.id}>{i > 0 && ' · '}<Link to={n.kind === 'lesson' ? `/lessons/${n.id}` : `/practice/${n.id}`}>{n.title}</Link></span>
+                  ))}</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      ) : <p className="text-muted">{tested.length ? 'None. Every skill with evidence is at 60% or more.' : 'No evidence yet: take a lesson quiz, solve a problem or take a diagnostic.'}</p>}
+      {tested.length > 0 && (
+        <details className="mt-3">
+          <summary className="cursor-pointer">All {tested.length} skills with evidence</summary>
+          <table className="mt-2 w-full text-sm">
+            <thead><tr className="text-left"><th scope="col">Skill</th><th scope="col">Level</th><th scope="col">Evidence</th></tr></thead>
+            <tbody>
+              {tested.map((s) => (
+                <tr key={s.skill} className="border-t border-line align-top">
+                  <th scope="row" className="py-1 pr-2 text-left font-medium">{s.skill}</th>
+                  <td className="py-1 pr-2">{Math.round((s.level ?? 0) * 100)}% · {STATUS_LABEL[s.status]}</td>
+                  <td className="py-1">{s.evidence.map((e) => `${SOURCE_LABEL[e.source]}: ${sourceTitle(e)} ${Math.round(e.score * 100)}%`).join('; ')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      )}
+    </Card>
+  );
+}
+
 export function ProgressPage() {
   const cat = useCatalog();
   const { done, completed, skipped, refresh } = useLearner();
   const attempts = useAsync<QuizAttemptRow[]>(() => db.quizAttempts.orderBy('createdAt').reverse().toArray(), [done]);
   const subs = useAsync(() => db.submissions.toArray(), [done]);
+  const records = useRecords(done);
   const [msg, setMsg] = useState('');
   if (cat.status === 'loading') return <Loading />;
   if (cat.status === 'error') return <ErrorBox error={cat.error} />;
@@ -34,7 +99,7 @@ export function ProgressPage() {
     try {
       const res = await importAll(db, JSON.parse(await file.text()));
       await refresh();
-      setMsg(`Imported ${res.progress} progress records, ${res.notes} notes, ${res.saved} saved resources, ${res.quizAttempts} quiz attempts, ${res.enrollments} path enrolments, ${res.assessmentAttempts} diagnostic attempts and ${res.submissions} problem submissions. ${res.skippedOlder} older records were kept as they were.`);
+      setMsg(`Imported ${res.progress} progress records, ${res.notes} notes, ${res.saved} saved resources, ${res.quizAttempts} quiz attempts, ${res.enrollments} path enrolments, ${res.assessmentAttempts} diagnostic and stage-check attempts and ${res.submissions} problem submissions. ${res.skippedOlder} older records were kept as they were.`);
     } catch (e) {
       setMsg(e instanceof Error ? e.message : 'Import failed.');
     }
@@ -64,6 +129,35 @@ export function ProgressPage() {
           <p className="text-sm text-muted">Problems solved, in {patternsStarted} of {patterns.length} patterns. <Link to="/practice">Practice</Link></p>
         </Card>
       </div>
+      {records.status === 'ready' && (() => {
+        const r = records.value;
+        const solved = solvedProblemIds(r.submissions);
+        const levels = skillLevels(c, collectEvidence(c, r));
+        const now = new Date();
+        const due = r.revisions.filter((x) => isDue(x, now)).sort((a, b) => a.dueAt.localeCompare(b.dueAt));
+        const later = r.revisions.length - due.length;
+        return (
+          <>
+            <SkillsCard levels={levels} completed={completed} solved={solved} />
+            <Card className="mb-4">
+              <h2 className="text-lg font-semibold">Revision due</h2>
+              {due.length ? (
+                <ul className="mt-1" aria-label="Revision due">
+                  {due.map((x) => (
+                    <li key={x.key}>
+                      {x.itemType === 'quiz'
+                        ? <>Quiz: <Link to={`/lessons/${x.itemId}`}>{lessonById(c, x.itemId)?.title ?? x.itemId}</Link></>
+                        : <>Problem: <Link to={`/practice/${x.itemId}`}>{c.problems.find((p) => p.id === x.itemId)?.title ?? x.itemId}</Link></>}
+                      <span className="text-sm text-muted"> · due {x.dueAt.slice(0, 10)}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : <p className="text-muted">Nothing due today.</p>}
+              {later > 0 && <p className="mt-1 text-sm text-muted">{later} more item{later === 1 ? '' : 's'} later. <Link to="/practice">See the full list</Link></p>}
+            </Card>
+          </>
+        );
+      })()}
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
           <h2 className="text-lg font-semibold">Paths</h2>

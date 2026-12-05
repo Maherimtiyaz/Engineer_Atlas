@@ -5,38 +5,47 @@ diagnostic: assessment.diagnostic.dsa-and-interview-preparation
 stages:
   - id: stage.dsa.arrays-hashing
     title: Arrays and hashing
+    gate: assessment.gate.dsa.arrays-hashing
     topics: [Arrays, Hashing]
     planned: true
   - id: stage.dsa.pointers-windows
     title: Two pointers and sliding window
+    gate: assessment.gate.dsa.pointers-windows
     topics: [Two pointers, Sliding window]
     planned: true
   - id: stage.dsa.binary-search
     title: Binary search
+    gate: assessment.gate.dsa.binary-search
     topics: [Binary search]
     planned: true
   - id: stage.dsa.linear-structures
     title: Stacks, queues and linked lists
+    gate: assessment.gate.dsa.linear-structures
     topics: [Stack and queues, Linked lists]
     planned: true
   - id: stage.dsa.trees-heaps
     title: Trees and heaps
+    gate: assessment.gate.dsa.trees-heaps
     topics: [Trees, Heaps]
     planned: true
   - id: stage.dsa.graphs
     title: Graphs
+    gate: assessment.gate.dsa.graphs
     topics: [Graphs]
     planned: true
   - id: stage.dsa.backtracking-greedy
     title: Backtracking and greedy
+    gate: assessment.gate.dsa.backtracking-greedy
     topics: [Backtracking, Greedy algorithms]
     planned: true
   - id: stage.dsa.dynamic-programming
     title: Dynamic programming
+    gate: assessment.gate.dsa.dynamic-programming
     topics: [Dynamic programming]
     planned: true
   - id: stage.dsa.mixed
     title: Mixed sets and timed practice
+    gate: assessment.gate.dsa.mixed
     topics: [Arrays, Graphs, Dynamic programming]
     planned: true
     capstone: true

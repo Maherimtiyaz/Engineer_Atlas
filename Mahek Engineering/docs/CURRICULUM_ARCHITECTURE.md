@@ -68,3 +68,25 @@ verified playlists in `RESOURCE_CATALOGUE.md` §3 plus original notes.
 (optional diagram), `references` (resource IDs with an optional start time), `walkthrough` (code),
 `guided_exercise`, `independent_exercise`, `quiz` (question IDs), `assignment`, `completion`
 (machine-checkable rules, e.g. `quiz>=80% and exercise passed`).
+
+## 7. Skills and stage gates (as built at M7, 2026-12-05) [Rec]
+- **Skills are topics.** A skill is a topic from `content/tracks.yaml`. Lessons carry `topics`, every problem's
+  `pattern` is a DSA topic, and every stage lists `topics`, so no separate skill list is authored.
+- **Evidence** (computed in the app, never stored): the latest lesson quiz score counts for the lesson's
+  topics; the latest submission of a problem counts for its pattern (passed 1, partly 0.5, failed 0); the
+  latest diagnostic and stage-check scores count for the stage's topics. Projects join at M8. A skill's level is
+  the mean of its evidence: **strong ≥ 80%, developing ≥ 60%, weak < 60%**; no evidence means "not tested",
+  never weak.
+- **Stage gates.** A stage may name `gate: <assessment id>`. The gate is a `stage_gate` assessment with a
+  `pass_rule`:
+  ```yaml
+  pass_rule:
+    min_score: 0.75          # fraction of the gate's questions answered correctly (needs >= 5 questions)
+    min_problems_solved: 3   # solve problems whose pattern is one of the stage's topics
+  ```
+  Either or both may be given. One gate can serve several stages (the async check is used by the Backend and
+  AI paths). Gates have no self-rated coding tasks: practical skill comes from the stage's problems. A
+  problem counts as solved with a passing in-browser check or a self-reported pass from the learner's own
+  test run, the same rule Practice uses.
+- **Stage completion:** every lesson in the stage complete (done, or skipped as known after a diagnostic) and
+  the gate, if any, passed. Skipping lessons never passes a gate.

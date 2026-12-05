@@ -11,13 +11,13 @@ Claude Code]. Writing content (lessons, quizzes, problems) is the biggest cost a
 | Topic map / knowledge tree | Yes | **Not necessary for the first release** (keep in Atlas; later a path map) | later |
 | Video playlists | 76, unordered items | **Partially implemented** (needs ordered videos and metadata) | M3 |
 | Notes | localStorage, export/import | **Partially implemented** (move to IndexedDB, per lesson, search) | M1 |
-| Progress | "mark done" in localStorage | **Needs improvement** (computed, per path) | M1/M7 |
+| Progress | "mark done" in localStorage | **Implemented** (computed per path and per stage; skills and stage checks, M7) | M1/M7 |
 | Daily research drop | Yes, GitHub Action | **Not necessary for the first release** (stays in Atlas) | — |
 | Reading modes | Light/Paper/Night | **Implemented** (port it) | M1 |
 | Search | Topic titles only | **Needs improvement** | M1 |
 | Quizzes, coding problems, editor, Pyodide | None | **Implemented** (M4, M5a) | M4–M5 |
 | AI tutor | None | **Implemented, not deployed** (M6) | M6 |
-| Projects workflow, skill evidence | Project ideas only | **Not implemented** | M7–M8 |
+| Projects workflow, skill evidence | Project ideas only | Skill evidence **implemented** (M7); projects **not implemented** (M8) | M7–M8 |
 | Accounts, sync | None | **Implemented, not deployed** (M6; GitHub sign-in, one account) | M6 |
 | Server execution | None | **Not implemented**; optional (D6) | M5b |
 
@@ -143,10 +143,18 @@ eval run pending.** Code in `server/` (see `server/README.md`).
   the tool list or the system framing; content is wrapped as untrusted data; answers that contain the system
   prompt or its canary are withheld; tools the model invents do nothing. Hidden tests never reach the model.
 
-**M7: Progress and skill assessment**, M
-- [ ] Skill evidence comes from quizzes, problems and projects; the My Progress page shows weak skills and
-  due revision.
-- [ ] Stage gates use the pass rules.
+**M7: Progress and skill assessment**, M. **Status 2026-12-05: done (projects as a source arrive with M8).**
+- [x] Skill evidence comes from quizzes, problems and projects; the My Progress page shows weak skills and
+  due revision. Skills are the topics in `content/tracks.yaml`; evidence is computed from lesson quizzes,
+  problem submissions, diagnostics and stage checks (`app/src/lib/skills.ts`). **Projects:** the evidence
+  source exists but no project data exists until M8. My Progress lists weak skills (under 60%) with the next
+  lessons and problems for each, a table of every skill with its evidence, and the revision items due today.
+- [x] Stage gates use the pass rules. A stage names a `gate` (a `stage_gate` assessment) whose `pass_rule`
+  asks for a minimum question score and/or a number of the stage's problems solved; the validator refuses a
+  rule that cannot be met. A stage is complete only when its lessons are complete and its gate is passed.
+  11 gates: one async-Python check (8 questions, 75%) shared by the Backend and AI paths, and 9 problem
+  checks for the DSA stages. Browser tests cover a failed then passed check, a shared check counting on both
+  paths, a problem check, weak skills on My Progress, and axe in light and night modes.
 
 **M8: Projects and capstones**, M (+ content)
 - [ ] At least 8 project briefs (one per category in §4 of the brief) with milestones and rubrics;

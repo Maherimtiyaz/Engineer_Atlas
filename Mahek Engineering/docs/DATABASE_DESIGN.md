@@ -127,3 +127,11 @@ hash of the cookie token), `tutor_turns` (mode, tokens, cost, outcome; no questi
 Not yet built: per-entity tables, Row Level Security (there is one allowed account and every query is
 scoped by `user_id` in code), and the retention jobs in §5 (submissions are not trimmed yet).
 Limits: 500 changes per sync request, 64 KB per record.
+
+## 7. M7 (2026-12-05): skill evidence is computed, not stored
+The planned `skill_evidence` table (§4) is not built. Evidence is derived on demand from quiz attempts,
+submissions and assessment attempts (`app/src/lib/skills.ts`), the same way path progress is computed, so it
+cannot drift from the records it summarises and needs no sync rule of its own. Stage-check attempts are rows in
+`assessmentAttempts` (one stage result, verdict `passed` or `not_yet`) and sync like diagnostics. A diagnostic's
+Known/Gap/New verdicts are read only from that diagnostic's own attempts, so a later stage check cannot replace
+them.

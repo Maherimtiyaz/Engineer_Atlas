@@ -96,8 +96,9 @@ def build_catalog(c: Content) -> dict[str, Any]:
         } for p in c.problems],
         "sheets": [_clean(s) for s in c.sheets],
         "assessments": [{
-            "id": a["id"], "kind": a["kind"], "path": a["path"], "title": a.get("title", ""),
+            "id": a["id"], "kind": a["kind"], "path": a.get("path", ""), "title": a.get("title", ""),
             "questions": len(a.get("questions") or []), "coding": len(a.get("coding") or []),
+            **({"pass_rule": a["pass_rule"]} if a.get("pass_rule") else {}),
         } for a in c.assessments],
     })
 

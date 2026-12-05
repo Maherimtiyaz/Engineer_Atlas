@@ -4,10 +4,12 @@ import { Card, ErrorBox, Loading, PageHeader, Pill } from '../components/ui';
 import { lessonById, stageLessonIds } from '../lib/catalog';
 import { db, latestAttempt, skipLessons } from '../lib/db';
 import type { Verdict } from '../lib/diagnostic';
+import { STAGE_STATE_LABEL, gateStatus, latestByAssessment, solvedProblemIds, stageState, type GateStatus } from '../lib/gates';
 import { useLearner } from '../lib/learner';
 import { pathProgress } from '../lib/next';
 import { useAsync } from '../lib/useAsync';
 import { useCatalog } from '../lib/useCatalog';
+import { useRecords } from '../lib/useRecords';
 import type { Catalog, Stage } from '../lib/types';
 
 // The 10 paths from the Phase 0 brief (§7). Paths with content are links; the rest are listed as planned.
@@ -74,19 +76,35 @@ export function Paths() {
   );
 }
 
-function StageBlock({ catalog, stage, completed, done, verdict }: {
-  catalog: Catalog; stage: Stage; completed: Set<string>; done: Set<string>; verdict?: Verdict;
+function GateLine({ pathId, stage, gate }: { pathId: string; stage: Stage; gate: GateStatus }) {
+  const parts: string[] = [];
+  if (gate.quiz) parts.push(gate.quiz.score === null ? `questions: not taken (pass mark ${Math.round(gate.quiz.needed * 100)}%)` : `questions: ${Math.round(gate.quiz.score * 100)}% of ${Math.round(gate.quiz.needed * 100)}% needed`);
+  if (gate.problems) parts.push(`problems: ${gate.problems.solved} of ${gate.problems.needed} solved`);
+  return (
+    <p className="mt-3 text-sm">
+      <strong>Stage check: {gate.passed ? 'passed' : 'not passed yet'}</strong> <span className="text-muted">({parts.join('; ')})</span>{' '}
+      <Link to={`/paths/${pathId}/stages/${stage.id}/check`}>{gate.passed ? 'See the stage check' : gate.quiz && gate.quiz.score === null ? 'Take the stage check' : 'Open the stage check'}</Link>
+    </p>
+  );
+}
+
+function StageBlock({ catalog, pathId, stage, completed, done, verdict, gate }: {
+  catalog: Catalog; pathId: string; stage: Stage; completed: Set<string>; done: Set<string>; verdict?: Verdict; gate: GateStatus | null;
 }) {
   const ids = stageLessonIds(catalog, stage);
+  const state = stageState(catalog, stage, completed, gate);
   return (
     <Card>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg font-semibold">{stage.title}{stage.capstone ? ' (capstone)' : ''}</h2>
-        {verdict && <Pill>Diagnostic: {VERDICT_LABEL[verdict]}</Pill>}
+        <div className="flex flex-wrap gap-2">
+          {state !== 'planned' && <Pill>{STAGE_STATE_LABEL[state]}</Pill>}
+          {verdict && <Pill>Diagnostic: {VERDICT_LABEL[verdict]}</Pill>}
+        </div>
       </div>
       {stage.topics && stage.topics.length > 0 && <p className="text-sm text-muted">{stage.topics.join(' · ')}</p>}
       {ids.length === 0 ? (
-        <p className="mt-2 text-sm text-muted">Lessons for this stage are planned.</p>
+        <p className="mt-2 text-sm text-muted">{gate ? 'Lessons for this stage are planned; its problems are ready in Practice.' : 'Lessons for this stage are planned.'}</p>
       ) : (
         <ol className="mt-2 space-y-1">
           {ids.map((id) => {
@@ -103,6 +121,7 @@ function StageBlock({ catalog, stage, completed, done, verdict }: {
           })}
         </ol>
       )}
+      {gate && <GateLine pathId={pathId} stage={stage} gate={gate} />}
     </Card>
   );
 }
@@ -112,14 +131,23 @@ export function PathDetail() {
   const [params] = useSearchParams();
   const cat = useCatalog();
   const { done, completed, enrolled, enrollPath, refresh } = useLearner();
-  const attempt = useAsync(() => latestAttempt(db, id), [id, enrolled]);
+  const diagnosticId = cat.status === 'ready' ? cat.value.paths.find((p) => p.id === id)?.diagnostic : undefined;
+  // Only the diagnostic's attempts decide Known/Gap/New; stage checks are stored in the same table (M7).
+  const attempt = useAsync(() => (diagnosticId ? latestAttempt(db, id, diagnosticId) : Promise.resolve(undefined)), [id, diagnosticId, enrolled]);
+  const records = useRecords(enrolled);
   const [msg, setMsg] = useState('');
-  if (cat.status === 'loading' || attempt.status === 'loading') return <Loading />;
+  if (cat.status === 'loading' || attempt.status === 'loading' || records.status === 'loading') return <Loading />;
   if (cat.status === 'error') return <ErrorBox error={cat.error} />;
+  if (records.status === 'error') return <ErrorBox error={records.error} />;
   const c = cat.value;
   const path = c.paths.find((p) => p.id === id);
   if (!path) return <ErrorBox error={new Error('No such path.')} />;
   const prog = pathProgress(c, path.id, completed);
+  const latest = latestByAssessment(records.value.assessmentAttempts);
+  const solved = solvedProblemIds(records.value.submissions);
+  const gates = new Map(path.stages.map((s) => [s.id, gateStatus(c, s, latest, solved)]));
+  const tracked = path.stages.filter((s) => stageState(c, s, completed, gates.get(s.id) ?? null) !== 'planned');
+  const stagesDone = tracked.filter((s) => stageState(c, s, completed, gates.get(s.id) ?? null) === 'complete').length;
   const results = attempt.status === 'ready' ? attempt.value?.stageResults ?? [] : [];
   const verdictOf = (sid: string) => results.find((r) => r.stageId === sid)?.verdict as Verdict | undefined;
   const knownLessons = path.stages.filter((s) => verdictOf(s.id) === 'known').flatMap((s) => stageLessonIds(c, s))
@@ -133,7 +161,7 @@ export function PathDetail() {
 
   return (
     <>
-      <PageHeader eyebrow="Learning Path" title={path.title} lede={`${path.summary ?? ''} ${prog.done} of ${prog.total} available lessons complete.`} />
+      <PageHeader eyebrow="Learning Path" title={path.title} lede={`${path.summary ?? ''} ${prog.done} of ${prog.total} available lessons complete; ${stagesDone} of ${tracked.length} available stages complete.`} />
       {params.get('diagnostic') === 'done' && results.length > 0 && (
         <Card className="mb-4">
           <h2 className="text-lg font-semibold">Your diagnostic results</h2>
@@ -165,7 +193,7 @@ export function PathDetail() {
       </div>
       {msg && <p role="status" className="mb-4">{msg}</p>}
       <div className="space-y-3">
-        {path.stages.map((s) => <StageBlock key={s.id} catalog={c} stage={s} completed={completed} done={done} verdict={verdictOf(s.id)} />)}
+        {path.stages.map((s) => <StageBlock key={s.id} catalog={c} pathId={path.id} stage={s} completed={completed} done={done} verdict={verdictOf(s.id)} gate={gates.get(s.id) ?? null} />)}
       </div>
     </>
   );

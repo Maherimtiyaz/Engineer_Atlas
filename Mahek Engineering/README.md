@@ -88,6 +88,9 @@ Without the server, your progress, notes and quiz attempts are stored only in yo
 - Resources: `content/resources.yaml`. Every entry needs a verified https URL and a `last_verified` date.
 - Diagnostics: `content/assessments/*.yaml`, one per path (at least 12 questions and 3 coding tasks, each tied
   to a stage of that path).
+- Stage checks (M7): a `stage_gate` assessment with a `pass_rule` (`min_score` for its questions,
+  `min_problems_solved` for the stage's problems), named by a stage as `gate:`. See
+  `docs/CURRICULUM_ARCHITECTURE.md` §7.
 - Link check: `cd tools && uv run labcontent check-links ../content --update` records results in
   `content/link-status.yaml`; the build uses its dates as "last verified".
 - Playlists: `YOUTUBE_API_KEY=... uv run labcontent playlists ../content [--only <resource-id>]` writes

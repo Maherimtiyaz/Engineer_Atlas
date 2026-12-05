@@ -5,6 +5,7 @@ diagnostic: assessment.diagnostic.python-backend-engineer
 stages:
   - id: stage.pbe.advanced-python
     title: Advanced Python
+    gate: assessment.gate.async-python
     topics: [Advanced Python, Decorators, Generators, Async programming, Type hints]
     items:
       - {type: lesson, ref: lesson.python.async.coroutines-and-the-loop}

@@ -123,6 +123,9 @@ describe('learner store', () => {
       await d.assessmentAttempts.add({ assessmentId: 'd', pathId: 'path.p', answers: {}, coding: {}, stageResults: [], createdAt });
     }
     expect((await latestAttempt(d, 'path.p'))?.createdAt).toBe('2026-12-03T00:00:00.000Z');
+    // A later stage check on the same path does not replace the diagnostic's attempt (M7).
+    await d.assessmentAttempts.add({ assessmentId: 'gate', pathId: 'path.p', answers: {}, coding: {}, stageResults: [], createdAt: '2026-12-04T00:00:00.000Z' });
+    expect((await latestAttempt(d, 'path.p', 'd'))?.createdAt).toBe('2026-12-03T00:00:00.000Z');
   });
 
   it('toggles a watched video on and off', async () => {

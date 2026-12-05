@@ -9,6 +9,7 @@ import { PracticeHub, ProblemPage, SheetPage } from './pages/Practice';
 import { NotFound, NotesPage, ProgressPage, SavedPage, SearchPage } from './pages/Mine';
 import { PathDetail, Paths } from './pages/Paths';
 import { Topics, TrackDetail } from './pages/Topics';
+import { StageCheck } from './pages/StageCheck';
 import { Tutor } from './pages/Tutor';
 
 // HashRouter: the app is static files, so deep links must work without server rewrites (GitHub Pages).
@@ -22,6 +23,7 @@ export function App() {
             <Route path="paths" element={<Paths />} />
             <Route path="paths/:id" element={<PathDetail />} />
             <Route path="paths/:id/diagnostic" element={<DiagnosticPage />} />
+            <Route path="paths/:id/stages/:stageId/check" element={<StageCheck />} />
             <Route path="topics" element={<Topics />} />
             <Route path="topics/:id" element={<TrackDetail />} />
             <Route path="videos" element={<VideoCourses />} />
