@@ -1,6 +1,84 @@
 {
  "days": [
   {
+   "date": "2026-12-05",
+   "summary": "Most-upvoted papers on Hugging Face Daily Papers.",
+   "items": [
+    {
+     "kind": "paper",
+     "title": "Time to Ground: Can GUI Grounding Match Human Efficiency?",
+     "url": "https://huggingface.co/papers/2611.41659",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "GUI tasks require repeated visual grounding, whose efficiency is key to completion time. Efficiency relative to humans matters for agents' practical value and adoption. High-performing agents often pursue accuracy through extended reasoning, zooming, and cropp…"
+    },
+    {
+     "kind": "paper",
+     "title": "PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act",
+     "url": "https://huggingface.co/papers/2612.00725",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "multimodal",
+     "note": "PuzzleMixEscape is an interactive 3D escape-room benchmark that reveals frontier multimodal large language models struggle with long-horizon exploration and multi-stage reasoning, and CoordMem, an evidence-grounded memory architecture, improves performance by …"
+    },
+    {
+     "kind": "paper",
+     "title": "Recurloop Transformer: Superposition Across Depth and Tokens",
+     "url": "https://huggingface.co/papers/2612.03907",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "tf",
+     "note": "Scaling large language models has relied on growing parameters, data, and compute together, leaving open how far efficiency can be pushed at fixed parameter count, in both finite-data and fresh-data regimes. A natural route is superposition, reusing shared wei…"
+    },
+    {
+     "kind": "paper",
+     "title": "Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky",
+     "url": "https://huggingface.co/papers/2612.05086",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "Simulating a hypothetical scenario in a real city requires more than rendering it: one must determine what the scenario implies at that location, and where and from what height to observe it. A flood spreading across a district is best seen from above; a tree …"
+    },
+    {
+     "kind": "paper",
+     "title": "Agentic Geometric Perception",
+     "url": "https://huggingface.co/papers/2612.06322",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "An AI agent that writes and executes sample-specific programs at test time improves geometric perception tasks such as pose estimation, point tracking, and view synthesis without task-specific training."
+    },
+    {
+     "kind": "paper",
+     "title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
+     "url": "https://huggingface.co/papers/2612.05524",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "peft",
+     "note": "AnyFlow 2.0 uses distributional trajectory regression to jointly apply trajectory and distribution supervision on the same on-policy student states, improving diversity and stability in few-step diffusion distillation and achieving state-of-the-art data-free d…"
+    },
+    {
+     "kind": "paper",
+     "title": "USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation",
+     "url": "https://huggingface.co/papers/2612.03411",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "Simulation-ready everyday objects are essential for robot learning in simulation, where policies must handle objects that combine physically different parts. Existing generators cannot give every part of an object its own physical model. Even with the right ph…"
+    },
+    {
+     "kind": "paper",
+     "title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training",
+     "url": "https://huggingface.co/papers/2612.05163",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "Embodied agents must acquire and interpret visual evidence to act reliably in changing environments. While perception and spatial tools can supply such evidence, effective use requires learning when to invoke them, how to combine their outputs, and how to resp…"
+    }
+   ]
+  },
+  {
    "date": "2026-12-01",
    "summary": "Most-upvoted papers on Hugging Face Daily Papers.",
    "items": [
