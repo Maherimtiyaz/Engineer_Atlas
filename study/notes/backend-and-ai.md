@@ -25,3 +25,9 @@ Compiled from the daily plans. Add your own notes under each day.
 1. Why keep storage in its own file? What changes when the dict becomes a database?
 2. What does each `stop_reason` mean, and which one tells you the answer was cut off?
 3. What confused me today?
+
+## 2026-12-06 (Day 5)
+
+1. Why do the routes no longer need `HTTPException`, and when is 409 the right code?
+2. Why save the chat after every turn instead of only when you quit?
+3. What confused me today?

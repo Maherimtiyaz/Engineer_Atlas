@@ -5,7 +5,7 @@
     "site": "https://maherimtiyaz.github.io/Islamic_Studies_Atlas/",
     "daily_minutes": 90,
     "topic": "b_worship",
-    "day": 1,
+    "day": 2,
     "completed": [
       "fa_aqidah"
     ],
@@ -21,35 +21,38 @@
     "roadmap": "study/roadmap.md",
     "repo": "ai-engineering-lab (the learner's own)",
     "week": 1,
-    "day": 5,
+    "day": 6,
     "backend": {
       "stage": "weeks 1-4: build what was learned from Sriniously (already completed by the learner, do not assign its lectures except as optional refresh); weeks 5-12: CMU 15-445 F24, Hussein Nasser Intermediate, Hello Interview Deep Dives, ByteByteGo per roadmap",
-      "next": "Week 1 Day 5: error handling and status codes, settings from .env",
+      "next": "Week 1 Day 6: first pytest tests",
       "done": [
         "W1D1 FastAPI create + list notes",
         "W1D2 get/update/delete + 404",
         "W1D3 validation + search/limit",
-        "W1D4 split into files (routes, models, storage)"
+        "W1D4 split into files (routes, models, storage)",
+        "W1D5 error handlers (404/409) + settings from .env"
       ]
     },
     "ai_track": {
       "course": "anthropics/courses",
-      "next": "Week 1 Day 5: save chat to JSON and reload",
+      "next": "Week 1 Day 6: prompting basics (clear instructions, roles)",
       "done": [
         "3B1B LLMs briefly",
         "hello.py",
         "W1D2 chat with memory (history list)",
         "W1D3 streaming + token cost",
-        "W1D4 system prompts, max_tokens, stop_reason"
+        "W1D4 system prompts, max_tokens, stop_reason",
+        "W1D5 save chat to JSON and reload"
       ]
     },
-    "neetcode_next": "238 Product of Array Except Self",
+    "neetcode_next": "36 Valid Sudoku",
     "neetcode_done": [
       "217 Contains Duplicate",
       "242 Valid Anagram",
       "1 Two Sum",
       "49 Group Anagrams",
-      "347 Top K Frequent Elements"
+      "347 Top K Frequent Elements",
+      "238 Product of Array Except Self"
     ],
     "atlas_path_paused": {
       "track": "ceiling",
@@ -119,6 +122,11 @@
       "date": "2026-12-05",
       "islamic": "fa_aqidah day 10 (final day; topic complete, next b_worship)",
       "ai": "W1D4 (planned): split into files; system prompts, max_tokens, stop_reason; LC 347 Top K Frequent"
+    },
+    {
+      "date": "2026-12-06",
+      "islamic": "b_worship day 1 (five rulings; choose madhhab primer)",
+      "ai": "W1D5 (planned): error handlers + .env settings; save/load chat JSON; LC 238"
     }
   ]
 }
