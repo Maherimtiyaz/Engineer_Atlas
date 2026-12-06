@@ -37,6 +37,13 @@ jobs:
       LAB_E2E_DATABASE_URL: postgresql+psycopg://lab:lab@localhost:5432/lab_e2e
     steps:
       - uses: actions/checkout@v5
+      - name: No learner data in the repository (exports, eval answers, database backups)
+        working-directory: "."
+        run: |
+          found=$(git ls-files -- "Mahek Engineering" | grep -E '(\.export\.json|mahek-lab-export[^/]*\.json|eval-results[^/]*\.json|\.dump|\.dump\.manifest\.json)$|(^|/)backups/' || true)
+          if [ -n "$found" ]; then
+            echo "These files hold learner data and must not be committed:"; echo "$found"; exit 1
+          fi
       - uses: astral-sh/setup-uv@v6
       - name: Create the browser-test and restore-test databases (the server tests restore a backup into lab_restore)
         run: |

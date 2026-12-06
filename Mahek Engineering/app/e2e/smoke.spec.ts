@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 const ROUTES: Array<[string, RegExp]> = [
-  ['/', /Choose your first path/],
+  ['/', /Learn backend and AI by building/],
   ['/paths', /Career roadmaps/],
   ['/paths/path.python-backend-engineer', /Python Backend Engineer/],
   ['/topics', /Topics by subject/],
@@ -177,7 +177,9 @@ test('diagnostic marks a stage Known; skipping it completes the shared lessons i
 
 test('first visit offers the paths; choosing one starts its diagnostic', async ({ page }) => {
   await page.goto('./#/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Choose your first path' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Learn backend and AI by building' })).toBeVisible();
+  await page.getByRole('button', { name: 'Choose a path' }).click();
+  await expect(page.getByRole('heading', { level: 2, name: 'Choose your first path' })).toBeInViewport();
   const card = page.getByRole('listitem').filter({ hasText: 'DSA and Interview Preparation' });
   await card.getByRole('link', { name: 'Start with the diagnostic' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'DSA and Interview Preparation - diagnostic' })).toBeVisible();
@@ -314,4 +316,12 @@ test('practice hub lists every pattern and the debugging challenges', async ({ p
   await expect(page.getByRole('link', { name: 'Debug: binary search that never ends' })).toBeVisible();
   await page.getByRole('link', { name: 'Core patterns: one of each' }).click();
   await expect(page.getByText('0 of 13 solved.')).toBeVisible();
+});
+
+test('Ctrl+K opens search from any page', async ({ page }) => {
+  await page.goto('./#/paths');
+  await expect(page.getByRole('heading', { level: 1, name: 'Career roadmaps' })).toBeVisible();
+  await page.keyboard.press('Control+k');
+  await expect(page.getByRole('heading', { level: 1, name: 'Search the Lab' })).toBeVisible();
+  await expect(page.getByRole('textbox')).toBeFocused();
 });

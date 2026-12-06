@@ -111,3 +111,22 @@ for (const mode of ['light', 'night'] as const) {
     expect(await axe(page)).toEqual([]);
   });
 }
+
+test.describe('with motion on', () => {
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('cards and progress bars animate in, then the page passes the accessibility check in night mode', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto('./#/');
+    await page.getByLabel('Reading mode').selectOption('night');
+    await page.goto(CAPSTONE);
+    await page.getByRole('button', { name: 'Start this project' }).click();
+    await page.goto('./#/projects');
+    await expect(page.getByRole('heading', { level: 1, name: 'Guided and capstone projects' })).toBeVisible();
+    const names = await page.evaluate(() => document.getAnimations().map((a) => (a as CSSAnimation).animationName));
+    expect(names).toEqual(expect.arrayContaining(['page-in', 'card-in', 'bar-grow']));
+    await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === 'finished'));
+    expect(await axe(page)).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+});

@@ -6,19 +6,50 @@ import type { Catalog, Resource } from '../lib/types';
 export function PageHeader({ eyebrow, title, lede }: { eyebrow?: string; title: string; lede?: ReactNode }) {
   return (
     <header className="mb-6">
-      {eyebrow && <p className="text-sm font-semibold uppercase tracking-wide text-muted">{eyebrow}</p>}
+      {eyebrow && <p className="eyebrow text-xs font-semibold uppercase text-muted">{eyebrow}</p>}
       <h1 className="text-3xl font-bold">{title}</h1>
       {lede && <p className="mt-2 max-w-3xl text-muted">{lede}</p>}
     </header>
   );
 }
 
+/** A section title with a short muted line under it; `lede` may hold a <span className="highlight">. */
+export function SectionHeading({ id, title, lede }: { id?: string; title: string; lede?: ReactNode }) {
+  return (
+    <div className="mb-5">
+      <h2 id={id} className="text-2xl font-bold md:text-3xl">{title}</h2>
+      {lede && <p className="mt-1 text-muted md:text-lg">{lede}</p>}
+    </div>
+  );
+}
+
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-xl border border-line bg-surface p-5 ${className}`}>{children}</section>;
+  return <section className={`card rounded-xl border border-line bg-surface p-5 ${className}`}>{children}</section>;
 }
 
 export function Pill({ children }: { children: ReactNode }) {
-  return <span className="inline-block rounded-full border border-line px-2 py-0.5 text-xs text-muted">{children}</span>;
+  return <span className="pill inline-block rounded-full border border-line px-2 py-0.5 text-xs text-muted">{children}</span>;
+}
+
+/**
+ * A thin progress bar that fills when it appears. With `caption`, a short monospace label and the count sit
+ * beside it (shown to sighted readers; the bar itself carries the same numbers for screen readers).
+ */
+export function ProgressBar({ value, total, label, caption }: { value: number; total: number; label: string; caption?: string }) {
+  const pct = total > 0 ? Math.round((value / total) * 100) : 0;
+  const bar = (
+    <div className="bar flex-1" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={total} aria-valuenow={value}>
+      <span style={{ width: `${pct}%` }} />
+    </div>
+  );
+  if (!caption) return bar;
+  return (
+    <div className="flex items-center gap-3">
+      <span aria-hidden className="w-16 font-mono text-xs uppercase tracking-wide text-muted">{caption}</span>
+      {bar}
+      <span aria-hidden className="w-12 text-right font-mono text-xs text-muted">{value}/{total}</span>
+    </div>
+  );
 }
 
 export function Loading() {

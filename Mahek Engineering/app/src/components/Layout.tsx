@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { lessonById } from '../lib/catalog';
 import { useLearner } from '../lib/learner';
 import { nextLesson } from '../lib/next';
@@ -55,39 +55,61 @@ function HereStrip() {
 
 export function Layout() {
   const [mode, setModeState] = useState<ReadingMode>(getMode);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   useEffect(() => { setMode(mode); }, [mode]);
+  // Ctrl+K (Cmd+K on a Mac) opens search from anywhere, except inside the code editor, which has its own keys.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !(e.target as Element | null)?.closest?.('.monaco-editor')) {
+        e.preventDefault();
+        navigate('/search');
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [navigate]);
 
   return (
     <div className="min-h-screen">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-accent focus:px-3 focus:py-2 focus:text-on-accent">
         Skip to content
       </a>
-      <header className="border-b border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-          <Link to="/" className="mr-2 text-lg font-bold text-text no-underline">Mahek&apos;s Engineering Lab</Link>
-          <nav aria-label="Main" className="flex flex-wrap gap-1">
+      <header className="site-header">
+        <div className="mx-auto max-w-6xl px-4 pt-3 pb-2">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link to="/" className="mr-2 flex items-center text-lg font-bold text-text no-underline">
+              <span className="brand-mark" aria-hidden>&gt;_</span>Mahek&apos;s Engineering Lab
+            </Link>
+            <nav aria-label="Utilities" className="ml-auto flex flex-wrap items-center gap-1">
+              {UTILITIES.map((l) => (
+                <NavLink key={l.to} to={l.to} className={linkClass} aria-keyshortcuts={l.to === '/search' ? 'Control+K' : undefined}>
+                  {l.label}{l.to === '/search' && <kbd aria-hidden className="ml-1.5 hidden sm:inline">Ctrl K</kbd>}
+                </NavLink>
+              ))}
+              <label className="ml-2 text-sm text-muted">
+                <span className="sr-only">Reading mode</span>
+                <select
+                  value={mode}
+                  onChange={(e) => setModeState(e.target.value as ReadingMode)}
+                  className="rounded-md border border-line bg-bg px-2 py-1 text-text"
+                >
+                  <option value="light">Light</option>
+                  <option value="paper">Paper</option>
+                  <option value="night">Night</option>
+                </select>
+              </label>
+            </nav>
+          </div>
+          <nav aria-label="Main" className="-ml-2.5 mt-2 flex flex-wrap gap-1">
             {PRIMARY.map((l) => <NavLink key={l.to} to={l.to} end={l.to === '/'} className={linkClass}>{l.label}</NavLink>)}
-          </nav>
-          <nav aria-label="Utilities" className="ml-auto flex flex-wrap items-center gap-1">
-            {UTILITIES.map((l) => <NavLink key={l.to} to={l.to} className={linkClass}>{l.label}</NavLink>)}
-            <label className="ml-2 text-sm text-muted">
-              <span className="sr-only">Reading mode</span>
-              <select
-                value={mode}
-                onChange={(e) => setModeState(e.target.value as ReadingMode)}
-                className="rounded-md border border-line bg-bg px-2 py-1 text-text"
-              >
-                <option value="light">Light</option>
-                <option value="paper">Paper</option>
-                <option value="night">Night</option>
-              </select>
-            </label>
           </nav>
         </div>
       </header>
       <HereStrip />
       <main id="main" className="mx-auto max-w-6xl px-4 py-8">
-        <Outlet />
+        {/* Keyed by the page, so each page fades in when it opens. */}
+        <div key={pathname} className="page-enter"><Outlet /></div>
       </main>
     </div>
   );

@@ -20,7 +20,7 @@ server/
 │   ├── tutor/          prompts, tools, model adapter (Anthropic + fake), pricing, service, routes
 │   └── evals.py        the tutor eval runner
 ├── migrations/         Alembic
-├── evals/tutor_eval.yaml   30 questions with expected references + 4 injection cases
+├── evals/tutor_eval.yaml   33 questions with expected references (3 on projects) + 5 injection cases
 └── tests/              pytest, against a real PostgreSQL database
 ```
 

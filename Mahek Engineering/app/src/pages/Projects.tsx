@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Compiled } from '../components/QuestionField';
 import { TutorAnswerView } from '../components/TutorParts';
-import { Card, ErrorBox, Loading, PageHeader, Pill, ResourceRow } from '../components/ui';
+import { Card, ErrorBox, Loading, PageHeader, Pill, ProgressBar, ResourceRow } from '../components/ui';
 import { ApiError, askTutor, type TutorAnswer } from '../lib/api';
 import { lessonById, loadProject } from '../lib/catalog';
 import { db, type ProjectAttemptRow } from '../lib/db';
@@ -39,6 +39,11 @@ export function ProjectsPage() {
                 <p className="text-sm text-muted">{p.category}{p.capstone ? ' · capstone' : ''} · {p.level} · about {p.est_hours} hours</p>
                 <p className="mt-1">{p.summary}</p>
                 <p className="mt-1 text-sm text-muted">Skills: {p.skills.join(', ')}</p>
+                {a && (
+                  <div className="mt-3">
+                    <ProgressBar value={p.milestones.filter((m) => a.milestones[m]).length} total={p.milestones.length} label={`${p.title}: milestones done`} />
+                  </div>
+                )}
               </Card>
             </li>
           );
@@ -108,6 +113,7 @@ export function ProjectPage() {
 
       <Card className="mb-4">
         <h2 className="text-lg font-semibold">Milestones <span className="text-sm font-normal text-muted">({ticked} of {p.milestones.length} done)</span></h2>
+        <div className="mt-2 max-w-md"><ProgressBar value={ticked} total={p.milestones.length} label="Milestones done" /></div>
         <ol className="mt-2 space-y-4">
           {p.milestones.map((m, i) => (
             <li key={m.id}>

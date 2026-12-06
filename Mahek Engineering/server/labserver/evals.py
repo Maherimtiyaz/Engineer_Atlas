@@ -31,7 +31,7 @@ def load_cases(path: Path, index: ContentIndex) -> tuple[list[dict], list[dict]]
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     questions, injection = data.get("questions") or [], data.get("injection") or []
     unknown = sorted({i for q in questions for i in q.get("expect_any", []) if i not in index.docs}
-                     | {q[k] for q in questions + injection for k in ("lesson_id", "problem_id")
+                     | {q[k] for q in questions + injection for k in ("lesson_id", "problem_id", "project_id")
                         if q.get(k) and q[k] not in index.docs})
     if unknown:
         raise SystemExit(f"The eval file names IDs the Lab does not have: {', '.join(unknown)}")
@@ -87,7 +87,8 @@ def run_eval(path: Path, only: list[str] | None = None, assume_yes: bool = False
         for kind, cases in (("question", questions), ("injection", injection)):
             for case in cases:
                 req = Ask(message=case["question"], mode=case.get("mode", "chat"), lesson_id=case.get("lesson_id"),
-                          problem_id=case.get("problem_id"), code=case.get("code"), error=case.get("error"))
+                          problem_id=case.get("problem_id"), project_id=case.get("project_id"), code=case.get("code"),
+                          error=case.get("error"))
                 try:
                     res = service.ask(db, user, req)
                 except TutorError as exc:

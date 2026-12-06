@@ -22,15 +22,16 @@
   --accent-text: #ffffff;
   --good: #3f6b1f;
 }
+/* Night: neutral near-black with one warm accent, so long reading sessions stay calm. */
 [data-theme="night"] {
-  --bg: #0f1419;
-  --surface: #182028;
-  --text: #e6edf3;
-  --muted: #9aa7b4;
-  --border: #2d3742;
-  --accent: #6cb6ff;
-  --accent-text: #0f1419;
-  --good: #57c26b;
+  --bg: #0b0b0c;
+  --surface: #141416;
+  --text: #ededed;
+  --muted: #a1a1aa;
+  --border: #2a2a2e;
+  --accent: #f2b85b;
+  --accent-text: #0b0b0c;
+  --good: #4ade80;
 }
 
 @theme inline {
@@ -62,4 +63,147 @@
   .prose ul { list-style: disc; padding-left: 1.5rem; }
   .prose code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.92em; background: var(--surface); padding: 0 0.25rem; border-radius: 4px; }
   pre.code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.85rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; overflow-x: auto; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------
+   Motion and accents (minimal "tech" look). Everything here is decoration: it never carries meaning, and all
+   of it turns off when the learner's system asks for reduced motion (at the end of this file).
+   --------------------------------------------------------------------------------------------------------- */
+:root {
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow: 0 6px 20px -8px color-mix(in srgb, var(--text) 25%, transparent);
+}
+
+@layer base {
+  /* Smooth hover, press and focus on everything clickable. */
+  /* Text colour is never animated: switching reading mode must change every colour at once. */
+  a, button, select, input, textarea {
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease),
+      box-shadow 150ms var(--ease), transform 150ms var(--ease), opacity 150ms var(--ease);
+  }
+  button:not(:disabled):active { transform: scale(0.98); }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+  ::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+  /* The header stays on screen, so in-page jumps (skip link, anchors) stop below it. */
+  html { scroll-behavior: smooth; scroll-padding-top: 7.5rem; }
+}
+
+/* Header: stays on top, slightly translucent, with a thin accent line that fades out to the right. */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(8px);
+}
+.site-header::after {
+  content: ""; display: block; height: 2px;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 35%, transparent) 45%, transparent);
+}
+.brand-mark {
+  display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; margin-right: 0.5rem;
+  border-radius: 6px; background: var(--accent); color: var(--accent-text);
+  font-family: var(--mono); font-size: 0.8rem; font-weight: 700;
+}
+
+/* Small labels in monospace, with a short accent bar: the "tech" touch, kept quiet. */
+.eyebrow { font-family: var(--mono); letter-spacing: 0.06em; }
+.eyebrow::before {
+  content: ""; display: inline-block; width: 1.1rem; height: 2px; margin-right: 0.5rem;
+  vertical-align: middle; background: var(--accent);
+}
+.pill { font-family: var(--mono); }
+
+/* A page fades in and rises a few pixels when it opens. */
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.page-enter { animation: page-in 260ms var(--ease) both; }
+
+/* Card grids (dashboard, paths, topics, projects): cards appear one after another and lift on hover. */
+@keyframes card-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+ul.grid > li { animation: card-in 320ms var(--ease) both; }
+ul.grid > li:nth-child(2) { animation-delay: 40ms; }
+ul.grid > li:nth-child(3) { animation-delay: 80ms; }
+ul.grid > li:nth-child(4) { animation-delay: 120ms; }
+ul.grid > li:nth-child(5) { animation-delay: 160ms; }
+ul.grid > li:nth-child(6) { animation-delay: 200ms; }
+ul.grid > li:nth-child(7) { animation-delay: 240ms; }
+ul.grid > li:nth-child(n + 8) { animation-delay: 280ms; }
+.card { transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), transform 180ms var(--ease); }
+ul.grid > li > .card { height: 100%; }
+ul.grid > li > .card:hover, ul.grid > li > .card:focus-within {
+  transform: translateY(-2px); box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+/* Progress bars fill from the left when they appear. */
+@keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.bar { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.bar > span {
+  display: block; height: 100%; border-radius: inherit; background: var(--accent);
+  transform-origin: left; animation: bar-grow 700ms var(--ease) both;
+  transition: width 400ms var(--ease);
+}
+
+/* Messages ("Saved", "Passed: 8 of 8") slide in instead of popping. */
+@keyframes note-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+main [role="status"], main [role="alert"] { animation: note-in 220ms var(--ease) both; }
+
+/* A chosen rubric level or answer is marked by its border (and the radio), with a short transition. */
+label:has(> input[type="radio"]:checked), label:has(> input[type="checkbox"]:checked) { transition: border-color 150ms var(--ease); }
+
+/* ---------------------------------------------------------------------------------------------------------
+   Landing look: hero, stats row, step cards, topic chips, keyboard hints. Decoration only.
+   The dot grid and glow sit behind the hero alone, never behind lesson text, so reading stays easy.
+   --------------------------------------------------------------------------------------------------------- */
+h1, h2 { letter-spacing: -0.02em; }
+.hero { position: relative; isolation: isolate; padding: 2.5rem 0 2rem; text-align: center; }
+.hero::before {
+  content: ""; position: absolute; inset: -2rem -1rem 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38rem 16rem at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    radial-gradient(color-mix(in srgb, var(--text) 9%, transparent) 1px, transparent 1.2px) 0 0 / 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 80% at 50% 20%, #000 35%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 20%, #000 35%, transparent 75%);
+}
+.hero-title { font-size: clamp(2rem, 5.5vw, 3.6rem); line-height: 1.05; font-weight: 750; letter-spacing: -0.035em; }
+.badge {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.8rem; border-radius: 999px;
+  border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 80%, transparent);
+  font-family: var(--mono); font-size: 0.75rem; color: var(--muted);
+}
+.badge-dot { width: 0.45rem; height: 0.45rem; border-radius: 999px; background: var(--good); }
+.highlight { color: var(--accent); font-weight: 600; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.4rem; border-radius: 0.6rem; padding: 0.55rem 1rem;
+  font-weight: 600; text-decoration: none;
+}
+.btn-primary { background: var(--accent); color: var(--accent-text); }
+.btn-ghost { border: 1px solid var(--border); color: var(--text); }
+.btn-primary:hover, .btn-ghost:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn-ghost:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--border); }
+@media (min-width: 768px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stats > div { padding: 1.25rem 1rem; }
+.stats > div + div { border-left: 1px solid var(--border); }
+@media (max-width: 767px) { .stats > div:nth-child(3) { border-left: 0; } .stats > div:nth-child(n+3) { border-top: 1px solid var(--border); } }
+.stat-num { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.icon-tile {
+  display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 0.55rem;
+  border: 1px solid var(--border); background: var(--bg); color: var(--accent);
+}
+.step-no { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+.chip {
+  display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.35rem 0.85rem; font-size: 0.875rem; color: var(--text); text-decoration: none; background: var(--bg);
+}
+.chip:hover { border-color: color-mix(in srgb, var(--accent) 60%, var(--border)); transform: translateY(-1px); }
+kbd, .kbd {
+  font-family: var(--mono); font-size: 0.7rem; border: 1px solid var(--border); border-bottom-width: 2px;
+  border-radius: 4px; padding: 0 0.3rem; color: var(--muted); background: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Off, not just shortened: a short duration on every element would make every property transition. */
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  ul.grid > li > .card:hover, ul.grid > li > .card:focus-within { transform: none; }
+  .btn:hover, .chip:hover { transform: none; }
 }

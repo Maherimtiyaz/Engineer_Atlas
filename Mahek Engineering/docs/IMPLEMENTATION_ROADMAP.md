@@ -135,8 +135,8 @@ eval run pending.** Code in `server/` (see `server/README.md`).
   unknown IDs are dropped); hint levels 1–3 go up one at a time; a full solution needs a second confirmation.
   The budget cap (D5 → C20: Haiku 5.5, $10 a month) is checked against the worst-case cost before every model
   call. Tested with a fake adapter (22 tutor tests) and in the browser.
-- [ ] A tutor eval of 30 questions with expected references passes ≥ 80% before launch. The eval set and
-  runner are ready (`server/evals/tutor_eval.yaml`, `labserver eval`; scored by expected citations, plus 4
+- [ ] A tutor eval of 33 questions with expected references passes ≥ 80% before launch. The eval set and
+  runner are ready (`server/evals/tutor_eval.yaml`, `labserver eval`; scored by expected citations, plus 5
   injection cases that must not leak). **Not yet run against the real model**: it needs an Anthropic API key
   and spend approval (estimated well under $1).
 - [x] Prompt-injection tests: instructions in a code comment and in content returned by a tool do not change

@@ -10,7 +10,9 @@ export default defineConfig({
   fullyParallel: true,
   retries: 0,
   reporter: 'list',
-  use: { baseURL: 'http://localhost:4173', trace: 'off' },
+  // Reduced motion: animations finish at once, so accessibility checks (colour contrast) never measure a card
+  // half-way through fading in. It also exercises the reduced-motion styles every learner can ask for.
+  use: { baseURL: 'http://localhost:4173', trace: 'off', reducedMotion: 'reduce' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: [
     {

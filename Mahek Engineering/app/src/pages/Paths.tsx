@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { Card, ErrorBox, Loading, PageHeader, Pill } from '../components/ui';
+import { Card, ErrorBox, Loading, PageHeader, Pill, ProgressBar } from '../components/ui';
 import { lessonById, stageLessonIds, stageProjectIds } from '../lib/catalog';
 import { db, latestAttempt, skipLessons } from '../lib/db';
 import type { Verdict } from '../lib/diagnostic';
@@ -46,6 +46,7 @@ export function Paths() {
                   <>
                     <p className="text-muted">{p.summary}</p>
                     <p className="mt-2 text-sm text-muted">{p.stages.length} stages · {prog?.done} of {prog?.total} available lessons complete</p>
+                    {prog && <div className="mt-2"><ProgressBar value={prog.done} total={prog.total} label={`${title}: lessons complete`} /></div>}
                     <div className="mt-3 flex flex-wrap gap-2">
                       {!enrolled.has(p.id) && p.diagnostic && (
                         <button type="button" onClick={() => navigate(`/paths/${p.id}/diagnostic`)} className="rounded-lg bg-accent px-3 py-1 text-sm font-semibold text-on-accent">
@@ -184,6 +185,10 @@ export function PathDetail() {
   return (
     <>
       <PageHeader eyebrow="Learning Path" title={path.title} lede={`${path.summary ?? ''} ${prog.done} of ${prog.total} available lessons complete; ${stagesDone} of ${tracked.length} available stages complete.`} />
+      <div className="mb-6 grid max-w-xl gap-2 text-sm">
+        <ProgressBar value={prog.done} total={prog.total} label="Lessons complete" caption="Lessons" />
+        <ProgressBar value={stagesDone} total={tracked.length} label="Stages complete" caption="Stages" />
+      </div>
       {params.get('diagnostic') === 'done' && results.length > 0 && (
         <Card className="mb-4">
           <h2 className="text-lg font-semibold">Your diagnostic results</h2>

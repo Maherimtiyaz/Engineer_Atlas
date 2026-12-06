@@ -83,7 +83,7 @@ which model and the monthly cap. [Rec] Set a hard **monthly budget**; when it is
 | Data leakage between users (later) | Every tool call is scoped to the session's `user_id` on the server; the model never chooses a user ID |
 | Hidden test leakage | Hidden tests are never in context or tools |
 | Cost exhaustion | Per-minute rate limit, per-day turn cap, monthly budget, `max_tokens` per turn |
-| Wrong answers presented as fact | Answers must cite lesson/resource IDs; "AI-generated" label; a tutor evaluation set (30 questions with expected references) runs in CI before model or prompt changes |
+| Wrong answers presented as fact | Answers must cite lesson/resource IDs; "AI-generated" label; a tutor evaluation set (33 questions with expected references) runs in CI before model or prompt changes |
 
 ## 8. As built at M6 (2026-12-05): differences from this plan
 Code: `server/labserver/tutor/`. Model and budget: Haiku 5.5, $10 a month (DECISIONS.md C20).
@@ -111,7 +111,7 @@ Code: `server/labserver/tutor/`. Model and budget: Haiku 5.5, $10 a month (DECIS
   60-character run of the system prompt is withheld and logged as a leak.
 - **Untrusted text** (the learner's code, error output, content from tools) is wrapped in
   `<untrusted source=...>` tags; fake closing tags inside it are neutralised.
-- **Eval:** `server/evals/tutor_eval.yaml` (30 questions with expected IDs, 4 injection cases) and
+- **Eval:** `server/evals/tutor_eval.yaml` (33 questions with expected IDs, two of them project reviews; 5 injection cases, one hidden in pasted project notes) and
   `labserver eval`. It costs real money, so it asks for confirmation and prints the cost upper bound first.
   It has not yet been run against the real model.
 
