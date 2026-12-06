@@ -49,7 +49,7 @@ def test_security_headers(client):
     r = client.get("/api/health")
     assert r.json()["ok"] is True
     assert r.headers["x-content-type-options"] == "nosniff"
-    assert r.headers["content-security-policy"] == "frame-ancestors 'none'"
+    assert r.headers["content-security-policy"].startswith("default-src 'none'; frame-ancestors 'none'")
     assert r.headers["cache-control"] == "no-store"
 
 

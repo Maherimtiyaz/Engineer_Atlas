@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -22,6 +23,10 @@ from .prompts import CANARY, SYSTEM_PROMPT, TOOLS, untrusted
 MAX_MODEL_CALLS = 4  # one answer may use up to 3 rounds of tool calls
 MAX_TOOL_RESULT_CHARS = 14_000
 CITATION = re.compile(r"\[\[([A-Za-z0-9._:\-]{2,200})\]\]")
+log = logging.getLogger("labserver.tutor")
+# Spend alerts (M9): a WARNING line starting "COST ALERT" when the month's spend first crosses each fraction of
+# the cap. The host's log alerting turns these into a message (docs/RUNBOOK.md).
+ALERT_FRACTIONS = (0.5, 0.8, 1.0)
 WITHHELD = ("I can't share that. My instructions are private, but I'm happy to help with your lesson or code.")
 
 
@@ -271,6 +276,7 @@ class TutorService:
                          output_tokens=tokens_out, cost_usd=cost, outcome=outcome, citations=citation_ids,
                          created_at=now))
         if calls:
+            before = month_spent(db, now)
             stmt = insert(MonthlySpend).values(month=month_key(now), cost_usd=cost, calls=calls)
             db.execute(stmt.on_conflict_do_update(index_elements=[MonthlySpend.month], set_={
                 "cost_usd": MonthlySpend.cost_usd + stmt.excluded.cost_usd,
@@ -283,6 +289,17 @@ class TutorService:
             state.updated_at = now
             db.merge(state)
         db.commit()
+        if calls:
+            spend_alert(before, before + cost, self.settings.monthly_budget_usd, month_key(now))
+
+
+def spend_alert(before: float, after: float, cap: float, month: str) -> float | None:
+    """Log once per threshold crossed by this turn; return the highest fraction crossed, if any."""
+    crossed = [f for f in ALERT_FRACTIONS if before < f * cap <= after]
+    if crossed:
+        log.warning("COST ALERT: tutor spend for %s reached %d%% of the $%.2f cap ($%.4f).",
+                    month, round(crossed[-1] * 100), cap, after)
+    return crossed[-1] if crossed else None
 
 
 def progress_summary(db: DBSession, user: User, index: ContentIndex) -> dict:

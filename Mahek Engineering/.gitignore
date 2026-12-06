@@ -17,3 +17,8 @@ app/playwright-report/
 mahek-lab-export*.json
 # Tutor eval output (model answers; regenerate with `uv run labserver eval --out ...`)
 server/eval-results*.json
+
+# Database backups (labserver backup): learner data, never committed
+backups/
+*.dump
+*.dump.manifest.json

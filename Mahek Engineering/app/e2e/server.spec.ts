@@ -28,6 +28,25 @@ async function signedInPage(browser: Browser): Promise<Page> {
   return page;
 }
 
+test('the server sends the app its CSP as a header, and Python and the editor still work under it', async ({ page }) => {
+  const res = await page.goto('./#/');
+  const h = res!.headers();
+  expect(h['content-security-policy']).toContain("script-src 'self' 'wasm-unsafe-eval'");
+  expect(h['content-security-policy']).toContain("connect-src 'self'");
+  expect(h['content-security-policy']).toMatch(/frame-ancestors 'none'$/);
+  expect(h['x-frame-options']).toBe('DENY');
+  expect(h['server']).toBeUndefined();
+  const api = await page.request.get('api/health');
+  expect(api.headers()['content-security-policy']).toContain("default-src 'none'");
+  const errors: string[] = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.goto('./#/practice/problem.two-sum');
+  await expect(page.getByText('Python is ready.')).toBeVisible({ timeout: 30_000 });
+  await page.getByRole('button', { name: 'Run examples' }).click();
+  await expect(page.getByText('two_sum([2,7,11,15], 9) → null')).toBeVisible();   // the starter code ran
+  expect(errors.filter((e) => /Content.Security.Policy|CSP/i.test(e))).toEqual([]);
+});
+
 test('a static copy of the app explains that the tutor and sync need the server', async ({ page }) => {
   await page.goto('http://localhost:4173/#/tutor');
   await expect(page.getByText('The tutor needs the Lab server')).toBeVisible();

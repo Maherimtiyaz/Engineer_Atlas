@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy import text
@@ -334,3 +335,44 @@ def test_project_review_needs_a_known_project_and_some_text(tutor):
     assert r.status_code == 422 and r.json()["detail"]["code"] == "needs_text"
     assert ask(c, mode="grade").status_code == 422   # not an allowed mode
     assert fake.calls == []
+
+
+def test_spend_alerts_fire_once_per_threshold(caplog):
+    from labserver.tutor.service import spend_alert
+
+    with caplog.at_level("WARNING", logger="labserver.tutor"):
+        assert spend_alert(4.0, 4.9, 10.0, "2026-12") is None
+        assert spend_alert(4.9, 5.1, 10.0, "2026-12") == 0.5
+        assert spend_alert(5.1, 8.5, 10.0, "2026-12") == 0.8
+        assert spend_alert(7.9, 10.2, 10.0, "2026-12") == 1.0   # crossing two at once logs the higher one
+    assert [r.getMessage() for r in caplog.records] == [
+        "COST ALERT: tutor spend for 2026-12 reached 50% of the $10.00 cap ($5.1000).",
+        "COST ALERT: tutor spend for 2026-12 reached 80% of the $10.00 cap ($8.5000).",
+        "COST ALERT: tutor spend for 2026-12 reached 100% of the $10.00 cap ($10.2000).",
+    ]
+
+
+def test_a_turn_that_crosses_half_the_cap_logs_a_cost_alert(tutor, engine, caplog):
+    c, fake = tutor
+    month = datetime.now(UTC).strftime("%Y-%m")
+    with engine.begin() as conn:   # just under half of the $10 cap
+        conn.execute(text("INSERT INTO monthly_spend (month, cost_usd, calls) VALUES (:m, 4.999, 1)"), {"m": month})
+    fake.steps = [{"text": "ok", "usage": (1000, 200)}]
+    with caplog.at_level("WARNING", logger="labserver.tutor"):
+        assert ask(c).status_code == 200
+        assert ask(c).status_code == 200   # still above 50%, below 80%: no second alert
+    alerts = [r.getMessage() for r in caplog.records if r.getMessage().startswith("COST ALERT")]
+    assert len(alerts) == 1 and alerts[0].startswith(f"COST ALERT: tutor spend for {month} reached 50% of the $10.00")
+
+
+def test_spend_command(engine, monkeypatch, capsys):
+    from labserver.__main__ import main
+    from tests.conftest import TEST_URL
+
+    with engine.begin() as conn:
+        conn.execute(text("INSERT INTO monthly_spend (month, cost_usd, calls) VALUES ('2026-12', 2.5, 40)"))
+    monkeypatch.setenv("LAB_DATABASE_URL", TEST_URL)
+    monkeypatch.setenv("LAB_TUTOR_PROVIDER", "none")
+    assert main(["spend"]) == 0
+    out = capsys.readouterr().out
+    assert "Monthly cap: $10.00" in out and "2026-12: $2.5000 (25%), 40 model calls" in out

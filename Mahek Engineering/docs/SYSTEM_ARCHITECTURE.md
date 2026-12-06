@@ -86,6 +86,8 @@ flowchart TB
   user; migrations run at start). Built and run in production mode locally; not deployed (D2 is open).
 
 ## 6. Security summary (full threat model in `CODE_EXECUTION_SECURITY.md` and `AI_TUTOR_DESIGN.md`)
+Planned controls. What was actually built, with test evidence and gaps, is in `SECURITY_REVIEW.md` (M9).
+
 | Threat | Control |
 |---|---|
 | Auth bypass / other user's data | Every table with learner data has `user_id`; every query is scoped by it (and Postgres Row Level Security if Supabase) |

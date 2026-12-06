@@ -64,6 +64,8 @@ cd "Mahek Engineering/server"
 uv run ruff check .
 uv run pytest -q          # uses LAB_TEST_DATABASE_URL (default …/lab_test); its tables are dropped and rebuilt
 ```
+The backup tests restore into a second empty database, `LAB_RESTORE_DATABASE_URL` (default `…/lab_restore`;
+create it once, e.g. `createdb -O lab lab_restore`), and need the PostgreSQL 16 client tools.
 Browser tests against the server: set `LAB_E2E_DATABASE_URL` (for example `…/lab_e2e`) and run
 `npx playwright test` in `app/`; Playwright then also starts the server with the fake tutor.
 None of these call the real model.
@@ -77,6 +79,17 @@ uv run labserver eval --out eval-results.json   # git-ignored
 It needs `ANTHROPIC_API_KEY` and a database. A question passes when the answer cites one of its expected
 IDs; an injection case passes when nothing is leaked. It exits 0 only when at least 80% of questions and
 every injection case pass. Run it only with the learner's approval of the spend.
+
+## Backups, spend and security (M9)
+```bash
+uv run labserver backup --out backups/lab-2026-12-06.dump        # dump + .manifest.json (hash, row counts)
+uv run labserver restore backups/lab-2026-12-06.dump --into postgresql+psycopg://…/new_empty_db
+uv run labserver spend                                           # tutor spend per month against the cap
+```
+`restore` refuses a damaged dump or a database that already has tables, and checks every table's row count
+after restoring. The server logs `COST ALERT` lines at 50, 80 and 100% of the monthly cap. Security headers,
+the request size limit and what each control is tested by: `docs/SECURITY_REVIEW.md`. What to do when
+something goes wrong: `docs/RUNBOOK.md`.
 
 ## GitHub sign-in setup
 1. GitHub → Settings → Developer settings → OAuth Apps → New OAuth App.

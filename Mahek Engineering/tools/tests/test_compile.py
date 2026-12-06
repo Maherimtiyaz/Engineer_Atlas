@@ -59,3 +59,11 @@ def test_real_content_is_valid(tmp_path: Path) -> None:
     """The curriculum in Mahek Engineering/content must always compile."""
     stats = compile_content(load_content(REPO_CONTENT), tmp_path / "out")
     assert stats["lessons"] >= 2
+
+
+def test_markdown_never_emits_raw_html_or_script_links():
+    from labcontent.compile import _md
+
+    out = _md.render("<img src=x onerror=alert(1)> [a](javascript:alert(1)) [b](data:text/html,x) [c](https://ok.example)")
+    assert "<img" not in out and 'href="javascript:' not in out and 'href="data:' not in out
+    assert '<a href="https://ok.example">c</a>' in out

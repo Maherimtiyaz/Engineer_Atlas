@@ -61,6 +61,8 @@ npm run dev         # open the printed http://localhost:5173 address
 `npm run dev` and `npm run build` first copy the pinned Pyodide runtime from `node_modules` into
 `app/public/pyodide/` (git-ignored), so Python runs in the browser with no CDN.
 
+Security review, dependency audit and the runbook (M9): `docs/SECURITY_REVIEW.md`, `docs/RUNBOOK.md`.
+
 Checks (the same ones the proposed CI runs):
 ```bash
 cd "Mahek Engineering/tools" && uv run ruff check . && uv run pytest -q

@@ -173,9 +173,20 @@ model; see M6).**
   project's rubric (`get_project` tool) and reviews the pasted text per criterion. The pasted text is wrapped
   as untrusted; the server never fetches the repository. Tested with the scripted model only.
 
-**M9: Security verification and deployment**, M
-- [ ] Threat model reviewed against the build; dependency audit clean; CSP and security headers verified;
-  backups and a tested restore; incident and cost-alert runbook.
+**M9: Security verification and deployment**, M. **Status 2026-12-06: verification done; deployment not done
+(D2 open, and it needs approval).**
+- [x] Threat model reviewed against the build: `docs/SECURITY_REVIEW.md`, every threat with its control and the
+  test that proves it, and the open items.
+- [x] Dependency audit clean: `npm audit` 0 (DOMPurify pinned to 3.5.0 through an override; it came in with
+  Monaco), `pip-audit` clean for the server and the content tool. Both added to the proposed CI.
+- [x] CSP and security headers verified: the server sends the built page's CSP as a header plus
+  `frame-ancestors 'none'`, a lockdown policy on the API, HSTS in production, COOP/CORP, `X-Frame-Options`,
+  `Permissions-Policy`, no `server` header; bodies over 8 MB are refused. Server and browser tests.
+- [x] Backups and a tested restore: `labserver backup` and `labserver restore` (hash check, empty target only,
+  row counts compared); round trip tested on every server test run.
+- [x] Incident and cost-alert runbook: `docs/RUNBOOK.md`. The server logs `COST ALERT` at 50, 80 and 100% of
+  the monthly cap; `labserver spend` shows spend per month.
+- [ ] Deployment: waits for D2 (host) and approval.
 
 ## 3. MVP
 M1 + M2 + M3 + M4 + M5a: static, $0/month. See `PRODUCT_REQUIREMENTS.md` §5.
