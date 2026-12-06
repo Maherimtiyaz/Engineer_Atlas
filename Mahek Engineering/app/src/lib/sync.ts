@@ -13,7 +13,7 @@ import { api } from './api';
 import type { LabDB } from './db';
 
 export type SyncKind = 'progress' | 'notes' | 'saved' | 'quizAttempts' | 'enrollments' | 'assessmentAttempts'
-  | 'videoProgress' | 'submissions' | 'revisions' | 'meta';
+  | 'videoProgress' | 'submissions' | 'revisions' | 'meta' | 'projectAttempts';
 
 type Row = Record<string, unknown>;
 interface KindDef { key: (r: Row) => string; autoId: boolean; include?: (r: Row) => boolean }
@@ -29,6 +29,7 @@ export const KINDS: Record<SyncKind, KindDef> = {
   submissions: { key: (r) => `${r.problemId}|${r.createdAt}`, autoId: true },
   revisions: { key: (r) => String(r.key), autoId: false },
   meta: { key: (r) => String(r.key), autoId: false, include: (r) => r.key === 'currentPath' },
+  projectAttempts: { key: (r) => String(r.projectId), autoId: false },
 };
 const KIND_NAMES = Object.keys(KINDS) as SyncKind[];
 

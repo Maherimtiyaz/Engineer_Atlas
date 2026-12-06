@@ -74,7 +74,8 @@ verified playlists in `RESOURCE_CATALOGUE.md` §3 plus original notes.
   `pattern` is a DSA topic, and every stage lists `topics`, so no separate skill list is authored.
 - **Evidence** (computed in the app, never stored): the latest lesson quiz score counts for the lesson's
   topics; the latest submission of a problem counts for its pattern (passed 1, partly 0.5, failed 0); the
-  latest diagnostic and stage-check scores count for the stage's topics. Projects join at M8. A skill's level is
+  latest diagnostic and stage-check scores count for the stage's topics; a completed project counts for each
+  rubric criterion's skill (§8). A skill's level is
   the mean of its evidence: **strong ≥ 80%, developing ≥ 60%, weak < 60%**; no evidence means "not tested",
   never weak.
 - **Stage gates.** A stage may name `gate: <assessment id>`. The gate is a `stage_gate` assessment with a
@@ -90,3 +91,17 @@ verified playlists in `RESOURCE_CATALOGUE.md` §3 plus original notes.
   test run, the same rule Practice uses.
 - **Stage completion:** every lesson in the stage complete (done, or skipped as known after a diagnostic) and
   the gate, if any, passed. Skipping lessons never passes a gate.
+
+## 8. Projects (as built at M8, 2026-12-06) [Rec]
+- **Briefs** live in `content/projects/<name>.yaml`: `id`, `title`, `category` (a topic of the projects
+  track), `capstone`, `level`, `est_hours`, `summary`, `skills` (topics), `prerequisites` (lesson IDs),
+  `resources` (catalogue IDs only), `brief` (Markdown), `milestones` (at least 3, each with `tasks` and
+  `done_when`), `rubric` (at least 4 criteria, each with a `skill` and text for exactly the levels Not yet,
+  Partly, Meets, Exceeds) and `stretch`. Every listed skill must be assessed by a criterion.
+- **Stages** can list projects as items (`{type: project, ref: <project id>}`). A stage is complete when its
+  lessons are complete, its projects are marked complete and its gate, if any, is passed. The Backend and AI
+  capstone stages are project stages.
+- **Evidence:** only a project marked complete counts. Each assessed criterion is one piece of evidence for its
+  skill: Not yet 0, Partly 0.5, Meets 0.8, Exceeds 1, so "Meets" on everything reads as strong.
+- **The learner builds in their own repository.** The Lab stores the link (https only), milestones, the
+  self-assessment and a reflection; it never fetches or runs the repository.

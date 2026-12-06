@@ -1,0 +1,95 @@
+id: project.python.expense-cli
+title: Expense tracker for the command line
+category: Python projects
+level: intermediate
+est_hours: 12
+summary: A packaged, tested command-line tool that records expenses and prints monthly reports.
+skills: [Python foundations, OOP, Type hints, Testing, Packaging]
+resources: [python-tutorial, yt-corey-python-oop, pep-484, pytest-docs]
+brief: |
+  Build `spend`, a command-line tool for tracking your own expenses. It stores data locally, so there is
+  no server and no account: just Python, the standard library and `pytest`.
+
+  ```text
+  $ spend add 12.50 food "lunch"
+  $ spend add 40 travel "train" --date 2026-12-01
+  $ spend report --month 2026-12
+  food      12.50
+  travel    40.00
+  total     52.50
+  ```
+
+  The point is not the feature list. It is code that is easy to change: clear classes, type hints that a
+  checker accepts, tests that would catch a regression, and a package someone else can install.
+
+  **Rules:** Python 3.11+, standard library only at runtime (`argparse`, `sqlite3` or `json`, `decimal`,
+  `datetime`). Money is never a `float`.
+milestones:
+  - id: m1
+    title: Model and storage
+    tasks:
+      - "An `Expense` dataclass (amount as `Decimal`, category, note, date) and a `Ledger` class that adds, lists and deletes expenses."
+      - "Save and load the ledger with `sqlite3` (or a JSON file) behind one small storage class, so it can be swapped."
+    done_when: Expenses survive a restart, and the storage class is the only code that touches the file.
+  - id: m2
+    title: Command-line interface
+    tasks:
+      - "`spend add`, `spend list`, `spend delete` and `spend report --month YYYY-MM` with `argparse` subcommands."
+      - "Clear errors for bad input (a negative amount, an unknown date format) and a non-zero exit code."
+    done_when: Every command works from a terminal and bad input never prints a traceback.
+  - id: m3
+    title: Tests and types
+    tasks:
+      - "`pytest` tests for the ledger, the report totals and the CLI (call `main(argv)` directly), using a temporary database."
+      - "Type hints on every public function; `mypy --strict` (or `pyright`) passes."
+    done_when: "`pytest` and the type checker both pass, and deleting any one line of the totals logic fails a test."
+  - id: m4
+    title: Package it
+    tasks:
+      - "A `pyproject.toml` with a `spend` console-script entry point; `pip install .` in a fresh virtual environment works."
+      - "A README with install steps, examples and how to run the tests."
+    done_when: Someone else can install and run it from your repository by following only the README.
+rubric:
+  - id: r1
+    criterion: Correctness of money and dates
+    skill: Python foundations
+    levels:
+      Not yet: Uses float for money or crashes on common input.
+      Partly: Totals are right for the happy path; edge cases (month boundaries, rounding) are wrong or untested.
+      Meets: Decimal throughout, correct month boundaries, and clear errors for bad input.
+      Exceeds: Also handles currency formatting and time zones deliberately, with the choices written down.
+  - id: r2
+    criterion: Design of the classes
+    skill: OOP
+    levels:
+      Not yet: One long script; storage, logic and printing are mixed.
+      Partly: Classes exist, but the CLI or the report reaches into storage details.
+      Meets: Model, ledger, storage and CLI are separate; storage can be replaced without touching the rest.
+      Exceeds: Small, well-named interfaces; a second storage backend was added to prove it.
+  - id: r3
+    criterion: Type hints
+    skill: Type hints
+    levels:
+      Not yet: Few or no hints.
+      Partly: Hints on most functions, but the checker reports errors or is not run.
+      Meets: The strict type check passes with no ignores.
+      Exceeds: Uses precise types (Protocol, TypedDict or NewType) where they prevent real mistakes.
+  - id: r4
+    criterion: Tests
+    skill: Testing
+    levels:
+      Not yet: No tests, or tests that only print.
+      Partly: Tests cover the happy path only.
+      Meets: Ledger, report and CLI are tested, including bad input, with an isolated temporary database.
+      Exceeds: Parametrised edge cases and a test that pins a bug you found while building.
+  - id: r5
+    criterion: Packaging and README
+    skill: Packaging
+    levels:
+      Not yet: No pyproject.toml; runs only as `python script.py`.
+      Partly: Installs, but the entry point or README steps do not work in a clean environment.
+      Meets: "`pip install .` gives a working `spend` command; the README is enough to install and test."
+      Exceeds: Versioned release notes and a lock or constraints file for the development tools.
+stretch:
+  - "Export a month to CSV and import a bank CSV with a mapping file."
+  - "Budgets per category with a warning when a month goes over."

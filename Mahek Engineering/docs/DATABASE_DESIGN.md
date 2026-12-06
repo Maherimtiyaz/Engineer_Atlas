@@ -135,3 +135,11 @@ cannot drift from the records it summarises and needs no sync rule of its own. S
 `assessmentAttempts` (one stage result, verdict `passed` or `not_yet`) and sync like diagnostics. A diagnostic's
 Known/Gap/New verdicts are read only from that diagnostic's own attempts, so a later stage check cannot replace
 them.
+
+## 8. M8 (2026-12-06): project attempts
+A new browser table `projectAttempts` (Dexie schema version 6), one row per project, keyed by `projectId`:
+`status` (`in_progress` | `complete`), `repoUrl` (https only), `milestones` (id → ticked), `scores` (criterion
+id → level), `reflection`, `startedAt`, `completedAt` (set on completion, cleared on reopening), `updatedAt`,
+`version`. It syncs as the record kind `projectAttempts` in the generic records table (§6), so the server needs
+no migration. Export files are version 5 and include it; on import the newer `updatedAt` wins. Skill evidence
+from projects is computed like the rest (§7), never stored.

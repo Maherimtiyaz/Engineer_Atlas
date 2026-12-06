@@ -38,7 +38,7 @@ def tokens(text: str) -> list[str]:
 @dataclass
 class Doc:
     id: str
-    kind: str  # lesson | resource | problem | path
+    kind: str  # lesson | resource | problem | path | project
     title: str
     href: str
 
@@ -65,6 +65,7 @@ class ContentIndex:
         self.chunks: list[Chunk] = []
         self.lessons: dict[str, dict] = {}
         self.problems: dict[str, dict] = {}
+        self.projects: dict[str, dict] = {}
         self.resources = {r["id"]: r for r in self.catalog.get("resources", [])}
         self._build()
 
@@ -97,6 +98,17 @@ class ContentIndex:
             self.problems[problem["id"]] = problem
             self.docs[problem["id"]] = Doc(problem["id"], "problem", problem["title"], f"#/practice/{problem['id']}")
             self._add(problem["id"], problem["title"], f"{problem.get('pattern', '')}\n{problem.get('statement', '')}")
+        for meta in self.catalog.get("projects", []):
+            path = self.dir / "projects" / f"{meta['id']}.json"
+            if not path.exists():
+                continue
+            project = json.loads(path.read_text(encoding="utf-8"))
+            self.projects[project["id"]] = project
+            self.docs[project["id"]] = Doc(project["id"], "project", project["title"], f"#/projects/{project['id']}")
+            skills = ", ".join(project.get("skills") or [])
+            summary = project.get("summary", "")
+            self._add(project["id"], project["title"], f"{project.get('category', '')}; {skills}\n{summary}")
+            self._add(project["id"], f"{project['title']}: brief", strip_html(project.get("brief_html", "")))
         for r in self.resources.values():
             self.docs[r["id"]] = Doc(r["id"], "resource", r["title"], r["url"])
             self._add(r["id"], r["title"], " ".join(str(r.get(k) or "") for k in
@@ -158,6 +170,22 @@ class ContentIndex:
             "kind": p.get("kind"), "function": p.get("function"), "statement": p.get("statement"),
             "starter": p.get("starter"), "complexity": p.get("complexity"), "authored_hints": p.get("hints") or [],
             "visible_tests": p.get("visible_tests") or [],
+        }
+
+    def project_view(self, project_id: str) -> dict | None:
+        """The brief, milestones and rubric, as the learner sees them on the project page."""
+        p = self.projects.get(project_id)
+        if p is None:
+            return None
+        return {
+            "id": p["id"], "title": p["title"], "category": p.get("category"), "level": p.get("level"),
+            "skills": p.get("skills") or [], "summary": p.get("summary"),
+            "brief": strip_html(p.get("brief_html", ""))[:8000],
+            "milestones": [{"id": m["id"], "title": m.get("title"), "tasks": m.get("tasks") or [],
+                            "done_when": m.get("done_when")} for m in p.get("milestones") or []],
+            "rubric": [{"id": r["id"], "criterion": r.get("criterion"), "skill": r.get("skill"),
+                        "levels": r.get("levels") or {}} for r in p.get("rubric") or []],
+            "stretch": p.get("stretch") or [],
         }
 
     def title(self, doc_id: str) -> str | None:

@@ -17,7 +17,7 @@ Claude Code]. Writing content (lessons, quizzes, problems) is the biggest cost a
 | Search | Topic titles only | **Needs improvement** | M1 |
 | Quizzes, coding problems, editor, Pyodide | None | **Implemented** (M4, M5a) | M4–M5 |
 | AI tutor | None | **Implemented, not deployed** (M6) | M6 |
-| Projects workflow, skill evidence | Project ideas only | Skill evidence **implemented** (M7); projects **not implemented** (M8) | M7–M8 |
+| Projects workflow, skill evidence | Project ideas only | **Implemented** (M7 skill evidence, M8 projects) | M7–M8 |
 | Accounts, sync | None | **Implemented, not deployed** (M6; GitHub sign-in, one account) | M6 |
 | Server execution | None | **Not implemented**; optional (D6) | M5b |
 
@@ -143,7 +143,7 @@ eval run pending.** Code in `server/` (see `server/README.md`).
   the tool list or the system framing; content is wrapped as untrusted data; answers that contain the system
   prompt or its canary are withheld; tools the model invents do nothing. Hidden tests never reach the model.
 
-**M7: Progress and skill assessment**, M. **Status 2026-12-05: done (projects as a source arrive with M8).**
+**M7: Progress and skill assessment**, M. **Status 2026-12-05: done; projects became an evidence source with M8.**
 - [x] Skill evidence comes from quizzes, problems and projects; the My Progress page shows weak skills and
   due revision. Skills are the topics in `content/tracks.yaml`; evidence is computed from lesson quizzes,
   problem submissions, diagnostics and stage checks (`app/src/lib/skills.ts`). **Projects:** the evidence
@@ -156,9 +156,22 @@ eval run pending.** Code in `server/` (see `server/README.md`).
   checks for the DSA stages. Browser tests cover a failed then passed check, a shared check counting on both
   paths, a problem check, weak skills on My Progress, and axe in light and night modes.
 
-**M8: Projects and capstones**, M (+ content)
-- [ ] At least 8 project briefs (one per category in §4 of the brief) with milestones and rubrics;
-  self-assessment; repo link; optional tutor review.
+**M8: Projects and capstones**, M (+ content). **Status 2026-12-06: done (tutor review not yet tried on the real
+model; see M6).**
+- [x] At least 8 project briefs (one per category in §4 of the brief) with milestones and rubrics:
+  `content/projects/*.yaml`, one per projects-track category (Python, Backend, AI applications, machine learning,
+  RAG, agents, production engineering, security-focused AI), two of them capstones. Each has a brief, at least 3 milestones with "done when" checks, at
+  least 4 rubric criteria with four levels (Not yet, Partly, Meets, Exceeds), stretch goals, and only resources
+  already in the catalogue. The validator checks all of this and that every listed skill is assessed by a
+  criterion.
+- [x] Self-assessment; repo link. The project page (`#/projects/<id>`) records milestones, a level per
+  criterion, an https-only repository link and a reflection in the browser (`projectAttempts`, synced). A
+  project can be marked complete only with every milestone ticked, every criterion assessed and a link. A
+  completed project's self-assessment counts as skill evidence; reopening it takes it out. The Backend and AI
+  capstone stages are now project stages and complete with their project.
+- [x] Optional tutor review: with the server, the learner pastes a README or design notes; the tutor reads the
+  project's rubric (`get_project` tool) and reviews the pasted text per criterion. The pasted text is wrapped
+  as untrusted; the server never fetches the repository. Tested with the scripted model only.
 
 **M9: Security verification and deployment**, M
 - [ ] Threat model reviewed against the build; dependency audit clean; CSP and security headers verified;

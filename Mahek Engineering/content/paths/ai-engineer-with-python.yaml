@@ -34,5 +34,6 @@ stages:
   - id: stage.aie.capstone
     title: Capstone AI application
     topics: [AI applications, RAG projects, Agent projects]
-    planned: true
     capstone: true
+    items:
+      - {type: project, ref: project.rag.ask-my-notes}

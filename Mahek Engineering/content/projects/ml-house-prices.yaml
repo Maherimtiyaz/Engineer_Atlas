@@ -1,0 +1,87 @@
+id: project.ml.house-prices
+title: Predicting house prices from a public dataset
+category: Machine learning projects
+level: intermediate
+est_hours: 15
+summary: An end-to-end regression project with honest evaluation, written up like a short report.
+skills: [Exploratory data analysis, Data preprocessing, Feature engineering, Supervised learning, Model evaluation]
+resources: [pandas-getting-started, sklearn-getting-started, google-mlcc, yt-campusx-100-days-ml]
+brief: |
+  Predict median house values with scikit-learn's California housing dataset
+  (`sklearn.datasets.fetch_california_housing`, about 20,000 districts and 8 features). Start from a
+  baseline anyone could beat, then improve on it step by step, and prove each step helped on data the model
+  has never seen.
+
+  The deliverable is a repository with a notebook or script and a README that reads like a short report:
+  what you tried, what worked, what did not, and how far to trust the final number.
+
+  **Rules:** pandas, NumPy, scikit-learn and matplotlib. Split off a test set first and do not look at it
+  until the very end. Every preprocessing step lives in a scikit-learn `Pipeline`.
+milestones:
+  - id: m1
+    title: Explore before modelling
+    tasks:
+      - "Load the data, set aside a test set (20%), and explore only the training part: distributions, missing values, outliers and correlations."
+      - "Write down three findings and what each means for modelling (for example, a capped target)."
+    done_when: The README lists findings with one plot each, and the test set has not been used.
+  - id: m2
+    title: Baseline and a first model
+    tasks:
+      - "A baseline that predicts the training median; report its error."
+      - "Linear regression inside a Pipeline with scaling; compare with the baseline using cross-validation."
+    done_when: Both numbers are reported with the same metric (RMSE or MAE) from cross-validation on the training set.
+  - id: m3
+    title: Features and better models
+    tasks:
+      - "Add at least two engineered features (for example rooms per household) and show whether each helps."
+      - "Try a tree ensemble (random forest or gradient boosting) and tune a few hyperparameters with cross-validation."
+    done_when: A table compares every model and feature set on the same cross-validation folds.
+  - id: m4
+    title: Final evaluation and report
+    tasks:
+      - "Fit the chosen pipeline once on all training data and evaluate once on the test set."
+      - "Look at the worst errors and the feature importances; write the limits of the model in plain words."
+    done_when: The README gives one test-set number, an error analysis, and where the model should not be used.
+rubric:
+  - id: r1
+    criterion: Exploration
+    skill: Exploratory data analysis
+    levels:
+      Not yet: Jumps straight to a model.
+      Partly: Plots exist, but no findings are drawn from them.
+      Meets: Clear findings, each linked to a modelling decision.
+      Exceeds: Spots and handles the capped target and geographic effects deliberately.
+  - id: r2
+    criterion: Preprocessing without leakage
+    skill: Data preprocessing
+    levels:
+      Not yet: Scales or imputes using all data, including the test set.
+      Partly: Split first, but preprocessing is done outside a Pipeline.
+      Meets: Everything in a Pipeline; the test set is touched once at the end.
+      Exceeds: Uses ColumnTransformer and explains each step's effect.
+  - id: r3
+    criterion: Feature engineering
+    skill: Feature engineering
+    levels:
+      Not yet: No new features.
+      Partly: Features added, but their effect is not measured.
+      Meets: At least two features, each kept or dropped based on cross-validation.
+      Exceeds: A feature from domain reasoning (for example distance to a city) with a measured effect.
+  - id: r4
+    criterion: Models and tuning
+    skill: Supervised learning
+    levels:
+      Not yet: One model with default settings.
+      Partly: Several models, compared on different splits or metrics.
+      Meets: Baseline, linear and ensemble models on the same folds, with reasonable tuning.
+      Exceeds: Explains bias and variance in the results, using learning curves.
+  - id: r5
+    criterion: Honest evaluation
+    skill: Model evaluation
+    levels:
+      Not yet: Reports training error or picks the model on the test set.
+      Partly: Uses a test set, but the report claims more than the numbers show.
+      Meets: One test-set evaluation, error analysis and stated limits.
+      Exceeds: Confidence intervals or repeated cross-validation to show how stable the score is.
+stretch:
+  - "Serve the final pipeline with FastAPI and validate the input with Pydantic."

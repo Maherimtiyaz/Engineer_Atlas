@@ -21,9 +21,10 @@ class HistoryItem(BaseModel):
 
 class AskBody(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
-    mode: str = Field(default="chat", pattern="^(chat|hint|solution)$")
+    mode: str = Field(default="chat", pattern="^(chat|hint|solution|review)$")
     lesson_id: str | None = Field(default=None, max_length=200)
     problem_id: str | None = Field(default=None, max_length=200)
+    project_id: str | None = Field(default=None, max_length=200)
     code: str | None = Field(default=None, max_length=20_000)
     error: str | None = Field(default=None, max_length=4000)
     test_results: str | None = Field(default=None, max_length=4000)

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Card, ErrorBox, Loading, PageHeader, Pill } from '../components/ui';
-import { lessonById, stageLessonIds } from '../lib/catalog';
+import { lessonById, stageLessonIds, stageProjectIds } from '../lib/catalog';
 import { db, latestAttempt, skipLessons } from '../lib/db';
 import type { Verdict } from '../lib/diagnostic';
 import { STAGE_STATE_LABEL, gateStatus, latestByAssessment, solvedProblemIds, stageState, type GateStatus } from '../lib/gates';
@@ -88,11 +88,14 @@ function GateLine({ pathId, stage, gate }: { pathId: string; stage: Stage; gate:
   );
 }
 
-function StageBlock({ catalog, pathId, stage, completed, done, verdict, gate }: {
+function StageBlock({ catalog, pathId, stage, completed, done, verdict, gate, projects }: {
   catalog: Catalog; pathId: string; stage: Stage; completed: Set<string>; done: Set<string>; verdict?: Verdict; gate: GateStatus | null;
+  projects: ReadonlyMap<string, 'in_progress' | 'complete'>;
 }) {
   const ids = stageLessonIds(catalog, stage);
-  const state = stageState(catalog, stage, completed, gate);
+  const projectIds = stageProjectIds(stage);
+  const completedProjects = new Set(projectIds.filter((pid) => projects.get(pid) === 'complete'));
+  const state = stageState(catalog, stage, completed, gate, completedProjects);
   return (
     <Card>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -103,7 +106,23 @@ function StageBlock({ catalog, pathId, stage, completed, done, verdict, gate }: 
         </div>
       </div>
       {stage.topics && stage.topics.length > 0 && <p className="text-sm text-muted">{stage.topics.join(' · ')}</p>}
-      {ids.length === 0 ? (
+      {projectIds.length > 0 && (
+        <ul className="mt-2 space-y-1">
+          {projectIds.map((pid) => {
+            const pr = catalog.projects?.find((x) => x.id === pid);
+            const st = projects.get(pid);
+            const label = st === 'complete' ? 'complete' : st === 'in_progress' ? 'in progress' : 'not started';
+            return (
+              <li key={pid}>
+                <span aria-hidden>{st === 'complete' ? '✓ ' : '○ '}</span>
+                Project: <Link to={`/projects/${pid}`}>{pr?.title ?? pid}</Link>
+                <span className="text-sm text-muted"> · {label}</span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {ids.length === 0 && projectIds.length > 0 ? null : ids.length === 0 ? (
         <p className="mt-2 text-sm text-muted">{gate ? 'Lessons for this stage are planned; its problems are ready in Practice.' : 'Lessons for this stage are planned.'}</p>
       ) : (
         <ol className="mt-2 space-y-1">
@@ -146,8 +165,11 @@ export function PathDetail() {
   const latest = latestByAssessment(records.value.assessmentAttempts);
   const solved = solvedProblemIds(records.value.submissions);
   const gates = new Map(path.stages.map((s) => [s.id, gateStatus(c, s, latest, solved)]));
-  const tracked = path.stages.filter((s) => stageState(c, s, completed, gates.get(s.id) ?? null) !== 'planned');
-  const stagesDone = tracked.filter((s) => stageState(c, s, completed, gates.get(s.id) ?? null) === 'complete').length;
+  const projects = new Map((records.value.projectAttempts ?? []).map((a) => [a.projectId, a.status]));
+  const doneProjects = new Set([...projects].filter(([, st]) => st === 'complete').map(([pid]) => pid));
+  const stateOf = (s: Stage) => stageState(c, s, completed, gates.get(s.id) ?? null, doneProjects);
+  const tracked = path.stages.filter((s) => stateOf(s) !== 'planned');
+  const stagesDone = tracked.filter((s) => stateOf(s) === 'complete').length;
   const results = attempt.status === 'ready' ? attempt.value?.stageResults ?? [] : [];
   const verdictOf = (sid: string) => results.find((r) => r.stageId === sid)?.verdict as Verdict | undefined;
   const knownLessons = path.stages.filter((s) => verdictOf(s.id) === 'known').flatMap((s) => stageLessonIds(c, s))
@@ -193,7 +215,7 @@ export function PathDetail() {
       </div>
       {msg && <p role="status" className="mb-4">{msg}</p>}
       <div className="space-y-3">
-        {path.stages.map((s) => <StageBlock key={s.id} catalog={c} pathId={path.id} stage={s} completed={completed} done={done} verdict={verdictOf(s.id)} gate={gates.get(s.id) ?? null} />)}
+        {path.stages.map((s) => <StageBlock key={s.id} catalog={c} pathId={path.id} stage={s} completed={completed} done={done} verdict={verdictOf(s.id)} gate={gates.get(s.id) ?? null} projects={projects} />)}
       </div>
     </>
   );

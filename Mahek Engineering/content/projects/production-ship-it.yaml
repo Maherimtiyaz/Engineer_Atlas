@@ -1,0 +1,92 @@
+id: project.production.ship-it
+title: "Ship it: container, CI, logs and metrics for a service you built"
+category: Production engineering projects
+level: advanced
+est_hours: 20
+summary: Take one of your earlier projects to production quality, with a container, a pipeline, structured logs, metrics and a runbook.
+skills: [Docker, CI/CD, GitHub Actions, Logging, Monitoring, Deployment]
+resources: [docker-learn, github-actions-docs, prometheus-overview, missing-semester, yt-chai-devops]
+brief: |
+  Pick a service you have already built (the bookmarks API or the RAG service are good choices) and make
+  it something you could hand to someone else to run. Nothing new for users: everything here is about
+  building, shipping, observing and recovering.
+
+  **Rules:** the image runs as a non-root user and contains no secrets. CI runs on every push and must pass
+  before anything is deployed. Deployment can be to any free tier or to a local machine with Docker; the
+  point is a repeatable process, written down.
+milestones:
+  - id: m1
+    title: A production image
+    tasks:
+      - "A multi-stage Dockerfile: dependencies cached in their own layer, a slim final image, a non-root user and a health check."
+      - "Configuration only through environment variables; a `.dockerignore` that keeps secrets and caches out."
+    done_when: The image builds from a clean checkout, runs as non-root, and `docker history` shows no secrets.
+  - id: m2
+    title: Continuous integration
+    tasks:
+      - "A GitHub Actions workflow that lints, type-checks, runs the tests (with a database service if needed) and builds the image."
+      - "Pinned action versions, minimal permissions, and dependency caching."
+    done_when: Every push runs the workflow, and a deliberately broken test makes it fail.
+  - id: m3
+    title: Logs and metrics
+    tasks:
+      - "Structured JSON logs with a request ID on every line; no secrets or personal data in logs."
+      - "A `/metrics` endpoint with request counts, latency and errors in Prometheus format."
+    done_when: You can find all log lines for one request, and Prometheus (or `curl`) reads your metrics.
+  - id: m4
+    title: Deploy and recover
+    tasks:
+      - "Deploy the image with a written, repeatable process (a script or a workflow); database migrations run as a separate step."
+      - "A runbook: how to deploy, roll back, read the logs, and what to do when the health check fails."
+    done_when: You deployed twice, rolled back once, and the runbook matches what you did.
+rubric:
+  - id: r1
+    criterion: Container image
+    skill: Docker
+    levels:
+      Not yet: Runs as root, includes secrets or the whole build toolchain.
+      Partly: Works, but large, slow to rebuild, or without a health check.
+      Meets: Multi-stage, non-root, cached dependency layer, health check, no secrets.
+      Exceeds: Image size and build time measured before and after your changes.
+  - id: r2
+    criterion: Pipeline design
+    skill: CI/CD
+    levels:
+      Not yet: No pipeline.
+      Partly: Runs tests, but failures do not block deployment.
+      Meets: Lint, types, tests and build on every push; deployment only after they pass.
+      Exceeds: Separate environments or a manual approval step for production.
+  - id: r3
+    criterion: GitHub Actions hygiene
+    skill: GitHub Actions
+    levels:
+      Not yet: Unpinned actions and write permissions everywhere.
+      Partly: Some pinning or permissions, inconsistently.
+      Meets: Pinned versions, least-privilege permissions, caching, secrets only through the secrets store.
+      Exceeds: Reusable workflow or matrix builds, with the reason written down.
+  - id: r4
+    criterion: Logging
+    skill: Logging
+    levels:
+      Not yet: print statements.
+      Partly: A logging library, but unstructured or leaking sensitive data.
+      Meets: Structured logs with request IDs and levels; sensitive data kept out.
+      Exceeds: Log sampling or retention decided and documented.
+  - id: r5
+    criterion: Metrics
+    skill: Monitoring
+    levels:
+      Not yet: No metrics.
+      Partly: A metrics endpoint with counts only.
+      Meets: Request count, latency histogram and error rate, scraped by Prometheus or checked with curl.
+      Exceeds: An alert rule for error rate, tested by causing errors.
+  - id: r6
+    criterion: Deployment and runbook
+    skill: Deployment
+    levels:
+      Not yet: Deployed by hand, steps not written.
+      Partly: A script exists, but no rollback or runbook.
+      Meets: Repeatable deploy, separate migration step, tested rollback and a runbook.
+      Exceeds: Zero-downtime deploy, demonstrated.
+stretch:
+  - "Add a Grafana dashboard for the three key metrics."

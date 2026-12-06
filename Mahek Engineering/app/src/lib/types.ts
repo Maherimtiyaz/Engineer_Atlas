@@ -32,7 +32,7 @@ export interface Playlist { resource: string; playlist_id: string; fetched: stri
 export interface Chapter { id: string; title: string; lessons: string[] }
 export interface Course { id: string; title: string; track: string; level?: string; summary: string; chapters: Chapter[] }
 
-export interface StageItem { type: 'lesson' | 'course' | 'chapter'; ref: string }
+export interface StageItem { type: 'lesson' | 'course' | 'chapter' | 'project'; ref: string }
 export interface Stage {
   id: string; title: string; topics?: string[]; planned?: boolean; capstone?: boolean; items?: StageItem[];
   /** M7: the stage_gate assessment that must be passed for the stage to be complete. */
@@ -64,6 +64,22 @@ export interface Catalog {
   assessments: AssessmentSummary[];
   problems: ProblemSummary[];
   sheets: Sheet[];
+  /** M8. Older compiled content has none. */
+  projects?: ProjectSummary[];
+}
+
+// ---- Projects (M8) -------------------------------------------------------------------------------------
+export type RubricLevel = 'Not yet' | 'Partly' | 'Meets' | 'Exceeds';
+export interface RubricCriterionSummary { id: string; criterion: string; skill: string }
+export interface ProjectSummary {
+  id: string; title: string; category: string; capstone: boolean; level: string; est_hours: number; summary: string;
+  skills: string[]; milestones: string[]; rubric: RubricCriterionSummary[];
+}
+export interface Milestone { id: string; title: string; tasks: string[]; done_when: string; title_html: string; tasks_html: string[]; done_when_html: string }
+export interface RubricCriterion extends RubricCriterionSummary { levels: Record<RubricLevel, string>; levels_html: Record<RubricLevel, string> }
+export interface Project extends Omit<ProjectSummary, 'milestones' | 'rubric'> {
+  brief_html: string; summary_html: string; resources?: string[]; prerequisites?: string[];
+  milestones: Milestone[]; rubric: RubricCriterion[]; stretch_html: string[];
 }
 
 export type Difficulty = 'easy' | 'medium' | 'hard';
@@ -144,4 +160,4 @@ export interface Lesson extends Omit<LessonSummary, 'course' | 'chapter'> {
   completion_html?: string;
 }
 
-export interface SearchDoc { id: string; kind: 'lesson' | 'resource' | 'topic' | 'path'; title: string; text: string; href: string }
+export interface SearchDoc { id: string; kind: 'lesson' | 'resource' | 'topic' | 'path' | 'problem' | 'project'; title: string; text: string; href: string }

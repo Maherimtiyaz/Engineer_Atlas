@@ -1,4 +1,4 @@
-import type { Assessment, Catalog, Lesson, LessonSummary, Playlist, Problem, SearchDoc, Stage } from './types';
+import type { Assessment, Catalog, Lesson, LessonSummary, Playlist, Problem, Project, SearchDoc, Stage } from './types';
 
 const SUPPORTED_SCHEMA = 1;
 let catalogPromise: Promise<Catalog> | null = null;
@@ -44,6 +44,16 @@ export async function loadPlaylist(resourceId: string): Promise<Playlist | null>
 export function loadProblem(id: string): Promise<Problem> {
   if (!/^[\w.-]+$/.test(id)) return Promise.reject(new Error('Invalid problem id'));
   return getJson<Problem>(`data/problems/${id}.json`);
+}
+
+export function loadProject(id: string): Promise<Project> {
+  if (!/^[\w.-]+$/.test(id)) return Promise.reject(new Error('Invalid project id'));
+  return getJson<Project>(`data/projects/${id}.json`);
+}
+
+/** Project items of a stage (M8 capstones), in order. */
+export function stageProjectIds(stage: Stage): string[] {
+  return (stage.items ?? []).filter((i) => i.type === 'project').map((i) => i.ref);
 }
 
 export function loadSearchDocs(): Promise<SearchDoc[]> {

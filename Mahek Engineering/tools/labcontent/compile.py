@@ -100,6 +100,12 @@ def build_catalog(c: Content) -> dict[str, Any]:
             "questions": len(a.get("questions") or []), "coding": len(a.get("coding") or []),
             **({"pass_rule": a["pass_rule"]} if a.get("pass_rule") else {}),
         } for a in c.assessments],
+        "projects": [{
+            "id": p["id"], "title": p["title"], "category": p["category"], "capstone": bool(p.get("capstone")),
+            "level": p.get("level", ""), "est_hours": p.get("est_hours"), "summary": p["summary"],
+            "skills": p["skills"], "milestones": [m["id"] for m in p["milestones"]],
+            "rubric": [{"id": r["id"], "criterion": r["criterion"], "skill": r["skill"]} for r in p["rubric"]],
+        } for p in c.projects],
     })
 
 
@@ -178,10 +184,30 @@ def build_search(c: Content) -> list[dict[str, str]]:
     for pr in c.problems:
         docs.append({"id": pr["id"], "kind": "problem", "title": pr["title"],
                      "text": f"{pr.get('pattern', '')} {pr.get('statement', '')}", "href": f"#/practice/{pr['id']}"})
+    for pj in c.projects:
+        docs.append({"id": pj["id"], "kind": "project", "title": pj["title"],
+                     "text": " ".join([pj.get("category", ""), pj.get("summary", ""),
+                                       " ".join(pj.get("skills") or [])]),
+                     "href": f"#/projects/{pj['id']}"})
     for p in c.paths:
         docs.append({"id": p["id"], "kind": "path", "title": p["title"], "text": p.get("summary", ""),
                      "href": f"#/paths/{p['id']}"})
     return docs
+
+
+def build_project(p: dict[str, Any]) -> dict[str, Any]:
+    """The full project page: brief as Markdown, short fields as inline Markdown (raw HTML stays escaped)."""
+    out = _clean(p)
+    out["brief_html"] = _md_to_html(p.get("brief"))
+    out["summary_html"] = _inline(p.get("summary"))
+    for m in out["milestones"]:
+        m["title_html"] = _inline(m.get("title"))
+        m["tasks_html"] = [_inline(t) for t in m.get("tasks") or []]
+        m["done_when_html"] = _inline(m.get("done_when"))
+    for r in out["rubric"]:
+        r["levels_html"] = {k: _inline(v) for k, v in (r.get("levels") or {}).items()}
+    out["stretch_html"] = [_inline(s) for s in p.get("stretch") or []]
+    return out
 
 
 def compile_content(c: Content, out: Path | str) -> dict[str, int]:
@@ -193,6 +219,7 @@ def compile_content(c: Content, out: Path | str) -> dict[str, int]:
     (out / "assessments").mkdir()
     (out / "playlists").mkdir()
     (out / "problems").mkdir()
+    (out / "projects").mkdir()
 
     def write(path: Path, data: Any) -> None:
         path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -204,6 +231,8 @@ def compile_content(c: Content, out: Path | str) -> dict[str, int]:
         write(out / "assessments" / f"{a['id']}.json", build_assessment(a))
     for p in c.problems:
         write(out / "problems" / f"{p['id']}.json", build_problem(p))
+    for p in c.projects:
+        write(out / "projects" / f"{p['id']}.json", build_project(p))
     # The same helper code the downloadable test files use, for the in-browser runner.
     (out / "harness.py").write_text(HELPER_SOURCE, encoding="utf-8")
     for rid, pl in c.playlists.items():
@@ -211,5 +240,5 @@ def compile_content(c: Content, out: Path | str) -> dict[str, int]:
     search = build_search(c)
     write(out / "search.json", search)
     return {"lessons": len(c.lessons), "resources": len(c.resources), "paths": len(c.paths),
-            "assessments": len(c.assessments), "problems": len(c.problems),
+            "assessments": len(c.assessments), "problems": len(c.problems), "projects": len(c.projects),
             "search_docs": len(search)}

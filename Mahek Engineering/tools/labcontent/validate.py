@@ -12,7 +12,7 @@ FREE_STATUS = {"free", "free_account", "free_audit", "freemium", "paid"}
 LANGUAGES = {"en", "hi"}
 RESOURCE_TYPES = {"playlist", "video", "doc", "course", "book", "lab", "repo"}
 LESSON_TYPES = {"video", "text", "note", "exercise"}
-STAGE_ITEM_TYPES = {"lesson", "course", "chapter"}
+STAGE_ITEM_TYPES = {"lesson", "course", "chapter", "project"}
 ASSESSMENT_KINDS = {"diagnostic", "stage_gate", "mock"}
 # M2 acceptance: every diagnostic has at least this many questions and coding tasks.
 DIAGNOSTIC_MIN_QUESTIONS = 12
@@ -22,6 +22,11 @@ DIFFICULTIES = {"easy", "medium", "hard"}
 # M7 stage gates: a gate with questions needs at least this many, so one lucky guess cannot pass it.
 GATE_MIN_QUESTIONS = 5
 PASS_RULE_KEYS = {"min_score", "min_problems_solved"}
+# M8 projects: every rubric criterion has exactly these four levels, in this order.
+RUBRIC_LEVELS = ("Not yet", "Partly", "Meets", "Exceeds")
+PROJECT_MIN_MILESTONES = 3
+PROJECT_MIN_CRITERIA = 4
+PROJECT_REQUIRED = ("id", "title", "category", "summary", "brief", "skills", "milestones", "rubric")
 
 
 def _question_errors(where: str, q: dict[str, Any]) -> list[str]:
@@ -77,6 +82,58 @@ def _gate_errors(aid: str, a: dict[str, Any], stages: list[dict[str, Any]], c: C
                 if have < n:
                     errs.append(f"{where}: stage '{st.get('id')}' has {have} problems for its topics, fewer than "
                                 f"min_problems_solved ({n})")
+    return errs
+
+
+def _project_errors(pr: dict[str, Any], categories: set[str], topics: set[str], resources: set[str],
+                    lessons: set[str]) -> list[str]:
+    """A project (M8): a brief, milestones and a four-level rubric whose criteria each evidence one skill."""
+    pid = pr.get("id", pr.get("_file", "?"))
+    where = f"project '{pid}'"
+    errs = [f"{where}: missing '{k}'" for k in PROJECT_REQUIRED if not pr.get(k)]
+    if errs:
+        return errs
+    if pr["category"] not in categories:
+        errs.append(f"{where}: category '{pr['category']}' is not a topic of the projects track")
+    skills = pr.get("skills") or []
+    for sk in skills:
+        if sk not in topics:
+            errs.append(f"{where}: skill '{sk}' is not a known topic")
+    for r in pr.get("resources") or []:
+        if r not in resources:
+            errs.append(f"{where}: unknown resource '{r}'")
+    for le in pr.get("prerequisites") or []:
+        if le not in lessons:
+            errs.append(f"{where}: unknown prerequisite lesson '{le}'")
+    if not isinstance(pr.get("est_hours"), int) or pr["est_hours"] < 1:
+        errs.append(f"{where}: est_hours must be a whole number of hours")
+    milestones = pr["milestones"]
+    if len(milestones) < PROJECT_MIN_MILESTONES:
+        errs.append(f"{where}: needs at least {PROJECT_MIN_MILESTONES} milestones (has {len(milestones)})")
+    for m in milestones:
+        if not m.get("id") or not m.get("title") or not m.get("tasks") or not m.get("done_when"):
+            errs.append(f"{where}: milestone '{m.get('id')}' needs id, title, tasks and done_when")
+    rubric = pr["rubric"]
+    if len(rubric) < PROJECT_MIN_CRITERIA:
+        errs.append(f"{where}: needs at least {PROJECT_MIN_CRITERIA} rubric criteria (has {len(rubric)})")
+    for r in rubric:
+        rid = r.get("id")
+        if not rid or not r.get("criterion"):
+            errs.append(f"{where}: rubric criterion '{rid}' needs id and criterion")
+        if r.get("skill") not in skills:
+            errs.append(f"{where}: rubric criterion '{rid}' skill '{r.get('skill')}' is not one of the "
+                        "project's skills")
+        levels = r.get("levels")
+        if not isinstance(levels, dict) or tuple(levels) != RUBRIC_LEVELS or not all(levels.values()):
+            errs.append(f"{where}: rubric criterion '{rid}' needs the levels {list(RUBRIC_LEVELS)} in that order, "
+                        "each described")
+    for sk in skills:
+        if not any(r.get("skill") == sk for r in rubric):
+            errs.append(f"{where}: skill '{sk}' is not assessed by any rubric criterion")
+    for label, items in (("milestone", milestones), ("rubric criterion", rubric)):
+        for dup, n in Counter(str(x.get("id")) for x in items).items():
+            if n > 1:
+                errs.append(f"{where}: {label} id '{dup}' is used {n} times")
     return errs
 
 
@@ -148,6 +205,7 @@ def collect_errors(c: Content) -> list[str]:
     assessment_ids = _ids(c.assessments, "assessment", errors)
     problem_ids = _ids(c.problems, "problem", errors)
     sheet_ids = _ids(c.sheets, "sheet", errors)
+    project_ids = _ids(c.projects, "project", errors)
     chapter_ids = [str(ch.get("id")) for co in c.courses for ch in co.get("chapters") or [] if ch.get("id")]
     stage_ids = [str(s.get("id")) for p in c.paths for s in p.get("stages") or [] if s.get("id")]
 
@@ -155,7 +213,8 @@ def collect_errors(c: Content) -> list[str]:
     question_ids += [str(q.get("id")) for a in c.assessments for q in a.get("questions") or [] if q.get("id")]
     coding_ids = [str(x.get("id")) for a in c.assessments for x in a.get("coding") or [] if x.get("id")]
     all_ids = (track_ids + subject_ids + provider_ids + resource_ids + course_ids + path_ids + lesson_ids
-               + chapter_ids + stage_ids + assessment_ids + question_ids + coding_ids + problem_ids + sheet_ids)
+               + chapter_ids + stage_ids + assessment_ids + question_ids + coding_ids + problem_ids + sheet_ids
+               + project_ids)
     for dup, n in Counter(all_ids).items():
         if n > 1:
             errors.append(f"duplicate id '{dup}' is used {n} times; ids must be unique across all content")
@@ -298,7 +357,8 @@ def collect_errors(c: Content) -> list[str]:
                               "(mark it 'planned: true')")
             for it in items:
                 kind, ref = it.get("type"), it.get("ref")
-                target = {"lesson": lessons, "course": courses, "chapter": chapters}.get(kind)
+                target = {"lesson": lessons, "course": courses, "chapter": chapters,
+                          "project": set(project_ids)}.get(kind)
                 if kind not in STAGE_ITEM_TYPES or target is None:
                     errors.append(f"path '{p.get('id')}': stage item type must be one of "
                                   f"{sorted(STAGE_ITEM_TYPES)}")
@@ -373,6 +433,11 @@ def collect_errors(c: Content) -> list[str]:
         if not sh.get("problems"):
             errors.append(f"sheet '{sh.get('id')}': has no problems")
 
+
+    # Projects (M8)
+    project_topics = {t for tr in c.tracks if tr.get("id") == "projects" for t in tr.get("topics") or []}
+    for pr in c.projects:
+        errors.extend(_project_errors(pr, project_topics, known_topics, resources, lessons))
     return errors
 
 

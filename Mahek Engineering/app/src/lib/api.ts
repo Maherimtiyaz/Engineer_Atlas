@@ -49,14 +49,14 @@ export const githubLoginUrl = () => apiUrl('auth/github/login');
 
 // ---- Tutor ----------------------------------------------------------------------------------------------
 
-export interface Citation { n: number; id: string; kind: 'lesson' | 'resource' | 'problem' | 'path'; title: string; href: string }
+export interface Citation { n: number; id: string; kind: 'lesson' | 'resource' | 'problem' | 'path' | 'project'; title: string; href: string }
 export interface TutorAnswer {
-  answer: string; citations: Citation[]; mode: 'chat' | 'hint' | 'solution'; hint_level: number | null; outcome: string;
+  answer: string; citations: Citation[]; mode: 'chat' | 'hint' | 'solution' | 'review'; hint_level: number | null; outcome: string;
   label: string; usage: { model_calls: number; cost_usd: number }; budget: { spent_usd: number; cap_usd: number };
 }
 export interface TutorStatus { available: boolean; model: string | null; budget: { month: string; spent_usd: number; cap_usd: number } }
 export interface TutorQuestion {
-  message: string; mode?: 'chat' | 'hint' | 'solution'; lesson_id?: string; problem_id?: string; code?: string;
+  message: string; mode?: 'chat' | 'hint' | 'solution' | 'review'; lesson_id?: string; problem_id?: string; project_id?: string; code?: string;
   error?: string; test_results?: string; history?: Array<{ role: 'learner' | 'tutor'; text: string }>;
   confirm_solution?: boolean;
 }

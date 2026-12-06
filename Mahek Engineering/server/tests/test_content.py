@@ -47,9 +47,20 @@ def test_lesson_view(index):
 
 def test_every_doc_has_a_link(index):
     assert all(d.href for d in index.docs.values())
-    assert {d.kind for d in index.docs.values()} == {"lesson", "resource", "problem", "path"}
+    assert {d.kind for d in index.docs.values()} == {"lesson", "resource", "problem", "path", "project"}
 
 
 def test_strip_html():
     assert strip_html("<p>a &amp; b</p><li>c</li>") == "a & b\nc"
     assert strip_html(["<b>x</b>", "y"]) == "x\ny"
+
+
+def test_projects_are_indexed_and_viewable(index):
+    assert len(index.projects) == 8
+    results = index.search("retrieval augmented notes evaluation", kind="project")
+    assert results and results[0]["id"] == "project.rag.ask-my-notes"
+    assert index.docs["project.backend.bookmarks-api"].href == "#/projects/project.backend.bookmarks-api"
+    view = index.project_view("project.backend.bookmarks-api")
+    assert len(view["milestones"]) == 5 and [r["id"] for r in view["rubric"]] == ["r1", "r2", "r3", "r4", "r5", "r6"]
+    assert set(view["rubric"][0]["levels"]) == {"Not yet", "Partly", "Meets", "Exceeds"}
+    assert index.project_view("project.nope") is None

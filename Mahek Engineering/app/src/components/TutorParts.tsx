@@ -20,7 +20,7 @@ export function TutorAnswerView({ answer }: { answer: TutorAnswer }) {
   return (
     <div className="rounded-lg border border-line p-3" data-testid="tutor-answer">
       <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">
-        Tutor{answer.hint_level ? ` · hint ${answer.hint_level} of 3` : answer.mode === 'solution' ? ' · full solution' : ''}
+        Tutor{answer.hint_level ? ` · hint ${answer.hint_level} of 3` : answer.mode === 'solution' ? ' · full solution' : answer.mode === 'review' ? ' · project review' : ''}
       </p>
       {parts.map((p, i) => (i % 2 === 1
         ? <pre key={i} className="code my-2 whitespace-pre-wrap">{p.replace(/\n$/, '')}</pre>

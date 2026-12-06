@@ -59,6 +59,7 @@ nothing is deployed** · D4 and D5 decided (C19, C20) · D6–D9 open.
 | S3 | The existing curriculum (29 chapters, 126 topics, about 1,700 links) is the baseline to evolve, not to replace. | Follows C9, but the research report may change the structure. |
 | S4 | The generator recovered in this session is the authoritative build source for the current `index.html`. | Evidence: byte-identical output. It hasn't been re-run, by rule. |
 | S5 | M7 thresholds chosen by the assistant, to confirm or change: a skill is strong at 80% or more and weak under 60%; the async stage check passes at 75% (6 of 8); DSA stage checks need 3 solved problems (2 for one-topic stages, 5 for the mixed stage); a self-reported pass counts as solved, as in Practice. | They decide when a stage is complete and what My Progress calls weak. Each is one value in `app/src/lib/skills.ts` or in a gate file. |
+| S6 | M8 choices by the assistant, to confirm or change: a project counts as skill evidence only once marked complete; rubric levels score Not yet 0, Partly 0.5, Meets 0.8, Exceeds 1; completion needs every milestone ticked, every criterion self-assessed and an https repository link; the Backend and AI capstone stages are the bookmarks API and the RAG project. | They decide what a project is worth on My Progress and when a capstone stage is complete. The scores are `LEVEL_SCORE` in `app/src/lib/projects.ts`. |
 
 ## Open questions
 | # | Question | Blocks |

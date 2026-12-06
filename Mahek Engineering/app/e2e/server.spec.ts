@@ -72,6 +72,32 @@ test('problem page: hints go up a level at a time, and a solution needs confirmi
   await expect(page.getByText('Tutor · full solution')).toBeVisible();
 });
 
+test('a project review: the tutor reviews pasted notes against the rubric, and project attempts sync', async ({ page }) => {
+  await freshAccount(page);
+  await page.goto('./#/projects/project.backend.bookmarks-api');
+  await page.getByRole('button', { name: 'Start this project' }).click();
+  await expect(page.getByRole('button', { name: 'Ask for a review' })).toBeDisabled();
+  await page.getByLabel('Text for the tutor to review').fill('# Bookmarks API\nFastAPI, PostgreSQL with Alembic, JWT sign-in.');
+  await page.getByRole('button', { name: 'Ask for a review' }).click();
+  const answer = page.getByTestId('tutor-answer');
+  await expect(answer).toContainText('Test tutor answer (review)');
+  await expect(answer.getByText('Tutor · project review')).toBeVisible();
+  await expect(answer.getByRole('link', { name: 'Capstone: a bookmarks API with FastAPI and PostgreSQL' })).toBeVisible();
+  const axePage = page as unknown as ConstructorParameters<typeof AxeBuilder>[0]['page'];
+  const results = await new AxeBuilder({ page: axePage }).analyze();
+  expect(results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
+
+  // The attempt syncs like any other record.
+  await page.goto('./#/progress');
+  await page.getByRole('button', { name: 'Sync now' }).click();
+  await expect(page.getByText(/Synced: \d+ sent, 0 received\./)).toBeVisible();
+  const kinds = await page.evaluate(async () => {
+    const r = await fetch('api/sync', { headers: { 'X-Lab-CSRF': '1' } });
+    return ((await r.json()).records as Array<{ kind: string; key: string }>).map((x) => `${x.kind}:${x.key}`);
+  });
+  expect(kinds).toContain('projectAttempts:project.backend.bookmarks-api');
+});
+
 test('sync carries progress and notes to another browser, and lists conflicts for the learner to choose', async ({ page, browser }) => {
   await freshAccount(page);
   await page.goto('./#/lessons/lesson.cs.dbms.acid');

@@ -29,5 +29,6 @@ stages:
   - id: stage.pbe.capstone
     title: Capstone API
     topics: [Backend projects]
-    planned: true
     capstone: true
+    items:
+      - {type: project, ref: project.backend.bookmarks-api}

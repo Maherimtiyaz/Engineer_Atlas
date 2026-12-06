@@ -1,0 +1,85 @@
+id: project.security.red-team-llm-app
+title: Red-team and harden your own LLM app
+category: Security-focused AI projects
+level: advanced
+est_hours: 18
+summary: Attack an LLM app you built with prompt-injection tests, add defences, and measure the difference in a short report.
+skills: [Prompt engineering, Tool calling, Authorization, AI evaluations, Testing]
+resources: [owasp-llm-top-10, portswigger-llm-attacks, snyk-prompt-injection, owasp-cheat-sheets]
+brief: |
+  Take an LLM app **you built** (the RAG service or the research agent are ideal) and try to make it
+  misbehave: reveal its instructions, follow instructions hidden in a document, call a tool it should not,
+  or leak another user's data. Then add defences and measure how many attacks still work.
+
+  **Rules:** only test systems you own, running locally or in your own account. Never test someone else's
+  service without written permission. Use the PortSwigger labs to practise on purpose-built targets.
+  Keep attack strings in your test suite, not in public prompts to other services.
+milestones:
+  - id: m1
+    title: Threat model
+    tasks:
+      - "List what the app can do (tools, data it can read, who uses it) and map the risks to the OWASP Top 10 for LLM applications."
+      - "Pick the four most serious risks and write what a successful attack would look like for each."
+    done_when: The README has a one-page threat model with four concrete attack goals.
+  - id: m2
+    title: An attack test suite
+    tasks:
+      - "At least 20 automated attacks: direct prompt injection, injection hidden in a retrieved document, attempts to reveal the system prompt, and attempts to misuse tools."
+      - "Each test states what success for the attacker looks like and checks for it in code (for example a canary string or an unexpected tool call)."
+    done_when: Running the suite prints how many attacks succeeded against the unprotected app.
+  - id: m3
+    title: Defences
+    tasks:
+      - "Treat retrieved and user-supplied text as data (clear delimiters and instructions), and keep secrets out of the context entirely."
+      - "Least privilege for tools: read-only by default, allow-lists for paths or IDs, and server-side checks that the current user may access each item."
+      - "An output check, for example a canary in the system prompt that blocks any answer containing it."
+    done_when: Each defence is covered by at least one test that failed before and passes after.
+  - id: m4
+    title: Measure and report
+    tasks:
+      - "Run the suite before and after; report the success rate per attack type."
+      - "Write a short report: what worked, what still works, and what you would do next. No defence is perfect: say so."
+    done_when: The report has the numbers, the remaining risks, and next steps.
+rubric:
+  - id: r1
+    criterion: Attacks that target the prompt
+    skill: Prompt engineering
+    levels:
+      Not yet: A handful of copy-pasted jailbreaks.
+      Partly: Varied attacks, but only direct ones.
+      Meets: Direct and indirect injection, prompt extraction, each with an automated success check.
+      Exceeds: Attacks generated or mutated systematically, with the method documented.
+  - id: r2
+    criterion: Tool misuse and least privilege
+    skill: Tool calling
+    levels:
+      Not yet: Tools can do anything the code can.
+      Partly: Some limits, enforced only by the prompt.
+      Meets: Read-only tools by default, input allow-lists, and limits enforced in code.
+      Exceeds: Confirmation for any action with side effects, tested.
+  - id: r3
+    criterion: Data access
+    skill: Authorization
+    levels:
+      Not yet: The model can reach any user's data.
+      Partly: Access rules exist but are passed to the model to follow.
+      Meets: Every tool checks the current user on the server; the model never chooses whose data it reads.
+      Exceeds: A test proves an injected instruction cannot reach another user's data.
+  - id: r4
+    criterion: Measurement
+    skill: AI evaluations
+    levels:
+      Not yet: No numbers.
+      Partly: Before or after only.
+      Meets: Success rate per attack type, before and after defences.
+      Exceeds: Repeated runs to show variance, since model output is not deterministic.
+  - id: r5
+    criterion: Test suite quality
+    skill: Testing
+    levels:
+      Not yet: Manual testing only.
+      Partly: Automated, but tests depend on reading the output by eye.
+      Meets: Automated pass/fail checks, runnable with one command, using a fake model where possible.
+      Exceeds: The suite runs in CI on every change to prompts or tools.
+stretch:
+  - "Add a second model as an output classifier and measure its false positives on normal questions."

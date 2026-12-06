@@ -1,4 +1,5 @@
-import type { AssessmentAttemptRow, QuizAttemptRow, SubmissionRow } from './db';
+import type { AssessmentAttemptRow, ProjectAttemptRow, QuizAttemptRow, SubmissionRow } from './db';
+import { LEVEL_SCORE } from './projects';
 import type { Catalog, Stage } from './types';
 
 // Skills and skill evidence (docs/IMPLEMENTATION_ROADMAP.md M7, Phase 0 brief F24).
@@ -12,7 +13,7 @@ import type { Catalog, Stage } from './types';
 //   problem       latest submission of each problem           the problem's pattern      passed 1, partly 0.5, failed 0
 //   diagnostic    latest attempt of each diagnostic           each tested stage's topics that stage's score
 //   stage_check   latest attempt of each stage gate           the stage's topics         gate question score
-//   project       (M8: project self-assessment)               the project's skills       rubric score
+//   project       each completed project's self-assessment    each criterion's skill     Not yet 0, Partly 0.5, Meets 0.8, Exceeds 1
 //
 // A skill's level is the mean of its evidence scores. Only the latest evidence per item counts, so improving
 // after a bad attempt raises the level. Levels:  strong >= 0.8,  developing >= 0.6,  weak < 0.6.
@@ -51,6 +52,8 @@ export interface LearnerRecords {
   quizAttempts: readonly QuizAttemptRow[];
   submissions: readonly SubmissionRow[];
   assessmentAttempts: readonly AssessmentAttemptRow[];
+  /** M8. Only projects marked complete count: the self-assessment is final then. */
+  projectAttempts?: readonly ProjectAttemptRow[];
 }
 
 const PROBLEM_POINTS = { passed: 1, partly: 0.5, failed: 0 } as const;
@@ -99,6 +102,14 @@ export function collectEvidence(catalog: Catalog, records: LearnerRecords): Evid
       }
     }
   }
+  const rubrics = new Map((catalog.projects ?? []).map((p) => [p.id, p.rubric]));
+  for (const a of records.projectAttempts ?? []) {
+    if (a.status !== 'complete') continue;
+    for (const r of rubrics.get(a.projectId) ?? []) {
+      const level = a.scores[r.id];
+      if (level) out.push({ skill: r.skill, source: 'project', sourceId: a.projectId, score: LEVEL_SCORE[level], at: a.completedAt ?? a.updatedAt });
+    }
+  }
   return out.sort((x, y) => y.at.localeCompare(x.at));
 }
 
@@ -130,9 +141,9 @@ export function weakSkills(levels: readonly SkillLevel[]): SkillLevel[] {
     .sort((a, b) => (a.level ?? 0) - (b.level ?? 0) || b.evidence.length - a.evidence.length || a.skill.localeCompare(b.skill));
 }
 
-export interface Suggestion { kind: 'lesson' | 'problem'; id: string; title: string }
+export interface Suggestion { kind: 'lesson' | 'problem' | 'project'; id: string; title: string }
 
-/** Up to `limit` next steps for a skill: lessons tagged with it that are not complete, then unsolved problems. */
+/** Up to `limit` next steps for a skill: incomplete lessons tagged with it, then unsolved problems, then projects. */
 export function suggestionsFor(
   catalog: Catalog, skill: string, completed: ReadonlySet<string>, solved: ReadonlySet<string>, limit = 3,
 ): Suggestion[] {
@@ -140,5 +151,7 @@ export function suggestionsFor(
     .map((l) => ({ kind: 'lesson', id: l.id, title: l.title }));
   const problems: Suggestion[] = catalog.problems.filter((p) => p.pattern === skill && !solved.has(p.id))
     .map((p) => ({ kind: 'problem', id: p.id, title: p.title }));
-  return [...lessons, ...problems].slice(0, limit);
+  const projects: Suggestion[] = (catalog.projects ?? []).filter((p) => p.skills.includes(skill))
+    .map((p) => ({ kind: 'project', id: p.id, title: p.title }));
+  return [...lessons, ...problems, ...projects].slice(0, limit);
 }

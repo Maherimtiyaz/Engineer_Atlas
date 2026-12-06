@@ -107,3 +107,11 @@ def test_export_and_delete(signed_in, engine):
         # The server-wide budget ledger is not personal data and must survive, or deleting the account
         # would reset the monthly cap.
         assert c.execute(text("SELECT calls FROM monthly_spend")).scalar() == 3
+
+
+def test_project_attempts_sync(signed_in):
+    change = {"kind": "projectAttempts", "key": "project.backend.bookmarks-api", "base_version": 0,
+              "data": {"projectId": "project.backend.bookmarks-api", "status": "complete", "scores": {"r1": "Meets"}}}
+    r = signed_in.post("/api/sync", json={"changes": [change]})
+    assert r.status_code == 200, r.text
+    assert r.json()["results"][0]["status"] == "ok"

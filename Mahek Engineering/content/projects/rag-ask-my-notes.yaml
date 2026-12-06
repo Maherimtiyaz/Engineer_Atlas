@@ -1,0 +1,96 @@
+id: project.rag.ask-my-notes
+title: "Capstone: ask my notes, a RAG system with measured retrieval"
+category: RAG projects
+capstone: true
+level: advanced
+est_hours: 30
+summary: Question answering over your own notes, with citations, a retrieval evaluation and one measured improvement.
+skills: [Embeddings, Vector databases, RAG, Advanced RAG, AI evaluations]
+prerequisites: [lesson.python.async.running-tasks-concurrently]
+resources: [yt-campusx-rag, hf-llm-course, langchain-docs, openai-cookbook, postgresql-tutorial]
+brief: |
+  Build a question-answering service over your own notes (for example, your Lab notes exported as JSON,
+  or a folder of Markdown files). Every answer cites the notes it used, and says so when the notes do not
+  contain the answer.
+
+  Most RAG demos stop when the first answer looks right. This one does not: you build a small evaluation
+  set first, measure retrieval separately from generation, and make one improvement that the numbers
+  justify.
+
+  **Rules:** Python. A vector store you can run locally (PostgreSQL with pgvector, or Chroma). Any
+  embedding model and chat model you have access to; keys in environment variables. The evaluation set
+  must be written by you, from your notes.
+milestones:
+  - id: m1
+    title: Ingest and chunk
+    tasks:
+      - "Load the notes, keep each chunk's source (file or note ID, heading) as metadata, and split by structure (headings) before size."
+      - "Re-running ingestion on unchanged notes does not create duplicates."
+    done_when: Every chunk knows where it came from, and ingestion is safe to repeat.
+  - id: m2
+    title: Embed and retrieve
+    tasks:
+      - "Embed the chunks and store them with their metadata; a `retrieve(question, k)` function returns chunks with scores."
+      - "Write an evaluation set: at least 20 questions, each with the note or notes that contain the answer."
+    done_when: A script reports hit rate at k=5 (how often a right note is in the top 5) for the evaluation set.
+  - id: m3
+    title: Answer with citations
+    tasks:
+      - "Generate answers only from the retrieved chunks, with a citation for each claim; answer 'not in your notes' when retrieval finds nothing relevant."
+      - "Check citations in code: every cited ID must be one of the retrieved chunks."
+    done_when: Answers cite real chunks, and a question about something absent from the notes gets a clear 'not found'.
+  - id: m4
+    title: One measured improvement
+    tasks:
+      - "Try one technique: hybrid search (keyword + vector), re-ranking, query rewriting, or a different chunk size."
+      - "Report the hit rate before and after on the same evaluation set; keep the change only if it helps."
+    done_when: The README shows the before-and-after numbers and the decision.
+  - id: m5
+    title: Serve it
+    tasks:
+      - "A FastAPI endpoint `POST /ask` returning the answer, citations and retrieval scores; logs record latency and token use, not the question text."
+      - "A README with setup, how to ingest, how to run the evaluation, and known limits."
+    done_when: Someone can ingest their own notes and ask questions by following the README.
+rubric:
+  - id: r1
+    criterion: Chunking and embeddings
+    skill: Embeddings
+    levels:
+      Not yet: Fixed-size chunks with no metadata.
+      Partly: Metadata kept, but chunking ignores structure or duplicates appear on re-ingest.
+      Meets: Structure-aware chunks with source metadata; idempotent ingestion.
+      Exceeds: Compares two chunking strategies with the evaluation set.
+  - id: r2
+    criterion: Vector store
+    skill: Vector databases
+    levels:
+      Not yet: Vectors in a Python list re-computed on every start.
+      Partly: Stored persistently, but without metadata filters or an index.
+      Meets: Persistent store with metadata and an appropriate index; retrieval returns scores.
+      Exceeds: Filters by metadata (for example a course) and explains the index choice and its recall trade-off.
+  - id: r3
+    criterion: Grounded answers
+    skill: RAG
+    levels:
+      Not yet: Answers without citations, or invents answers when notes are silent.
+      Partly: Citations shown, but not checked against what was retrieved.
+      Meets: Citations checked in code and a clear 'not found' path.
+      Exceeds: Shows which sentence supports each claim, and the evaluation includes unanswerable questions.
+  - id: r4
+    criterion: Improvement beyond basic RAG
+    skill: Advanced RAG
+    levels:
+      Not yet: No change after the first version.
+      Partly: A technique added, but its effect is not measured.
+      Meets: One technique with a before-and-after number and a decision.
+      Exceeds: Two techniques compared, with latency and cost as well as quality.
+  - id: r5
+    criterion: Evaluation
+    skill: AI evaluations
+    levels:
+      Not yet: No evaluation set.
+      Partly: An evaluation set exists, but retrieval and generation are not measured separately.
+      Meets: At least 20 questions, retrieval hit rate measured, answers spot-checked against a rubric.
+      Exceeds: Automated answer grading checked against your own grades on a sample.
+stretch:
+  - "Connect it to the Lab: ingest an export from My Progress → Export my data."

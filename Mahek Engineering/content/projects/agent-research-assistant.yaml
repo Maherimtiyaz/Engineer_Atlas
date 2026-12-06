@@ -1,0 +1,93 @@
+id: project.agent.research-assistant
+title: A research assistant agent with tools, limits and traces
+category: Agent projects
+level: advanced
+est_hours: 24
+summary: A tool-using agent built twice, as a plain loop and as a LangGraph graph, with an MCP tool, limits and an evaluation.
+skills: [Tool calling, AI agents, LangGraph, MCP, AI evaluations]
+resources: [yt-campusx-langgraph, yt-campusx-mcp, langchain-academy, langchain-docs]
+brief: |
+  Build an agent that answers research questions about a small local document collection (for example,
+  a folder of papers' abstracts or your notes) using tools: search the collection, read a document, and
+  write a short report with sources.
+
+  You will build it twice. First as a plain loop you write yourself, so you see exactly what an agent is:
+  a model choosing tools, your code running them, and a loop with limits. Then as a LangGraph graph, so you
+  can compare what the framework gives you. Finally you expose one tool through an MCP server.
+
+  **Rules:** Python. Tools are read-only except `save_report`, which writes only inside one output folder.
+  Every run has a step limit and a cost limit. Keys in environment variables.
+milestones:
+  - id: m1
+    title: A plain tool loop
+    tasks:
+      - "Define `search_docs`, `read_doc` and `save_report` as tools with clear descriptions and JSON schemas."
+      - "Write the loop: call the model, run requested tools, return results, stop on a final answer or after a step limit."
+    done_when: The agent answers three different questions, and a question that cannot be answered stops at the step limit with a clear message.
+  - id: m2
+    title: Safety and limits
+    tasks:
+      - "Validate every tool input; reject paths outside the collection or output folder."
+      - "A per-run cost limit, and a log line per step (tool, arguments summary, tokens), with no document text in the logs."
+    done_when: A test proves a path like `../secrets.txt` is refused, and the cost limit stops a long run.
+  - id: m3
+    title: The same agent in LangGraph
+    tasks:
+      - "Rebuild the agent as a LangGraph graph with explicit state, nodes and edges."
+      - "Write a comparison in the README: what got simpler, what got harder, what you would use in production."
+    done_when: Both versions pass the same three questions, and the README comparison is written.
+  - id: m4
+    title: A tool over MCP
+    tasks:
+      - "Expose `search_docs` from a small MCP server and have the agent call it through an MCP client."
+      - "Document how another MCP client could use the server."
+    done_when: The agent works with the search tool served over MCP.
+  - id: m5
+    title: Evaluate the agent
+    tasks:
+      - "At least 10 tasks with expected sources; score whether the report cites them, and count steps and cost per task."
+      - "Change one thing (a tool description, the system prompt, or the step limit) and compare."
+    done_when: The README has a results table for two versions.
+rubric:
+  - id: r1
+    criterion: Tool design
+    skill: Tool calling
+    levels:
+      Not yet: Tools with vague names and no input schema.
+      Partly: Schemas exist, but inputs are not validated.
+      Meets: Clear descriptions, strict schemas, validated inputs and useful error results the model can act on.
+      Exceeds: Tool results are sized for the context window (paging or summaries), measured on long documents.
+  - id: r2
+    criterion: The agent loop
+    skill: AI agents
+    levels:
+      Not yet: No step limit; can loop forever.
+      Partly: Limits exist, but failures inside tools crash the run.
+      Meets: Step and cost limits, tool errors returned to the model, a clear final state.
+      Exceeds: Human confirmation before `save_report` overwrites a file, and resumable runs.
+  - id: r3
+    criterion: LangGraph version
+    skill: LangGraph
+    levels:
+      Not yet: Not built.
+      Partly: Built, but state and control flow are unclear.
+      Meets: Explicit state, nodes and edges, and a written comparison with the plain loop.
+      Exceeds: Uses checkpoints or a human-in-the-loop interrupt, and explains when that is worth it.
+  - id: r4
+    criterion: MCP server
+    skill: MCP
+    levels:
+      Not yet: Not built.
+      Partly: A server exists, but the agent does not use it.
+      Meets: The agent calls the tool through MCP; usage is documented.
+      Exceeds: The server validates input and is tested on its own.
+  - id: r5
+    criterion: Agent evaluation
+    skill: AI evaluations
+    levels:
+      Not yet: Judged by trying a question or two.
+      Partly: Tasks exist, but only final answers are checked.
+      Meets: At least 10 tasks, source checks, steps and cost per task, and a comparison of two versions.
+      Exceeds: Reports variance across repeated runs and analyses the failures by type.
+stretch:
+  - "Add a second agent that critiques the report, and measure whether it helps."

@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie';
 import { nextRevision, revisionKey, type RevisionState } from './revision';
+import type { RubricLevel } from './types';
 
 // Learner data, stored in this browser. From M6 it can also sync to the Lab server (see sync.ts).
 // Rows carry updatedAt and version so the same shape can later sync to Postgres (one row = one record
@@ -36,6 +37,24 @@ export interface AssessmentAttemptRow {
   createdAt: string;
 }
 
+/**
+ * A project attempt (M8): one row per project. `scores` is the learner's self-assessment per rubric criterion.
+ * `status` becomes 'complete' only when every milestone is ticked, every criterion is scored and a repository
+ * link is given (see projects.ts).
+ */
+export interface ProjectAttemptRow {
+  projectId: string;
+  status: 'in_progress' | 'complete';
+  repoUrl: string;
+  milestones: Record<string, boolean>;
+  scores: Record<string, RubricLevel>;
+  reflection: string;
+  startedAt: string;
+  completedAt?: string;
+  updatedAt: string;
+  version: number;
+}
+
 /** Per synced record: the server version and data hash at the last sync (see sync.ts). Not learner data. */
 export interface SyncStateRow { id: string; version: number; hash: string }
 
@@ -51,6 +70,7 @@ export class LabDB extends Dexie {
   submissions!: Table<SubmissionRow, number>;
   revisions!: Table<RevisionRow, string>;
   syncState!: Table<SyncStateRow, string>;
+  projectAttempts!: Table<ProjectAttemptRow, string>;
 
   constructor(name = 'mahek-lab') {
     super(name);
@@ -75,6 +95,8 @@ export class LabDB extends Dexie {
     });
     // v5 (M6): bookkeeping for sync with the Lab server.
     this.version(5).stores({ syncState: 'id' });
+    // v6 (M8): project attempts (repository link, milestones, self-assessment).
+    this.version(6).stores({ projectAttempts: 'projectId, status, updatedAt' });
   }
 }
 
@@ -194,7 +216,7 @@ export async function toggleSaved(d: LabDB, resourceId: string): Promise<boolean
 // ---- Export / import ---------------------------------------------------------------------------
 
 export const EXPORT_FORMAT = 'mahek-lab-export';
-export const EXPORT_SCHEMA = 4; // v1–v3 files (M1–M3) are still accepted
+export const EXPORT_SCHEMA = 5; // v1–v4 files (M1–M7) are still accepted; v5 adds project attempts (M8)
 
 export interface ExportFile {
   format: typeof EXPORT_FORMAT;
@@ -203,26 +225,26 @@ export interface ExportFile {
   data: {
     progress: ProgressRow[]; notes: NoteRow[]; saved: SavedRow[]; quizAttempts: QuizAttemptRow[]; meta: MetaRow[];
     enrollments?: EnrollmentRow[]; assessmentAttempts?: AssessmentAttemptRow[]; videoProgress?: VideoProgressRow[];
-    submissions?: SubmissionRow[]; revisions?: RevisionRow[];
+    submissions?: SubmissionRow[]; revisions?: RevisionRow[]; projectAttempts?: ProjectAttemptRow[];
   };
 }
 
 export async function exportAll(d: LabDB): Promise<ExportFile> {
-  const [progress, notes, saved, quizAttempts, meta, enrollments, assessmentAttempts, videoProgress, submissions, revisions] =
-    await Promise.all([
-      d.progress.toArray(), d.notes.toArray(), d.saved.toArray(), d.quizAttempts.toArray(), d.meta.toArray(),
-      d.enrollments.toArray(), d.assessmentAttempts.toArray(), d.videoProgress.toArray(), d.submissions.toArray(),
-      d.revisions.toArray(),
-    ]);
+  const [progress, notes, saved, quizAttempts, meta, enrollments, assessmentAttempts, videoProgress, submissions, revisions,
+    projectAttempts] = await Promise.all([
+    d.progress.toArray(), d.notes.toArray(), d.saved.toArray(), d.quizAttempts.toArray(), d.meta.toArray(),
+    d.enrollments.toArray(), d.assessmentAttempts.toArray(), d.videoProgress.toArray(), d.submissions.toArray(),
+    d.revisions.toArray(), d.projectAttempts.toArray(),
+  ]);
   return {
     format: EXPORT_FORMAT, schemaVersion: EXPORT_SCHEMA, exportedAt: now(),
-    data: { progress, notes, saved, quizAttempts, meta, enrollments, assessmentAttempts, videoProgress, submissions, revisions },
+    data: { progress, notes, saved, quizAttempts, meta, enrollments, assessmentAttempts, videoProgress, submissions, revisions, projectAttempts },
   };
 }
 
 export interface ImportResult {
   progress: number; notes: number; saved: number; quizAttempts: number; enrollments: number; assessmentAttempts: number;
-  videos: number; submissions: number; revisions: number; skippedOlder: number;
+  videos: number; submissions: number; revisions: number; projectAttempts: number; skippedOlder: number;
 }
 
 /**
@@ -236,14 +258,14 @@ export async function importAll(d: LabDB, input: unknown): Promise<ImportResult>
   }
   if (file.schemaVersion > EXPORT_SCHEMA) throw new Error('This export comes from a newer version of the app.');
   const { progress = [], notes = [], saved = [], quizAttempts = [], meta = [], enrollments = [], assessmentAttempts = [],
-    videoProgress = [], submissions = [], revisions = [] } = file.data;
+    videoProgress = [], submissions = [], revisions = [], projectAttempts = [] } = file.data;
   const result: ImportResult = {
     progress: 0, notes: 0, saved: 0, quizAttempts: 0, enrollments: 0, assessmentAttempts: 0, videos: 0, submissions: 0,
-    revisions: 0, skippedOlder: 0,
+    revisions: 0, projectAttempts: 0, skippedOlder: 0,
   };
 
   await d.transaction('rw', [d.progress, d.notes, d.saved, d.quizAttempts, d.meta, d.enrollments, d.assessmentAttempts,
-    d.videoProgress, d.submissions, d.revisions], async () => {
+    d.videoProgress, d.submissions, d.revisions, d.projectAttempts], async () => {
     for (const row of progress) {
       const cur = await d.progress.get(row.lessonId);
       if (cur && cur.updatedAt >= row.updatedAt) { result.skippedOlder++; continue; }
@@ -292,6 +314,11 @@ export async function importAll(d: LabDB, input: unknown): Promise<ImportResult>
       const cur = await d.revisions.get(row.key);
       if (cur && cur.updatedAt >= row.updatedAt) continue;
       await d.revisions.put(row); result.revisions++;
+    }
+    for (const row of projectAttempts) {
+      const cur = await d.projectAttempts.get(row.projectId);
+      if (cur && cur.updatedAt >= row.updatedAt) { result.skippedOlder++; continue; }
+      await d.projectAttempts.put(row); result.projectAttempts++;
     }
   });
   return result;

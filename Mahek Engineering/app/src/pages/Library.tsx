@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Card, ErrorBox, Loading, PageHeader, Planned, ResourceRow } from '../components/ui';
+import { Card, ErrorBox, Loading, PageHeader, ResourceRow } from '../components/ui';
 import { lessonById, loadPlaylist } from '../lib/catalog';
 import { db, toggleVideoWatched } from '../lib/db';
 import { useLearner } from '../lib/learner';
@@ -132,15 +132,6 @@ export function CsFundamentals() {
           );
         })}
       </div>
-    </>
-  );
-}
-
-export function Projects() {
-  return (
-    <>
-      <PageHeader eyebrow="Projects" title="Guided and capstone projects" />
-      <Planned milestone="M8">Project briefs with milestones and rubrics, one per category: Python, backend, AI applications, ML, RAG, agents, production engineering and security-focused AI.</Planned>
     </>
   );
 }

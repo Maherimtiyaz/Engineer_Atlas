@@ -1,0 +1,89 @@
+id: project.ai.study-buddy
+title: Study buddy that turns notes into checked flashcards
+category: AI applications
+level: intermediate
+est_hours: 16
+summary: An LLM app that turns your notes into flashcards with structured output, cost tracking and a small evaluation.
+skills: [Model APIs, Prompt engineering, Structured outputs, Tokens and context windows, AI evaluations]
+resources: [hf-llm-course, openai-cookbook, yt-campusx-langchain, yt-campusx-llm-evaluation]
+brief: |
+  Build a small app (command line or FastAPI, your choice) that takes a page of your own notes and returns
+  flashcards: question, answer, and the sentence of the notes the answer comes from. The model must return
+  data your code can validate, not free text you parse with string tricks.
+
+  The interesting part is not the call to the model. It is everything around it: a prompt you can defend,
+  output you validate and retry, a cost you know before you pay it, and a way to tell whether a prompt change
+  made things better or worse.
+
+  **Rules:** any model API you have access to (keep the key in an environment variable, never in the
+  repository). Validate output with Pydantic. Log tokens and cost for every call. Use your own notes, not
+  someone else's copyrighted text.
+milestones:
+  - id: m1
+    title: One reliable call
+    tasks:
+      - "A function `make_cards(notes: str) -> list[Card]` that calls the model with a clear system prompt and returns validated `Card` objects."
+      - "Handle failure: a time-out, a rate limit and output that fails validation (retry once with the validation error, then give up clearly)."
+    done_when: Ten runs on the same notes never crash, and every returned card passes validation.
+  - id: m2
+    title: Grounded cards
+    tasks:
+      - "Each card carries the exact source sentence; your code checks that sentence really appears in the notes and drops cards that fail."
+      - "Notes longer than the context budget are split into chunks with a little overlap, and duplicate cards are merged."
+    done_when: No card cites text that is not in the notes, and a 10-page document works without hitting the context limit.
+  - id: m3
+    title: Cost and limits
+    tasks:
+      - "Count or estimate tokens before each call, record actual usage after it, and print the cost of a run."
+      - "A hard per-run budget: the app refuses to start a call that could go over it."
+    done_when: Each run prints its token usage and cost, and a tiny budget stops the run before any call is made.
+  - id: m4
+    title: Measure quality
+    tasks:
+      - "An evaluation set of at least 15 note snippets with what a good card must contain; a script scores a run (exact checks first, a rubric second)."
+      - "Change the prompt once, run the evaluation before and after, and record the numbers in the README."
+    done_when: The README shows a table of scores for two prompt versions and says which one you kept and why.
+rubric:
+  - id: r1
+    criterion: Using the model API
+    skill: Model APIs
+    levels:
+      Not yet: The key is in the code, or one failed call crashes the app.
+      Partly: Works on the happy path; time-outs and rate limits are not handled.
+      Meets: Key from the environment, time-outs, retries with back-off, and clear failure messages.
+      Exceeds: The provider is behind a small interface, so a second provider or a fake for tests plugs in.
+  - id: r2
+    criterion: Prompt design
+    skill: Prompt engineering
+    levels:
+      Not yet: A one-line prompt with no instructions about format or sources.
+      Partly: A reasonable prompt, but the choices are not explained or tested.
+      Meets: A clear system prompt with examples, and the reason for each instruction written down.
+      Exceeds: Prompt versions are tracked and compared with the evaluation, not by feel.
+  - id: r3
+    criterion: Structured, grounded output
+    skill: Structured outputs
+    levels:
+      Not yet: Free text parsed with string splitting.
+      Partly: JSON is requested, but invalid output or invented sources get through.
+      Meets: Pydantic validation, one retry with the error, and source sentences checked against the notes.
+      Exceeds: Uses the provider's schema-constrained output and measures how often validation still fails.
+  - id: r4
+    criterion: Tokens, context and cost
+    skill: Tokens and context windows
+    levels:
+      Not yet: No idea what a run costs; long notes fail.
+      Partly: Usage is logged, but long input or the budget is not handled.
+      Meets: Chunking within a context budget, usage and cost per run, and a hard budget.
+      Exceeds: Uses prompt caching or a cheaper model for an easy step, with the saving measured.
+  - id: r5
+    criterion: Evaluation
+    skill: AI evaluations
+    levels:
+      Not yet: Quality is judged by reading a few outputs.
+      Partly: An evaluation set exists, but it is too small or not used to decide anything.
+      Meets: At least 15 cases, a repeatable score, and a before-and-after comparison in the README.
+      Exceeds: Separates exact checks from model-graded checks and reports how much the scores vary between runs.
+stretch:
+  - "Spaced repetition: show due cards and record your answers, reusing the 3, 7 and 21 day idea from the Lab."
+  - "Export cards to Anki's CSV format."

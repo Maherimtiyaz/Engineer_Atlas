@@ -36,13 +36,14 @@ function SkillsCard({ levels, completed, solved }: { levels: SkillLevel[]; compl
   const sourceTitle = (e: SkillLevel['evidence'][number]) =>
     e.source === 'quiz' ? lessonById(c, e.sourceId)?.title ?? e.sourceId
       : e.source === 'problem' ? c.problems.find((p) => p.id === e.sourceId)?.title ?? e.sourceId
+        : e.source === 'project' ? c.projects?.find((p) => p.id === e.sourceId)?.title ?? e.sourceId
         : c.assessments.find((a) => a.id === e.sourceId)?.title ?? e.sourceId;
   return (
     <Card className="mb-4">
       <h2 className="text-lg font-semibold">Skills</h2>
       <p className="text-sm text-muted">
         {count('strong')} strong · {count('developing')} developing · {count('weak')} weak · {count('untested')} with no evidence yet.
-        Evidence comes from lesson quizzes, problems, diagnostics and stage checks; projects count from M8.
+        Evidence comes from lesson quizzes, problems, diagnostics, stage checks and completed projects.
         Strong is 80% or more, weak is under 60%.
       </p>
       <h3 className="mt-3 font-semibold">Weak skills</h3>
@@ -55,7 +56,7 @@ function SkillsCard({ levels, completed, solved }: { levels: SkillLevel[]; compl
                 <strong>{s.skill}</strong> <span className="text-muted">· {Math.round((s.level ?? 0) * 100)}% from {s.evidence.length} piece{s.evidence.length === 1 ? '' : 's'} of evidence</span>
                 {next.length > 0 && (
                   <span className="block text-sm">Next: {next.map((n, i) => (
-                    <span key={n.id}>{i > 0 && ' · '}<Link to={n.kind === 'lesson' ? `/lessons/${n.id}` : `/practice/${n.id}`}>{n.title}</Link></span>
+                    <span key={n.id}>{i > 0 && ' · '}<Link to={n.kind === 'lesson' ? `/lessons/${n.id}` : n.kind === 'project' ? `/projects/${n.id}` : `/practice/${n.id}`}>{n.title}</Link></span>
                   ))}</span>
                 )}
               </li>
@@ -99,7 +100,7 @@ export function ProgressPage() {
     try {
       const res = await importAll(db, JSON.parse(await file.text()));
       await refresh();
-      setMsg(`Imported ${res.progress} progress records, ${res.notes} notes, ${res.saved} saved resources, ${res.quizAttempts} quiz attempts, ${res.enrollments} path enrolments, ${res.assessmentAttempts} diagnostic and stage-check attempts and ${res.submissions} problem submissions. ${res.skippedOlder} older records were kept as they were.`);
+      setMsg(`Imported ${res.progress} progress records, ${res.notes} notes, ${res.saved} saved resources, ${res.quizAttempts} quiz attempts, ${res.enrollments} path enrolments, ${res.assessmentAttempts} diagnostic and stage-check attempts, ${res.submissions} problem submissions and ${res.projectAttempts} projects. ${res.skippedOlder} older records were kept as they were.`);
     } catch (e) {
       setMsg(e instanceof Error ? e.message : 'Import failed.');
     }

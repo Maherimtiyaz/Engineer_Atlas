@@ -28,7 +28,7 @@ router = APIRouter(prefix="/api", tags=["sync"])
 # The browser's IndexedDB tables that sync. "meta" carries only the current path (see the app's sync.ts).
 KINDS = frozenset({
     "progress", "notes", "saved", "quizAttempts", "enrollments", "assessmentAttempts", "videoProgress",
-    "submissions", "revisions", "meta",
+    "submissions", "revisions", "meta", "projectAttempts",
 })
 MAX_CHANGES = 500
 MAX_RECORD_BYTES = 64_000

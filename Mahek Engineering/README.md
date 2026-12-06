@@ -91,6 +91,9 @@ Without the server, your progress, notes and quiz attempts are stored only in yo
 - Stage checks (M7): a `stage_gate` assessment with a `pass_rule` (`min_score` for its questions,
   `min_problems_solved` for the stage's problems), named by a stage as `gate:`. See
   `docs/CURRICULUM_ARCHITECTURE.md` §7.
+- Projects (M8): `content/projects/*.yaml`: brief, at least 3 milestones, a rubric of at least 4 criteria with
+  the levels Not yet / Partly / Meets / Exceeds, skills and catalogue resources. A stage lists a project as
+  `{type: project, ref: <id>}`. See `docs/CURRICULUM_ARCHITECTURE.md` §8.
 - Link check: `cd tools && uv run labcontent check-links ../content --update` records results in
   `content/link-status.yaml`; the build uses its dates as "last verified".
 - Playlists: `YOUTUBE_API_KEY=... uv run labcontent playlists ../content [--only <resource-id>]` writes

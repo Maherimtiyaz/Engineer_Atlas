@@ -114,3 +114,10 @@ Code: `server/labserver/tutor/`. Model and budget: Haiku 5.5, $10 a month (DECIS
 - **Eval:** `server/evals/tutor_eval.yaml` (30 questions with expected IDs, 4 injection cases) and
   `labserver eval`. It costs real money, so it asks for confirmation and prints the cost upper bound first.
   It has not yet been run against the real model.
+
+M8 (2026-12-06) adds a **review** mode for projects. The request names a project; the learner's pasted README
+or notes travel in the `code` field and are wrapped as `<untrusted source="learner's project notes">`. A new
+read-only tool, `get_project`, returns the brief, milestones and rubric, and the system prompt asks for a
+per-criterion review that never writes the project. The server does not fetch the learner's repository. Review
+turns are logged with mode `review` and no project column (no migration). The tutor's progress summary now lists
+synced project attempts (status and levels, not the reflection or link). The eval has no review cases yet.

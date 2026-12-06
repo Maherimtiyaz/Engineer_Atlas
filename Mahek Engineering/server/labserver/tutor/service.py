@@ -34,9 +34,10 @@ class TutorError(Exception):
 @dataclass
 class Ask:
     message: str
-    mode: str = "chat"  # chat | hint | solution
+    mode: str = "chat"  # chat | hint | solution | review
     lesson_id: str | None = None
     problem_id: str | None = None
+    project_id: str | None = None
     code: str | None = None
     error: str | None = None
     test_results: str | None = None
@@ -111,8 +112,13 @@ class TutorService:
                 hint_level = min(3, state.level + 1)
             elif not req.confirm_solution:
                 raise TutorError(422, "confirm_solution", "Confirm that you want to see a full solution.")
+        elif req.mode == "review":
+            if req.project_id not in self.index.projects:
+                raise TutorError(422, "needs_project", "A review is for one of the Lab's projects.")
+            if not (req.code or "").strip():
+                raise TutorError(422, "needs_text", "Paste your README or design notes for the tutor to review.")
         elif req.mode != "chat":
-            raise TutorError(422, "bad_mode", "Mode must be chat, hint or solution.")
+            raise TutorError(422, "bad_mode", "Mode must be chat, hint, solution or review.")
 
         messages = [{"role": "user", "content": self._user_content(req, lesson_id, problem_id, hint_level)}]
         model = self.adapter.model
@@ -196,12 +202,16 @@ class TutorService:
         if problem_id:
             head.append(f"Current problem: [[{problem_id}]] {self.index.title(problem_id)} "
                         "(use get_problem to read it)")
+        if req.mode == "review" and req.project_id in self.index.projects:
+            head.append(f"Project to review: [[{req.project_id}]] {self.index.title(req.project_id)} "
+                        "(use get_project to read its rubric)")
         parts = ["\n".join(head)]
         if req.history:
             lines = [f"{h.get('role', 'learner')}: {str(h.get('text', ''))[:4000]}" for h in req.history[-10:]]
             parts.append(untrusted("earlier conversation", "\n\n".join(lines)))
         if req.code:
-            parts.append(untrusted("learner's code", req.code))
+            label = "learner's project notes" if req.mode == "review" else "learner's code"
+            parts.append(untrusted(label, req.code))
         if req.error:
             parts.append(untrusted("error output", req.error))
         if req.test_results:
@@ -221,14 +231,17 @@ class TutorService:
 
         if name == "search_content":
             kind = arg("kind") or None
-            return result(self.index.search(arg("query"), kind if kind in {"lesson", "resource", "problem", "path"}
-                                            else None))
+            kinds = {"lesson", "resource", "problem", "path", "project"}
+            return result(self.index.search(arg("query"), kind if kind in kinds else None))
         if name == "get_lesson":
             view = self.index.lesson_view(arg("lesson_id"))
             return result(view) if view else result({"error": "No lesson with that ID."}, True)
         if name == "get_problem":
             view = self.index.problem_view(arg("problem_id"))
             return result(view) if view else result({"error": "No problem with that ID."}, True)
+        if name == "get_project":
+            view = self.index.project_view(arg("project_id"))
+            return result(view) if view else result({"error": "No project with that ID."}, True)
         if name == "get_progress_summary":
             # Scoped to the signed-in learner by the server; the model cannot choose whose data it reads.
             return result(progress_summary(db, user, self.index))
@@ -301,4 +314,6 @@ def progress_summary(db: DBSession, user: User, index: ContentIndex) -> dict:
             "not_yet": sorted(p for p, r in best.items() if r == "failed"),
         },
         "revision_due": due[:30],
+        "projects": [{"id": a.get("projectId"), "status": a.get("status"), "scores": a.get("scores") or {}}
+                     for a in by_kind.get("projectAttempts", []) if a.get("projectId")][:20],
     }

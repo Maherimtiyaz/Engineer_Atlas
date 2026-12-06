@@ -1,0 +1,105 @@
+id: project.backend.bookmarks-api
+title: "Capstone: a bookmarks API with FastAPI and PostgreSQL"
+category: Backend projects
+capstone: true
+level: advanced
+est_hours: 30
+summary: A multi-user REST API with authentication, PostgreSQL, a background job, tests and a container.
+skills: [FastAPI, REST APIs, PostgreSQL, Authentication, Background jobs, API testing]
+prerequisites: [lesson.python.async.coroutines-and-the-loop, lesson.python.async.running-tasks-concurrently, lesson.cs.dbms.indexes, lesson.cs.dbms.transactions]
+resources: [fastapi-tutorial, sqlalchemy-tutorial, pg4e-course, pytest-docs, owasp-cheat-sheets, docker-learn]
+brief: |
+  Build the backend of a bookmarks service: users save links with tags, search them, and the server fetches
+  each page's title in the background. It is a small product, but it has everything a real backend has:
+  a database schema with migrations, authentication, authorisation (users only see their own data),
+  background work, tests and a container.
+
+  **Endpoints (minimum):** register, log in, log out; create, list (filter by tag, search by text,
+  paginate), update and delete bookmarks; list tags with counts.
+
+  **Rules:** FastAPI, PostgreSQL, SQLAlchemy 2 and Alembic. Passwords are hashed with a slow hash
+  (argon2 or bcrypt). Secrets come from environment variables. Every query that returns bookmarks filters
+  by the signed-in user.
+milestones:
+  - id: m1
+    title: Resource design and a first version in memory
+    tasks:
+      - "Write the API design first: resources, URLs, methods, status codes and error shape, in the README."
+      - "Implement the bookmark endpoints with Pydantic models and an in-memory store; the interactive docs show every endpoint."
+    done_when: The README design and the running API agree, including 201, 404 and 422 responses.
+  - id: m2
+    title: PostgreSQL with migrations
+    tasks:
+      - "Tables for users, bookmarks and tags (many-to-many), created by Alembic migrations, not by `create_all`."
+      - "Indexes for the queries you actually run (owner + created time, tag lookups); explain each one in a sentence."
+    done_when: "A fresh database reaches the current schema with `alembic upgrade head`, and list and search use your indexes (check with EXPLAIN)."
+  - id: m3
+    title: Authentication and ownership
+    tasks:
+      - "Registration and login with hashed passwords; sessions or short-lived tokens, your choice, with the reason written down."
+      - "Every bookmark query is scoped to the current user; a test proves user B cannot read, change or delete user A's bookmark."
+    done_when: Unauthenticated requests get 401, other users' resources get 404, and no password or token is ever logged.
+  - id: m4
+    title: Background title fetching
+    tasks:
+      - "After a bookmark is created, fetch the page title outside the request (a background task or a small job table with a worker)."
+      - "Time-outs, a size limit and no following of redirects to private addresses; failures leave the bookmark usable."
+    done_when: Creating a bookmark returns quickly, and the title appears shortly after; a slow or broken site does not break anything.
+  - id: m5
+    title: Tests and a container
+    tasks:
+      - "`pytest` against a real PostgreSQL test database: endpoints, auth, ownership and pagination."
+      - "A Dockerfile and a compose file that start the API and PostgreSQL; the README shows how to run everything."
+    done_when: "`docker compose up` gives a working API, and the test suite passes from a clean checkout."
+rubric:
+  - id: r1
+    criterion: API design
+    skill: REST APIs
+    levels:
+      Not yet: Verbs in URLs, 200 for everything, inconsistent error bodies.
+      Partly: Mostly resource-oriented, but status codes or pagination are inconsistent.
+      Meets: Consistent resources, status codes and one error shape; pagination and filtering documented.
+      Exceeds: Also handles idempotency or conditional requests deliberately, with the reasoning written down.
+  - id: r2
+    criterion: FastAPI structure
+    skill: FastAPI
+    levels:
+      Not yet: Everything in one file with globals for the database.
+      Partly: Routers exist, but the database session and settings are not injected.
+      Meets: Routers, dependencies for the session and current user, settings from the environment.
+      Exceeds: Lifespan-managed resources and a clean split that makes adding a resource routine.
+  - id: r3
+    criterion: Schema, migrations and queries
+    skill: PostgreSQL
+    levels:
+      Not yet: Tables made by hand or by create_all; no constraints.
+      Partly: Migrations exist, but constraints or indexes are missing for real queries.
+      Meets: Migrations, foreign keys, unique constraints and justified indexes; no N+1 queries on list.
+      Exceeds: Search uses PostgreSQL full-text search with a GIN index, measured with EXPLAIN ANALYZE.
+  - id: r4
+    criterion: Authentication and authorisation
+    skill: Authentication
+    levels:
+      Not yet: Plain or fast-hashed passwords, or data visible across users.
+      Partly: Hashing is right, but some endpoint skips the ownership check.
+      Meets: Slow password hashing, scoped queries everywhere, and tests for cross-user access.
+      Exceeds: Rate-limited login and a short threat model in the README.
+  - id: r5
+    criterion: Background work
+    skill: Background jobs
+    levels:
+      Not yet: The title is fetched inside the request.
+      Partly: Fetched in the background, but failures or slow sites can hang or crash it.
+      Meets: Out of the request, with time-outs, limits and safe failure.
+      Exceeds: A job table with retries and back-off, survives a restart.
+  - id: r6
+    criterion: Tests
+    skill: API testing
+    levels:
+      Not yet: No automated tests.
+      Partly: Happy-path tests only, or tests against SQLite while production uses PostgreSQL.
+      Meets: Tests against PostgreSQL cover auth, ownership, validation and pagination.
+      Exceeds: Tests run in CI on every push, and coverage of the important paths is measured.
+stretch:
+  - "Import and export bookmarks as a browser bookmarks HTML file."
+  - "Shared, read-only tag pages with an expiring link."

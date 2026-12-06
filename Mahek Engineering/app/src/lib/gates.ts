@@ -1,4 +1,4 @@
-import { stageLessonIds } from './catalog';
+import { stageLessonIds, stageProjectIds } from './catalog';
 import type { AssessmentAttemptRow, SubmissionRow } from './db';
 import { isCorrect } from './quiz';
 import type { Assessment, Catalog, PassRule, Stage } from './types';
@@ -103,9 +103,20 @@ export const STAGE_STATE_LABEL: Record<StageState, string> = {
   planned: 'Planned', not_started: 'Not started', in_progress: 'In progress', check_due: 'Stage check due', complete: 'Complete',
 };
 
-/** A stage's state from its lessons and its gate. A stage with neither lessons nor a gate is 'planned'. */
-export function stageState(catalog: Catalog, stage: Stage, completed: ReadonlySet<string>, gate: GateStatus | null): StageState {
-  const lessons = stageLessonIds(catalog, stage);
+/**
+ * A stage's state from its items (lessons, and from M8 projects) and its gate. A project item is complete when its
+ * attempt is marked complete. A stage with no items and no gate is 'planned'.
+ */
+export function stageState(
+  catalog: Catalog, stage: Stage, completed: ReadonlySet<string>, gate: GateStatus | null,
+  completedProjects: ReadonlySet<string> = new Set(),
+): StageState {
+  const items = [...stageLessonIds(catalog, stage), ...stageProjectIds(stage)];
+  const done = new Set([...completed, ...completedProjects]);
+  return itemsState(items, done, gate);
+}
+
+function itemsState(lessons: string[], completed: ReadonlySet<string>, gate: GateStatus | null): StageState {
   if (!lessons.length && !gate) return 'planned';
   const lessonsDone = lessons.filter((id) => completed.has(id)).length;
   const allLessons = lessonsDone === lessons.length;
