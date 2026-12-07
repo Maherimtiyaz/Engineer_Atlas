@@ -49,3 +49,62 @@ Finish one primer, then learn where others differ and why.
 ## Questions for a teacher
 -
 ```
+
+## 2026-12-07
+
+```
+# 0.2 Fiqh of worship — Day 2: water and impurity (najāsah)
+Date: 2026-12-07
+
+## Why purification comes first
+- "Purity is half of faith" (Muslim 223).
+- Prayer is not valid without purity, so every primer begins here.
+
+## Two kinds of impurity (keep them apart)
+- ḥadath: a state (minor: needs wuḍūʾ; major: needs ghusl).
+  Removed by washing parts of the body with purifying water.
+- najāsah: a physical impure substance on the body, clothes or place.
+  Removed by washing it away until it is gone.
+
+## Water
+- Water from the sky and the earth is purifying in itself
+  (al-Furqān 25:48; al-Anfāl 8:11). Sea water too: "Its water is pure
+  and its dead (animals) are lawful" (Abū Dāwūd 83).
+- Most primers divide water into: purifying (ṭahūr), pure but not
+  purifying (ṭāhir, e.g. water already used for wuḍūʾ in some schools,
+  or water changed by something pure), and impure (najis).
+  The exact list differs: copy your primer's list below.
+- When does a lot of water become impure? The schools differ:
+  - Shāfiʿīs and Ḥanbalīs use the measure of two qullahs (the ḥadīth in
+    Abū Dāwūd 63): above it, water stays pure unless its colour, taste
+    or smell changes.
+  - Ḥanafīs separate "much" from "little" water by other measures
+    given in their manuals.
+  - Mālikīs: water becomes impure only if its colour, taste or smell
+    changes, whatever the amount.
+  Learn your own school's rule; this list is only so you know others exist.
+
+## Najāsah (from my primer)
+- Examples most schools agree on: human urine and faeces, flowing blood,
+  pig, and carrion (with exceptions such as fish and locusts).
+- Some schools grade impurities: Ḥanafīs speak of heavy (ghalīẓah) and
+  light (khafīfah); Shāfiʿīs of heavy (mughallaẓah: dog and pig),
+  light (mukhaffafah) and middle (mutawassiṭah).
+
+## My primer's lists (fill in)
+- Types of water: ______
+- Impure substances: ______
+- How each is washed away: ______
+- Page / chapter: ______
+
+## Definitions
+- ṭahārah: purification   - ḥadath: ritual state of impurity
+- najāsah: impure substance  - ṭahūr: purifying   - ṭāhir: pure
+- qullah: a measure of volume used in the ḥadīth on water
+
+## Tajwīd (alongside)
+- What lesson 11 covered: ______
+
+## Questions for a teacher
+-
+```

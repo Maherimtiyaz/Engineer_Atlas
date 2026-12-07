@@ -31,3 +31,9 @@ Compiled from the daily plans. Add your own notes under each day.
 1. Why do the routes no longer need `HTTPException`, and when is 409 the right code?
 2. Why save the chat after every turn instead of only when you quit?
 3. What confused me today?
+
+## 2026-12-07 (Day 6)
+
+1. Why does each test start with an empty store? What would go wrong without the fixture?
+2. What makes a prompt "clear", and where does a role go?
+3. What confused me today?
