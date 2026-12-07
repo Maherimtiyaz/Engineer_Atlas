@@ -1,6 +1,84 @@
 {
  "days": [
   {
+   "date": "2026-12-07",
+   "summary": "Most-upvoted papers on Hugging Face Daily Papers.",
+   "items": [
+    {
+     "kind": "paper",
+     "title": "ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments",
+     "url": "https://huggingface.co/papers/2612.04464",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "Can an agent carry out a full day of organizational work correctly without supervision? Such work requires an agent to infer obligations, reprioritize ongoing work as conditions change, and coordinate with colleagues under time constraints. Existing agent benc…"
+    },
+    {
+     "kind": "paper",
+     "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+     "url": "https://huggingface.co/papers/2612.07395",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "effattn",
+     "note": "Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups. On modern GPUs, realized efficiency is governed by matrix-units arithmetic intensity, special-function…"
+    },
+    {
+     "kind": "paper",
+     "title": "CodeV: Taming Video Generation via Agentic Coding",
+     "url": "https://huggingface.co/papers/2612.07890",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "Recent advances in video generation are shifting the paradigm from coarse-grained synthesis toward fine-grained directorial control. However, existing models still struggle to satisfy complex, compositional constraints, particularly in achieving fine-grained i…"
+    },
+    {
+     "kind": "paper",
+     "title": "Toward Social World Models: Emergent Stories and Playable Cinematic Worlds",
+     "url": "https://huggingface.co/papers/2611.35062",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "We envision social world models that sustain persistent, evolving virtual societies, where autonomous characters accumulate experiences, develop relationships, and create stories that people can watch, enter, and influence. Realizing this vision requires prese…"
+    },
+    {
+     "kind": "paper",
+     "title": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
+     "url": "https://huggingface.co/papers/2612.07628",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "mechinterp",
+     "note": "Video world models show plausible generation following interactive inputs, yet their outcomes can disagree with distant history. To our knowledge, we are the first to study this gap over hours of play: in Pokémon Emerald, choices made minutes to hours earlier …"
+    },
+    {
+     "kind": "paper",
+     "title": "Inverse VFX: Recovering Executable Effect Trees from Text and Video",
+     "url": "https://huggingface.co/papers/2612.03822",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "Generative models now produce convincing 3D assets and 4D dynamics, yet the real-time visual effects (VFX) used throughout games and film remain challenging. Video generators output pixels that cannot be edited, and large language models (LLMs) that write engi…"
+    },
+    {
+     "kind": "paper",
+     "title": "EasySwitch: Flexible Reference Switching for Long-Horizon Consistent Streaming Avatars",
+     "url": "https://huggingface.co/papers/2612.05000",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "rag",
+     "note": "EasySwitch decouples persistent reference storage from content-dependent reference use to improve reference fidelity, avatar similarity, and visual quality in streaming avatar generation with switching and revisiting."
+    },
+    {
+     "kind": "paper",
+     "title": "VideoPkg: Bringing Code-as-Action to Small Video Agents",
+     "url": "https://huggingface.co/papers/2612.06392",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "VideoPkg and a Code-as-Action Video Harness enable small vision-language agents to perform video reasoning via executable code, with supervised fine-tuning and reinforcement learning improving long-video understanding and video deep research."
+    }
+   ]
+  },
+  {
    "date": "2026-12-05",
    "summary": "Most-upvoted papers on Hugging Face Daily Papers.",
    "items": [
