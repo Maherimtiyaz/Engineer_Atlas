@@ -12,8 +12,12 @@ stages:
       - {type: lesson, ref: lesson.python.async.running-tasks-concurrently}
   - id: stage.pbe.fastapi-rest
     title: FastAPI and REST
+    gate: assessment.gate.fastapi-rest
     topics: [FastAPI, REST APIs, API testing]
-    planned: true
+    items:
+      - {type: lesson, ref: lesson.backend.fastapi.path-operations}
+      - {type: lesson, ref: lesson.backend.fastapi.rest-and-errors}
+      - {type: lesson, ref: lesson.backend.fastapi.dependencies-and-testing}
   - id: stage.pbe.postgres
     title: PostgreSQL and data
     topics: [PostgreSQL, Database design, Indexing, Transactions]

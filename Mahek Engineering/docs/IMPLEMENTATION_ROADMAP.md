@@ -188,6 +188,13 @@ model; see M6).**
   the monthly cap; `labserver spend` shows spend per month.
 - [ ] Deployment: waits for D2 (host) and approval.
 
+**Content writing (runs in parallel).** Status 2026-12-07:
+- [x] Python Backend Engineer, stage "FastAPI and REST": course `course.backend.fastapi` with three lessons
+  (path operations; REST methods, status codes and errors; dependencies and testing with TestClient) and an
+  8-question stage check, `assessment.gate.fastapi-rest`. Every code sample was run against FastAPI 0.165.1.
+  The only reference is the FastAPI tutorial, plus the pytest docs for testing; both were already in the catalogue and link-checked.
+- [ ] Still planned on that path: PostgreSQL and data; Auth, testing and background jobs; Deploy and observe.
+
 ## 3. MVP
 M1 + M2 + M3 + M4 + M5a: static, $0/month. See `PRODUCT_REQUIREMENTS.md` §5.
 

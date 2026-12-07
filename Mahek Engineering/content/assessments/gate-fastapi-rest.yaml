@@ -1,0 +1,49 @@
+id: assessment.gate.fastapi-rest
+kind: stage_gate
+title: Stage check - FastAPI and REST
+intro: >
+  Eight questions on the three FastAPI lessons. Pass mark: 6 of 8 (75%). You can retake it at any time;
+  your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.fastapi.1
+    stem: "`@app.get(\"/books/{book_id}\")` with `def read(book_id: int, lang: str = \"en\")`. The request is `GET /books/3?lang=fr`. What does the function receive?"
+    options: ["book_id=\"3\", lang=\"fr\"", "book_id=3, lang=\"fr\"", "book_id=3, lang=\"en\"", "A 422 error, because lang is not in the path"]
+    answer: 1
+    explanation: The path value is converted to the declared int, and lang is a query parameter that overrides its default.
+  - id: gq.fastapi.2
+    stem: A POST body is missing a required field of the Pydantic model. What happens?
+    options: ["Your function runs with the field set to None", "FastAPI returns 422 before your function runs, naming the missing field", "FastAPI returns 500", "FastAPI returns 400 with no details"]
+    answer: 1
+    explanation: Validation runs first; the 422 response lists each failing field and its location.
+  - id: gq.fastapi.3
+    stem: A client asks to create a user whose email is already taken. Which status code is the best fit?
+    options: ["400 Bad Request", "404 Not Found", "409 Conflict", "500 Internal Server Error"]
+    answer: 2
+    explanation: The request is well formed but clashes with the current state of the server, which is what 409 means.
+  - id: gq.fastapi.4
+    stem: Which path follows REST conventions for deleting the note with id 7?
+    options: ["`POST /deleteNote?id=7`", "`GET /notes/7/delete`", "`DELETE /notes/7`", "`DELETE /notes?action=delete&id=7`"]
+    answer: 2
+    explanation: The path names the resource and the method names the action.
+  - id: gq.fastapi.5
+    stem: How do you stop an endpoint from returning a `password_hash` field that is in the stored record?
+    options: ["Delete the field from the database", "Declare a `response_model` that does not include it", "Return a string instead of a dict", "Set `status_code=204`"]
+    answer: 1
+    explanation: The response model filters the output to the declared fields, so internal fields never reach the client.
+  - id: gq.fastapi.6
+    stem: "What does `raise HTTPException(status_code=404, detail=\"Not found.\")` send to the client?"
+    options: ["Status 404 with the body `{\"detail\": \"Not found.\"}`", "Status 500 with a traceback", "Status 200 with `null`", "Nothing; the connection is closed"]
+    answer: 0
+    explanation: HTTPException becomes a response with that status code and the detail in a JSON body.
+  - id: gq.fastapi.7
+    stem: Which statements about `TestClient` and dependency overrides are true? Select all that apply.
+    options: ["TestClient runs the app in the same process, without a server", "Overrides replace a dependency only while they are set", "Overrides change the code of the endpoint", "Overrides should be cleared after each test"]
+    answers: [0, 1, 3]
+    explanation: Overrides swap what FastAPI calls without touching the endpoint; clearing them keeps tests independent.
+  - id: gq.fastapi.8
+    stem: Which status code means "it worked, and there is no response body"?
+    options: ["200", "201", "204", "202"]
+    answer: 2
+    explanation: 204 No Content is the usual answer to a successful DELETE.

@@ -1,0 +1,15 @@
+id: course.backend.fastapi
+title: FastAPI and REST
+track: backend
+level: intermediate
+summary: Build a small JSON API with FastAPI, design it the REST way, and test it without starting a server.
+chapters:
+  - id: chapter.backend.fastapi.endpoints
+    title: Endpoints and REST design
+    lessons:
+      - lesson.backend.fastapi.path-operations
+      - lesson.backend.fastapi.rest-and-errors
+  - id: chapter.backend.fastapi.testing
+    title: Dependencies and tests
+    lessons:
+      - lesson.backend.fastapi.dependencies-and-testing
