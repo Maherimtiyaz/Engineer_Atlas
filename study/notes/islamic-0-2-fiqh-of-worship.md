@@ -108,3 +108,50 @@ Date: 2026-12-07
 ## Questions for a teacher
 -
 ```
+
+## 2026-12-08
+
+```
+# 0.2 Fiqh of worship — Day 3: wuḍūʾ
+Date: 2026-12-08
+
+## The evidence
+- The wuḍūʾ verse (al-Māʾidah 5:6): wash the face, the arms to the
+  elbows, wipe the head, wash the feet to the ankles.
+- "Allah does not accept the prayer of one who is in a state of ḥadath
+  until he performs wuḍūʾ" (Bukhārī 135).
+- ʿUthmān showed how the Prophet ﷺ performed wuḍūʾ (Bukhārī 159).
+
+## Integrals (farāʾiḍ / arkān): the schools count differently
+- Ḥanafī, 4: wash the face, the arms to the elbows, wipe a quarter of
+  the head, wash the feet.
+- Shāfiʿī, 6: the four, plus intention and correct order.
+- Mālikī, 7: the four (wiping the whole head), plus intention, rubbing
+  (dalk) and continuity.
+- Ḥanbalī, 6: the four, plus order and continuity, with intention as a
+  condition. Ḥanbalīs also count rinsing the mouth and nose as part of
+  washing the face.
+- Mine (from my primer): ______
+
+## Sunnahs of wuḍūʾ (from my primer)
+- Common ones: saying bismillāh, washing the hands first, siwāk,
+  rinsing the mouth and nose (sunnah in most schools), three times
+  each, starting with the right.
+- My primer's list: ______
+
+## Practise
+- Perform wuḍūʾ slowly once, following my primer's order, and tick
+  each integral and sunnah as you do it.
+- Missed or unsure: ______
+
+## Definitions
+- wuḍūʾ: ablution   - farḍ / rukn: integral   - sunnah: recommended act
+- niyyah: intention   - tartīb: order   - muwālāh: continuity
+- dalk: rubbing   - masḥ: wiping
+
+## Tajwīd (alongside)
+- What lesson 12 covered: ______
+
+## Questions for a teacher
+-
+```

@@ -37,3 +37,9 @@ Compiled from the daily plans. Add your own notes under each day.
 1. Why does each test start with an empty store? What would go wrong without the fixture?
 2. What makes a prompt "clear", and where does a role go?
 3. What confused me today?
+
+## 2026-12-08 (Day 7, review)
+
+1. Which backend part did you forget most, and why do you think it didn't stick?
+2. Explain the request you send to Claude (model, max_tokens, system, messages) without looking.
+3. What confused me this week?
