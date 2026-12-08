@@ -3,13 +3,21 @@
 Started 2026-12-02. 12 weeks, 3 hours a day. **This roadmap is fixed: it only changes if you ask.**
 
 ## How every day works (always the same)
+How tasks are designed and when they advance: `study/ENGINEERING_MODE.md` (build first).
 1. **DSA, 20 min:** one LeetCode problem.
-2. **Backend, 80 min:** one goal. Watch one thing (or nothing), do up to 5 steps, check it works.
-3. **AI, 80 min:** one goal. Watch one thing, do up to 5 steps, check it works.
-4. **10 min:** answer 3 questions in your notes, commit to your repo `ai-engineering-lab`.
+2. **Backend, 80 min:** one build task: WHAT, WHY, CONSTRAINTS, up to 5 BUILD steps, TEST, DONE WHEN.
+   A resource is linked only if the build needs it.
+3. **AI, 80 min:** the same shape.
+4. **Notes, 10 min:** answer 3 questions in your notes, commit to your repo `ai-engineering-lab`.
 
-Every block has a **"Done when"** line. If you reach it, the day is finished. If you don't, tomorrow
-continues the same goal; nothing moves ahead without you.
+Every block has a **DONE WHEN** check. Each task's status is tracked (not started, in progress, blocked,
+implemented, tested, verified). A new day never marks unfinished work as done, and partial progress is
+kept. A task advances when its outcome is verified; if it stalls, it is diagnosed and cut down, so you
+are never stuck on the same task for long.
+
+**Day 7 of every week is an engineering challenge:** a small system built on your own from
+requirements and acceptance tests, with no solution given, then a review of your decisions and targeted
+work for the next week.
 
 ## Where this goes
 - **Backend:** you build one Notes API. Weeks 1–4 you build what you already learned from Sriniously;
@@ -27,9 +35,9 @@ continues the same goal; nothing moves ahead without you.
 | 4 | Split the app into files (routes, models, storage) | System prompts, `max_tokens`, `stop_reason` |
 | 5 | Error handling and status codes; settings from `.env` | Save a chat to a JSON file and load it again |
 | 6 | First tests with pytest | Prompting basics (clear instructions, roles) |
-| 7 | Review: rebuild the API from memory | Review: rebuild the chat from memory |
+| 7 | Review: rebuild the API from memory (Week 1 used the older review format) | Review: rebuild the chat from memory |
 
-## Courses
+## Courses (targeted resources: used when a build needs them, never just because they are next)
 - **Backend, weeks 1–4:** no new lectures. You already finished Sriniously's *Backend from First
   Principles*; if you forget something, rewatch only that lecture (number given in the table).
 - **Backend, weeks 5–12 (new, intermediate):**
@@ -69,3 +77,5 @@ continues the same goal; nothing moves ahead without you.
 ## Starter code (tested)
 - `study/projects/backend-basics/`: `raw_server.py` (no framework) and `app.py` (FastAPI)
 - `study/projects/chat-cli/`: `hello.py` and `chat.py`
+- From Week 2 on, new starter code is a skeleton plus acceptance tests; you write the core logic. The
+  earlier folders above are complete examples and stay as they are. A full reference is given when you ask.

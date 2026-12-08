@@ -68,6 +68,64 @@
         "howcomp"
       ],
       "note": "Atlas is now a reference map; topics are pulled in when the build needs them."
+    },
+    "progress": {
+      "rules": "study/ENGINEERING_MODE.md (Progression). Status-based, not date-based. Added 2026-12-08; older keys (week, day, backend.next, ai_track.next, the done lists) are kept as before.",
+      "statuses": [
+        "not_started",
+        "in_progress",
+        "blocked",
+        "implemented",
+        "tested",
+        "verified"
+      ],
+      "tasks": {
+        "backend": {
+          "id": "W2D1",
+          "title": "Service layer between routes and storage",
+          "status": "not_started",
+          "evidence": null,
+          "next_step": "Start W2D1 (see backend.next)",
+          "plans_without_progress": 0,
+          "updated": "2026-12-08"
+        },
+        "ai": {
+          "id": "W2D1",
+          "title": "Prompt tutorial ch. 4: separating data and instructions",
+          "status": "not_started",
+          "evidence": null,
+          "next_step": "Start W2D1 (see ai_track.next)",
+          "plans_without_progress": 0,
+          "updated": "2026-12-08"
+        },
+        "dsa": {
+          "id": "LC128",
+          "title": "128 Longest Consecutive Sequence",
+          "status": "not_started",
+          "evidence": null,
+          "next_step": "Solve it",
+          "plans_without_progress": 0,
+          "updated": "2026-12-08"
+        }
+      },
+      "unverified_history": {
+        "note": "Week 1 entries in backend.done, ai_track.done and neetcode_done were added by the daily schedule (the log marks them 'planned'), not from evidence. They stay as history; their real status is unknown until the learner reports results or the Week 2 challenge exercises them. Do not count them as verified.",
+        "items": [
+          "W1D1",
+          "W1D2",
+          "W1D3",
+          "W1D4",
+          "W1D5",
+          "W1D6",
+          "W1D7",
+          "neetcode_done (8 problems)"
+        ]
+      },
+      "challenge": {
+        "next": "Week 2 Day 7",
+        "format": "study/TEMPLATE.md (Day 7 variant)",
+        "results": []
+      }
     }
   },
   "log": [
