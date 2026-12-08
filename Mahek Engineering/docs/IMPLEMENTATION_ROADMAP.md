@@ -193,7 +193,18 @@ model; see M6).**
   (path operations; REST methods, status codes and errors; dependencies and testing with TestClient) and an
   8-question stage check, `assessment.gate.fastapi-rest`. Every code sample was run against FastAPI 0.165.1.
   The only reference is the FastAPI tutorial, plus the pytest docs for testing; both were already in the catalogue and link-checked.
-- [ ] Still planned on that path: PostgreSQL and data; Auth, testing and background jobs; Deploy and observe.
+- [x] Python Backend Engineer, stage "PostgreSQL and data" (2026-12-08): course `course.backend.data` with three
+  new lessons (SQL from Python with psycopg: parameters and transactions; models and queries with the
+  SQLAlchemy ORM, including N+1 and `selectinload`; a session per request in FastAPI, constraint errors as 409,
+  tests against a separate database). The stage reuses the CS Fundamentals notes on ACID and indexes, and has
+  an 8-question stage check, `assessment.gate.postgres-data`. Every code sample and exercise claim was run
+  against PostgreSQL 16 with psycopg 3.3.9, SQLAlchemy 2.1.10 and FastAPI 0.165.1. References are the
+  PostgreSQL tutorial, the SQLAlchemy 2.0 tutorial and the FastAPI tutorial, all already link-checked.
+- [x] Fixes (2026-12-08): on a phone the header used to wrap into about five rows; each nav row now stays on one line and scrolls
+  sideways (three rows in total). The home page counted 45 "practice problems" while My Progress counted 42;
+  the home page now lists 42 problems to solve and 3 debugging challenges, and My Progress says that
+  debugging challenges are not counted.
+- [ ] Still planned on that path: Auth, testing and background jobs; Deploy and observe.
 
 ## 3. MVP
 M1 + M2 + M3 + M4 + M5a: static, $0/month. See `PRODUCT_REQUIREMENTS.md` §5.

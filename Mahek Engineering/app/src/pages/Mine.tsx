@@ -127,7 +127,7 @@ export function ProgressPage() {
         <Card>
           <h2 className="text-lg font-semibold">Practical</h2>
           <p className="mt-1 text-3xl font-bold">{[...solvedIds].filter((id) => solveProblems.some((p) => p.id === id)).length} / {solveProblems.length}</p>
-          <p className="text-sm text-muted">Problems solved, in {patternsStarted} of {patterns.length} patterns. <Link to="/practice">Practice</Link></p>
+          <p className="text-sm text-muted">Problems solved (debugging challenges not counted), in {patternsStarted} of {patterns.length} patterns. <Link to="/practice">Practice</Link></p>
         </Card>
       </div>
       {records.status === 'ready' && (() => {

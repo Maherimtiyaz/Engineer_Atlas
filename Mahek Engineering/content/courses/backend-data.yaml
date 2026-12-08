@@ -1,0 +1,15 @@
+id: course.backend.data
+title: PostgreSQL from Python
+track: backend
+level: intermediate
+summary: Talk to PostgreSQL safely from Python, model data with the SQLAlchemy ORM, and give every FastAPI request its own session.
+chapters:
+  - id: chapter.backend.data.sql
+    title: SQL from Python
+    lessons:
+      - lesson.backend.data.sql-from-python
+  - id: chapter.backend.data.orm
+    title: The ORM and FastAPI
+    lessons:
+      - lesson.backend.data.sqlalchemy-orm
+      - lesson.backend.data.sqlalchemy-in-fastapi

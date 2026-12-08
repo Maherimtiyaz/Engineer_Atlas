@@ -81,7 +81,7 @@ export function Layout() {
             <Link to="/" className="mr-2 flex items-center text-lg font-bold text-text no-underline">
               <span className="brand-mark" aria-hidden>&gt;_</span>Mahek&apos;s Engineering Lab
             </Link>
-            <nav aria-label="Utilities" className="ml-auto flex flex-wrap items-center gap-1">
+            <nav aria-label="Utilities" className="nav-row -ml-2.5 flex w-full flex-wrap items-center gap-1 sm:ml-auto sm:w-auto">
               {UTILITIES.map((l) => (
                 <NavLink key={l.to} to={l.to} className={linkClass} aria-keyshortcuts={l.to === '/search' ? 'Control+K' : undefined}>
                   {l.label}{l.to === '/search' && <kbd aria-hidden className="ml-1.5 hidden sm:inline">Ctrl K</kbd>}
@@ -101,7 +101,7 @@ export function Layout() {
               </label>
             </nav>
           </div>
-          <nav aria-label="Main" className="-ml-2.5 mt-2 flex flex-wrap gap-1">
+          <nav aria-label="Main" className="nav-row -ml-2.5 mt-2 flex flex-wrap gap-1">
             {PRIMARY.map((l) => <NavLink key={l.to} to={l.to} end={l.to === '/'} className={linkClass}>{l.label}</NavLink>)}
           </nav>
         </div>

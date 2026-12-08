@@ -55,7 +55,7 @@ test('a stage check shows what to review when it fails, and a pass counts on eve
   const stage = page.getByRole('heading', { name: 'Advanced Python' }).locator('../..');
   await expect(stage).toContainText('Stage check: passed');
   await expect(stage).toContainText('In progress');
-  await expect(page.getByText('0 of 3 available stages complete.', { exact: false })).toBeVisible();
+  await expect(page.getByText('0 of 4 available stages complete.', { exact: false })).toBeVisible();
 
   // The AI path's "Python for AI apps" stage uses the same check.
   await page.goto('./#/paths/path.ai-engineer-with-python');

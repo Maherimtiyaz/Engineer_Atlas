@@ -20,8 +20,14 @@ stages:
       - {type: lesson, ref: lesson.backend.fastapi.dependencies-and-testing}
   - id: stage.pbe.postgres
     title: PostgreSQL and data
+    gate: assessment.gate.postgres-data
     topics: [PostgreSQL, Database design, Indexing, Transactions]
-    planned: true
+    items:
+      - {type: lesson, ref: lesson.backend.data.sql-from-python}
+      - {type: lesson, ref: lesson.cs.dbms.acid}
+      - {type: lesson, ref: lesson.cs.dbms.indexes}
+      - {type: lesson, ref: lesson.backend.data.sqlalchemy-orm}
+      - {type: lesson, ref: lesson.backend.data.sqlalchemy-in-fastapi}
   - id: stage.pbe.auth-testing-jobs
     title: Auth, testing and background jobs
     topics: [Authentication, Authorization, Testing, Background jobs]

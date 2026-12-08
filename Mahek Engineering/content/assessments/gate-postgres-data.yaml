@@ -1,0 +1,53 @@
+id: assessment.gate.postgres-data
+kind: stage_gate
+title: Stage check - PostgreSQL and data
+intro: >
+  Eight questions on this stage: SQL from Python, ACID, indexes, the SQLAlchemy ORM and sessions in FastAPI.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.data.1
+    stem: Which line is safe when `email` comes from a request?
+    options:
+      - "`conn.execute(f\"SELECT * FROM users WHERE email = '{email}'\")`"
+      - "`conn.execute(\"SELECT * FROM users WHERE email = '\" + email + \"'\")`"
+      - "`conn.execute(\"SELECT * FROM users WHERE email = %s\", (email,))`"
+      - "`conn.execute(\"SELECT * FROM users WHERE email = '%s'\" % email)`"
+    answer: 2
+    explanation: Only the parameterised form sends the value separately from the SQL. The other three paste input into the query.
+  - id: gq.data.2
+    stem: An order endpoint inserts an order row and then decrements stock. The stock update fails a CHECK constraint. With both statements in one transaction, what is stored?
+    options: ["The order, without the stock change", "Nothing from this request", "The stock change only", "Both, because the order was inserted first"]
+    answer: 1
+    explanation: Atomicity. A failed statement rolls back the whole transaction, so no order exists without its stock change.
+  - id: gq.data.3
+    stem: Which ACID property promises that a change survives a crash once COMMIT has returned?
+    options: ["Atomicity", "Consistency", "Isolation", "Durability"]
+    answer: 3
+    explanation: PostgreSQL syncs the write-ahead log to disk before it acknowledges the commit.
+  - id: gq.data.4
+    stem: "`GET /users/{id}/notes` is slow on a large table. `EXPLAIN` shows a sequential scan on `notes` filtering on `user_id`. What is the most likely fix?"
+    options: ["Add an index on notes(user_id)", "Add more columns to notes", "Use SELECT * instead of naming columns", "Move the query into a transaction"]
+    answer: 0
+    explanation: A filter on an unindexed column scans every row. PostgreSQL does not index foreign key columns automatically.
+  - id: gq.data.5
+    stem: An endpoint returns 30 posts, and the response includes `post.author.name` for each. The logs show 31 SELECT statements. What is happening?
+    options: ["The connection pool is too small", "Lazy loading: one query for the posts and one per post for its author (N+1)", "PostgreSQL retries each query", "The session commits after every row"]
+    answer: 1
+    explanation: Each first access to `post.author` runs a query. A loader option such as `selectinload` or a join removes them.
+  - id: gq.data.6
+    stem: What does `session.rollback()` do?
+    options: ["Deletes every row the session ever wrote", "Throws away the session's uncommitted changes and ends its transaction", "Closes the database server", "Undoes the last committed transaction"]
+    answer: 1
+    explanation: Rollback only affects work not yet committed. Committed data stays committed.
+  - id: gq.data.7
+    stem: In FastAPI, why should each request get its own session from a `yield` dependency instead of one global session?
+    options: ["A global session is not allowed by Python", "Requests run concurrently; a shared session would mix their changes and transactions, and the yield closes each one when its request ends", "Sessions cannot be reused at all", "It makes responses smaller"]
+    answer: 1
+    explanation: A session is a unit of work for one request. The dependency gives each request its own and cleans it up afterwards.
+  - id: gq.data.8
+    stem: Creating a user with a taken email raises `IntegrityError` on commit. What should the endpoint do?
+    options: ["Ignore it and return 201", "Roll back and return 409 Conflict", "Return 500 so the client retries", "Retry the same insert until it works"]
+    answer: 1
+    explanation: The UNIQUE constraint caught a real conflict with existing data. Roll back the session, then tell the client with 409.

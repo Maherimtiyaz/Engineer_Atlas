@@ -16,7 +16,8 @@ const STEPS: Array<{ icon: IconName; title: string; text: string }> = [
 function Stats({ c }: { c: Catalog }) {
   const items: Array<[number, string]> = [
     [c.lessons.length, 'lessons'],
-    [c.problems.length, 'practice problems'],
+    [c.problems.filter((p) => p.kind === 'solve').length, 'problems to solve'],
+    [c.problems.filter((p) => p.kind === 'debug').length, 'debugging challenges'],
     [(c.projects ?? []).length, 'projects and capstones'],
     [c.paths.length, 'career paths'],
   ];
