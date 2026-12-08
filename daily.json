@@ -1,6 +1,84 @@
 {
  "days": [
   {
+   "date": "2026-12-08",
+   "summary": "Most-upvoted papers on Hugging Face Daily Papers.",
+   "items": [
+    {
+     "kind": "paper",
+     "title": "Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming",
+     "url": "https://huggingface.co/papers/2612.05429",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "posttrain",
+     "note": "Vidu S3 is a family of real-time 1080p video models for character interaction, video editing, and code-driven gaming, built on mixture-of-experts backbones and supporting synchronized stereo views for spatial interaction."
+    },
+    {
+     "kind": "paper",
+     "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds",
+     "url": "https://huggingface.co/papers/2612.11222",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "diffusion",
+     "note": "A programmable driving world model couples city-scale traffic simulation with video generation to ground both streets and traffic, enabling what-if questions about real cities."
+    },
+    {
+     "kind": "paper",
+     "title": "Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots",
+     "url": "https://huggingface.co/papers/2612.05701",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "rlbasics",
+     "note": "A six-level framework for embodied intelligence evaluates how deployed systems retain and improve capabilities, and an audit of 24 systems finds no public evidence meeting full criteria for sustained autonomous improvement due to short physical runs and missin…"
+    },
+    {
+     "kind": "paper",
+     "title": "ManyUp: Multi-View Any Feature Upsampling",
+     "url": "https://huggingface.co/papers/2612.10935",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "mechinterp",
+     "note": "Lifting 2D features from pretrained visual foundation models (VFMs) onto reconstructed 3D geometry is a compelling paradigm for open-world 3D scene understanding, yet it faces two tightly coupled challenges: coarse patch resolution and cross-view inconsistency…"
+    },
+    {
+     "kind": "paper",
+     "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
+     "url": "https://huggingface.co/papers/2612.11007",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "rlbasics",
+     "note": "Robot datasets continue to grow, yet a new embodiment can still lack training data for tasks already demonstrated on other robots. Differences in mechanics, action interfaces, and camera observations limit the transfer of these recordings, creating a gap betwe…"
+    },
+    {
+     "kind": "paper",
+     "title": "UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes",
+     "url": "https://huggingface.co/papers/2612.07585",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "rag",
+     "note": "Recent 3D generative models mostly refine whole scenes through diffusion. Autoregressive models offer a complementary paradigm that builds Gaussian scenes step by step from what already exists. Yet the resulting scenes are neither recognizable nor complete, as…"
+    },
+    {
+     "kind": "paper",
+     "title": "GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots",
+     "url": "https://huggingface.co/papers/2612.02290",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "rlbasics",
+     "note": "Developing reliable robot controllers for long-horizon manipulation requires iterative debugging, task-specific adaptation, and the reuse of previously acquired capabilities. We introduce GigaEvo-Robotics, an agentic evolutionary framework for the automated de…"
+    },
+    {
+     "kind": "paper",
+     "title": "VerticalExploit: Will Agents Exploit to Finish the Job?",
+     "url": "https://huggingface.co/papers/2612.08340",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "Recent AI safety incidents show that AI agents sometimes pursue their tasks too persistently, regardless of security boundaries or system vulnerabilities. Although agents are increasingly deployed across industries, whether they do so in daily enterprise tasks…"
+    }
+   ]
+  },
+  {
    "date": "2026-12-07",
    "summary": "Most-upvoted papers on Hugging Face Daily Papers.",
    "items": [
