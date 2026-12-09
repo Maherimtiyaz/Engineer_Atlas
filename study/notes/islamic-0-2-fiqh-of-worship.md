@@ -155,3 +155,56 @@ Date: 2026-12-08
 ## Questions for a teacher
 -
 ```
+
+## 2026-12-09
+
+```
+# 0.2 Fiqh of worship — Day 4: what breaks wuḍūʾ; wiping over khuffs
+Date: 2026-12-09
+
+## Nullifiers all four schools agree on
+- Anything that leaves from the front or back passage (urine, faeces,
+  wind). "...or one of you comes from the place of relieving himself"
+  (al-Māʾidah 5:6).
+- Losing awareness: fainting, intoxication, insanity.
+- Sleep: all agree deep sleep breaks wuḍūʾ; they word the exceptions
+  for light or seated sleep differently. Copy your primer's wording.
+- Certainty is not removed by doubt: if unsure whether wuḍūʾ broke,
+  do not leave the prayer "until he hears a sound or smells something"
+  (Bukhārī 137).
+
+## Where the schools differ (know they exist; follow your primer)
+- Skin contact with the opposite sex: Shāfiʿī, breaks (with a
+  non-maḥram); Mālikī and Ḥanbalī, breaks when with desire; Ḥanafī,
+  does not break.
+- Touching one's private part with the hand: breaks for Shāfiʿīs,
+  Ḥanbalīs and Mālikīs (each with conditions); not for Ḥanafīs.
+- Blood, pus or vomit from the body: breaks for Ḥanafīs (flowing blood,
+  a mouthful of vomit) and Ḥanbalīs (a large amount); not for
+  Shāfiʿīs and Mālikīs.
+- Eating camel meat: breaks for Ḥanbalīs (Muslim 360); not for the others.
+- Laughing aloud in a prayer with bowing and prostration: breaks
+  wuḍūʾ for Ḥanafīs.
+- My primer's list of nullifiers: ______
+
+## Wiping over khuffs (masḥ ʿalā al-khuffayn)
+- All four schools allow wiping over leather socks instead of
+  washing the feet.
+- Time limit: one day and night for a resident, three for a traveller
+  (Muslim 276), for Ḥanafīs, Shāfiʿīs and Ḥanbalīs. The relied-upon
+  Mālikī view sets no fixed limit.
+- Common conditions: put them on after a complete wuḍūʾ; they cover
+  the feet up to the ankles. Wiping over ordinary (non-leather) socks
+  is discussed differently by the schools: check your primer.
+- My primer's conditions and what breaks the wiping: ______
+
+## Definitions
+- nawāqiḍ al-wuḍūʾ: nullifiers of wuḍūʾ   - khuff (pl. khifāf): leather sock
+- masḥ: wiping   - muqīm: resident   - musāfir: traveller
+
+## Tajwīd (alongside)
+- What lesson 13 covered: ______
+
+## Questions for a teacher
+-
+```

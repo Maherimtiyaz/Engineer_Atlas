@@ -5,7 +5,7 @@
     "site": "https://maherimtiyaz.github.io/Islamic_Studies_Atlas/",
     "daily_minutes": 90,
     "topic": "b_worship",
-    "day": 4,
+    "day": 5,
     "completed": [
       "fa_aqidah"
     ],
@@ -85,27 +85,30 @@
           "title": "Service layer between routes and storage",
           "status": "not_started",
           "evidence": null,
-          "next_step": "Start W2D1 (see backend.next)",
+          "next_step": "Write service.py until tests/test_service.py and tests/test_notes.py pass (study/projects/notes-api/week2)",
           "plans_without_progress": 0,
-          "updated": "2026-12-08"
+          "updated": "2026-12-09",
+          "planned": "2026-12-09"
         },
         "ai": {
           "id": "W2D1",
           "title": "Prompt tutorial ch. 4: separating data and instructions",
           "status": "not_started",
           "evidence": null,
-          "next_step": "Start W2D1 (see ai_track.next)",
+          "next_step": "Write build_prompt() until tests pass; run summarize.py with and without tags (study/projects/ai-prompts/week2)",
           "plans_without_progress": 0,
-          "updated": "2026-12-08"
+          "updated": "2026-12-09",
+          "planned": "2026-12-09"
         },
         "dsa": {
           "id": "LC128",
           "title": "128 Longest Consecutive Sequence",
           "status": "not_started",
           "evidence": null,
-          "next_step": "Solve it",
+          "next_step": "Solve LC 128",
           "plans_without_progress": 0,
-          "updated": "2026-12-08"
+          "updated": "2026-12-09",
+          "planned": "2026-12-09"
         }
       },
       "unverified_history": {
@@ -119,7 +122,8 @@
           "W1D6",
           "W1D7",
           "neetcode_done (8 problems)"
-        ]
+        ],
+        "w1d7_review_result": "not reported (asked on the 2026-12-09 Status line)"
       },
       "challenge": {
         "next": "Week 2 Day 7",
@@ -201,6 +205,11 @@
       "date": "2026-12-08",
       "islamic": "b_worship day 3 (wuḍūʾ: integrals and sunnahs)",
       "ai": "W1D7 (planned): review, rebuild API and chat from memory; LC 271"
+    },
+    {
+      "date": "2026-12-09",
+      "islamic": "b_worship day 4 (nullifiers of wuḍūʾ; masḥ ʿalā al-khuffayn)",
+      "ai": "first plan under ENGINEERING_MODE. Planned W2D1: backend service layer (not_started), ai data vs instructions (not_started), dsa LC128 (not_started). No evidence reported for W1D7."
     }
   ]
 }

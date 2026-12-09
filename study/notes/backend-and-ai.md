@@ -43,3 +43,9 @@ Compiled from the daily plans. Add your own notes under each day.
 1. Which backend part did you forget most, and why do you think it didn't stick?
 2. Explain the request you send to Claude (model, max_tokens, system, messages) without looking.
 3. What confused me this week?
+
+## 2026-12-09 (Week 2 Day 1)
+
+1. Why do the duplicate-title and limit rules belong in the service, not in storage or the routes?
+2. Why do tags help Claude tell instructions from data, and why aren't they a complete defence?
+3. What broke today, and how did I find the cause?
