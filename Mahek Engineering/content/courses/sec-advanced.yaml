@@ -1,0 +1,18 @@
+id: course.sec.advanced
+title: Advanced application security
+track: backend
+level: advanced
+summary: Threat model a whole system with STRIDE and keep it honest in CI, use cryptography correctly with authenticated encryption and key rotation, and run a secure development lifecycle that scans every change, detects attacks in production and responds with a runbook.
+chapters:
+  - id: chapter.sec.advanced.threat-model
+    title: Threat modelling a whole system
+    lessons:
+      - lesson.sec.threat-model-system
+  - id: chapter.sec.advanced.crypto
+    title: Applied cryptography
+    lessons:
+      - lesson.sec.applied-cryptography
+  - id: chapter.sec.advanced.lifecycle
+    title: Scanning, detection and incident response
+    lessons:
+      - lesson.sec.sdl-detection-response

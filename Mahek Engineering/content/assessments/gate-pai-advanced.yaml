@@ -1,0 +1,83 @@
+id: assessment.gate.pai.advanced
+kind: stage_gate
+title: Stage check - Advanced production AI
+intro: >
+  Eight questions on this stage: quantisation and ONNX, async inference on a job queue with backpressure,
+  retries and dead letters, and end-to-end tracing with OpenTelemetry. Most describe a situation and ask
+  what you would conclude or do. Pass mark: 6 of 8 (75%). You can retake it at any time; your latest
+  attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.paiadv.1
+    stem: You quantise a text classifier with dynamic int8 quantisation. Overall accuracy stays at 91.2%, agreement with the float32 model is 97%, and accuracy on the "refund request" class falls from 88% to 79%. What should you do?
+    options:
+      - "Ship it, because overall accuracy did not change"
+      - "Ship it, because 97% agreement is above 95%"
+      - "Hold it: one important class got clearly worse while others improved enough to hide it, so investigate (for example keep the sensitive layers in float32 or try static quantisation) and gate on per-class accuracy"
+      - "Retrain the float32 model with more refund examples and quantise again without measuring"
+    answer: 2
+    explanation: Averages can hide a regression on one slice. A release check for an optimised model compares accuracy per slice as well as overall accuracy and agreement.
+  - id: gq.paiadv.2
+    stem: Your service answers one request at a time on two-core pods. A benchmark run at batch size 256 on a 16-core laptop shows the ONNX int8 model is 2.5 times faster. What is the right next step?
+    options:
+      - "Measure again at batch size 1 with the thread count the pods have, using warm-up and percentiles, before claiming a speed-up"
+      - "Ship it; a speed-up at batch 256 always holds at batch 1"
+      - "Increase the pods to 16 cores so the benchmark applies"
+      - "Report the 2.5 times speed-up and measure later in production"
+    answer: 0
+    explanation: Speed-ups depend on batch size, threads and hardware; on small batches the fixed overhead of quantised kernels can even make a model slower. Benchmark the way you serve.
+  - id: gq.paiadv.3
+    stem: A model was exported to ONNX with one example image as the input and passed every single-request test. In production the batching layer sends 8 images at once, and onnxruntime fails with INVALID_ARGUMENT, "Got 8 Expected 1". What is the fix?
+    options:
+      - "Send the 8 images one at a time forever"
+      - "Quantise the model, which removes the size check"
+      - "Switch onnxruntime to the GPU provider"
+      - "Export again with the batch dimension marked as dynamic, and add a test that runs more than one batch size"
+    answer: 3
+    explanation: The exporter fixes every dimension of the example input that is not declared dynamic. Declare the batch dimension dynamic and test the sizes your server really sends.
+  - id: gq.paiadv.4
+    stem: A worker job transcribes audio and takes up to 4 minutes. The queue gives each job a 30-second lease and workers never renew it. What will you see?
+    options:
+      - "Nothing unusual; the lease only matters when a worker crashes"
+      - "Long jobs are handed to a second and third worker while the first is still working, burning GPU time, and end in the dead-letter list with lease expired even though they were fine"
+      - "Redis rejects jobs longer than the lease"
+      - "Long jobs finish faster because more workers share them"
+    answer: 1
+    explanation: An expired lease looks exactly like a dead worker. Make the lease longer than the slowest normal job or renew it while the job runs, and fence completion on still holding the lease.
+  - id: gq.paiadv.5
+    stem: Inference workers wait on a rate-limited model provider. Their CPU sits at 15%, while the age of the oldest waiting job climbs from 5 to 90 seconds. The autoscaler targets 70% CPU and adds no workers. What should change?
+    options:
+      - "Lower the CPU target to 10%"
+      - "Remove the queue depth limit so no jobs are refused"
+      - "Add more retries to each job"
+      - "Scale on the queue signals, such as oldest job age or waiting jobs per worker, within the provider's rate limit"
+    answer: 3
+    explanation: CPU does not measure work for I/O-bound or GPU-bound workers. Queue age and depth show the backlog users feel; the provider's limit caps how far scaling out can help.
+  - id: gq.paiadv.6
+    stem: A model provider has a two-minute outage, and 5,000 jobs fail. Each is retried after exactly 10 seconds, then 20, then 40. What goes wrong, and what is the fix?
+    options:
+      - "All 5,000 retry in the same instant each time and can knock the recovering provider over again; add random jitter to the backoff delays"
+      - "Nothing; exponential backoff alone spreads the retries out"
+      - "The jobs should be retried immediately with no delay"
+      - "The jobs should go straight to the dead-letter list on the first failure"
+    answer: 0
+    explanation: Jobs that failed together stay synchronised under fixed delays. Full jitter picks a random delay up to the backoff limit, spreading the load.
+  - id: gq.paiadv.7
+    stem: A user reports a slow answer. Its trace shows POST /ask took 9.2 s; the first model-call span ended with ERROR after 8.0 s (timeout), and the retry succeeded in 1.1 s. What does this tell you?
+    options:
+      - "The model is slow, so switch to a bigger model"
+      - "Retrieval is the bottleneck"
+      - "Most of the time was spent waiting for an attempt that failed; a shorter per-attempt timeout taken from a request deadline would have reached the working retry much sooner"
+      - "The trace is wrong, because failed attempts should not have spans"
+    answer: 2
+    explanation: One span per attempt makes wasted time visible. Here the timeout policy, not the model, decides the latency the user felt.
+  - id: gq.paiadv.8
+    stem: Your API and your model gateway are both instrumented with OpenTelemetry, but in the tracing backend every gateway span sits in its own trace, never under the API's request. What is the most likely cause?
+    options:
+      - "The two services use different span names"
+      - "The trace context is not crossing the network: the API's HTTP calls do not inject the traceparent header, or the gateway does not extract it"
+      - "The backend can only show one service per trace"
+      - "Sampling is set to 100%"
+    answer: 1
+    explanation: Each service exports its own spans; the backend joins them only by the trace id carried in the traceparent header. Every hop must propagate it.

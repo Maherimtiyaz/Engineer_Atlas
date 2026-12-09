@@ -1,0 +1,50 @@
+id: assessment.gate.dsa.advanced
+kind: stage_gate
+title: Stage check - advanced data structures
+intro: >
+  Eight questions on this stage: tries, union-find, monotonic stacks and queues, interval sweeps, and range
+  queries with Fenwick and segment trees. Several ask you to run an idea by hand on a new input, so keep paper
+  nearby. Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.dsaadv.1
+    stem: You insert "car", "cart", "care", "cat" and "dog" into an empty trie (one node per character, not counting the root). How many nodes does it have?
+    options: ["16, one per character of every word", "13", "5, one per word", "9, because words that share a prefix share its nodes"]
+    answer: 3
+    explanation: c, a and r are shared by car, cart and care; t and e hang below r; t for cat hangs below a; d, o and g are separate. That is 3 + 2 + 1 + 3 = 9.
+  - id: gq.dsaadv.2
+    stem: A union-find holds items 1 to 7, each in its own group. You call union(1, 2), union(3, 4), union(2, 3), union(5, 6) and union(1, 4). How many groups are left, and which call returns False?
+    options: ["3 groups; union(1, 4) returns False because 1 and 4 were already joined through 2 and 3", "2 groups; union(5, 6) returns False", "3 groups; no call returns False", "4 groups; union(2, 3) returns False"]
+    answer: 0
+    explanation: "After the first three calls {1, 2, 3, 4} is one group, so union(1, 4) finds the same root. The groups are {1, 2, 3, 4}, {5, 6} and {7}."
+  - id: gq.dsaadv.3
+    stem: "`window_peaks([4, 2, 12, 3, 8, 1, 5], 3)` uses a monotonic deque. What does it return?"
+    options: ["[4, 12, 12, 8, 8]", "[12, 12, 12, 8, 8]", "[12, 12, 12, 8, 5]", "[12, 12, 12, 12, 12]"]
+    answer: 1
+    explanation: The windows are [4, 2, 12], [2, 12, 3], [12, 3, 8], [3, 8, 1] and [8, 1, 5]. Their maximums are 12, 12, 12, 8 and 8; 12 leaves the deque from the front once its index is outside the window.
+  - id: gq.dsaadv.4
+    stem: Sessions are half-open `[start, end)` - [0, 10), [2, 4), [4, 7), [5, 12) and [9, 10). A sweep line sorts events so that closes come before opens at the same time. What is the peak, and when is it first reached?
+    options: ["3, first reached at time 4", "4, at time 9", "3, first reached at time 5", "2, at time 2"]
+    answer: 2
+    explanation: At time 4 the session [2, 4) closes before [4, 7) opens, so only 2 are live. At 5, [0, 10), [4, 7) and [5, 12) are live. Opening before closing would wrongly report 3 at time 4.
+  - id: gq.dsaadv.5
+    stem: "A trading tool stores the price of each of the last 500,000 ticks. Prices are corrected one tick at a time, and the tool repeatedly asks for the lowest price between two ticks. Which structure fits best?"
+    options: ["Prefix sums, rebuilt after each correction", "A Fenwick tree of prices", "A trie of prices", "A segment tree with min: O(log n) per correction and per query"]
+    answer: 3
+    explanation: Minimum has no inverse, so a Fenwick tree cannot subtract two prefixes. Rebuilding prefix structures costs O(n) per correction. A segment tree handles both in O(log n).
+  - id: gq.dsaadv.6
+    stem: In a 1-based Fenwick tree, which entries does `prefix(13)` add together?
+    options: ["tree[13], tree[12] and tree[8]", "tree[13], tree[14] and tree[16]", "tree[1] to tree[13]", "tree[8] and tree[13]"]
+    answer: 0
+    explanation: Each step clears the lowest set bit - 13 (1101) to 12 (1100) to 8 (1000) to 0. Adding the lowest bit instead (13, 14, 16) is the path an update takes.
+  - id: gq.dsaadv.7
+    stem: What is the largest rectangle under the bars [3, 1, 3, 2, 2] (each bar has width 1)?
+    options: ["5", "6", "9", "4"]
+    answer: 1
+    explanation: Height 2 across indices 2 to 4 gives 2 x 3 = 6. Height 3 is only ever 1 bar wide, and height 1 across all 5 bars gives 5.
+  - id: gq.dsaadv.8
+    stem: Links between servers are added and also removed over time, and you must answer "are A and B connected?" after each change. Why is plain union-find the wrong tool?
+    options: ["Union-find cannot use strings as keys", "Union-find is slower than BFS for every query", "Union-find can only join groups; it has no way to split one when a link is removed", "Union-find needs the links sorted"]
+    answer: 2
+    explanation: Union-find only merges. With removals you need another approach, such as recomputing with BFS, processing the changes in reverse as additions when all are known in advance, or a dynamic connectivity structure.

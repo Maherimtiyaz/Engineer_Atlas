@@ -44,3 +44,11 @@ stages:
       - {type: lesson, ref: lesson.lld.exercise-parking-lot}
       - {type: lesson, ref: lesson.lld.exercise-ticket-booking}
       - {type: lesson, ref: lesson.lld.exercise-vending-machine}
+  - id: stage.lld.advanced
+    title: Advanced low-level design
+    gate: assessment.gate.lld.advanced
+    topics: [OOP, Threads, Synchronization, Practical object modelling, SOLID]
+    items:
+      - {type: lesson, ref: lesson.lld.designing-for-concurrency}
+      - {type: lesson, ref: lesson.lld.ddd-hexagonal-architecture}
+      - {type: lesson, ref: lesson.lld.refactoring-legacy-code}

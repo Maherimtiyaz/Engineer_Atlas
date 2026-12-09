@@ -1,0 +1,83 @@
+id: assessment.gate.sef.advanced
+kind: stage_gate
+title: Stage check - Advanced engineering practice
+intro: >
+  Eight questions on this stage: rewriting history safely, rebase --onto, git bisect run and the reflog;
+  profiling with cProfile, timeit and tracemalloc; packaging, strict mypy, pre-commit hooks and property-based
+  tests. Several describe a situation you have not seen before and ask what you would do. Pass mark: 6 of 8
+  (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.sefadv.1
+    stem: "Your pull request has five commits. Review asks for a one-line fix that belongs in the second commit, and nobody else has fetched your branch. Which sequence leaves a clean history and proves every commit still passes the tests?"
+    options:
+      - "Add a new commit called 'review fixes' and merge"
+      - "`git commit --fixup=<second commit>`, then `GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash --exec \"pytest -q\" main`, then push with --force-with-lease"
+      - "`git reset --hard HEAD~4` and redo the work"
+      - "`git revert` the second commit and commit it again"
+    answer: 1
+    explanation: The fixup is folded into the commit it corrects, --exec runs the tests after every rewritten commit, and the lease protects the remote in case someone did push.
+  - id: gq.sefadv.2
+    stem: "A regression appeared somewhere in the last 600 commits. Your test script crashes with ImportError on about 40 old commits where a dependency was briefly missing. How do you make `git bisect run` reliable, and roughly how many test runs should it need?"
+    options:
+      - "Exit 125 when the import fails so those commits are skipped, exit 1 only when the regression check fails; about 10 runs, a few more if skipped commits are picked"
+      - "Exit 0 on ImportError; about 600 runs"
+      - "Exit 1 on ImportError; about 300 runs"
+      - "bisect cannot handle untestable commits; check them by hand"
+    answer: 0
+    explanation: Each run halves the range, so log2(600) is about 9 or 10. Exit code 125 tells bisect a commit cannot be tested; mapping the crash to 1 would let bisect blame an unrelated commit.
+  - id: gq.sefadv.3
+    stem: "After `git rebase main` your branch has a bad conflict resolution baked into it, and you have not pushed. What is the fastest safe way back to the branch exactly as it was before the rebase?"
+    options:
+      - "git revert HEAD"
+      - "Delete the repository and clone it again"
+      - "git reset --hard ORIG_HEAD (or the reflog entry from before the rebase)"
+      - "git pull"
+    answer: 2
+    explanation: rebase saves the previous tip in ORIG_HEAD, and the reflog records it too. A fresh clone would lose every unpushed commit.
+  - id: gq.sefadv.4
+    stem: "You stacked branch B on branch A. A was squash-merged into main. Which command moves only B's own commits onto main?"
+    options:
+      - "git rebase main B"
+      - "git merge main"
+      - "git cherry-pick A..main"
+      - "git rebase --onto main A B"
+    answer: 3
+    explanation: The old base A marks where B's own work starts. main holds A's changes as one new squash commit, so replaying A's original commits again would duplicate or conflict.
+  - id: gq.sefadv.5
+    stem: "A CSV import got slow. cProfile shows `{method 'pop' of 'list' objects}` with 100,000 calls and most of the tottime. What do you check, and what is the likely fix?"
+    options:
+      - "Check the code uses pop(0) to take items from the front; switch to collections.deque and popleft()"
+      - "Check the disk speed; buy a faster disk"
+      - "Check the CSV encoding; convert it to UTF-8"
+      - "Check the Python version; nothing else can help"
+    answer: 0
+    explanation: pop(0) shifts every remaining item, so draining a list from the front grows with n squared. A deque removes from either end in constant time.
+  - id: gq.sefadv.6
+    stem: "You made a function faster. Which evidence should go in the pull request?"
+    options:
+      - "One `time` run of each version on your laptop"
+      - "Best-of-several timings of both versions on the same realistic input, a check that outputs are identical, and the machine the numbers came from"
+      - "The cProfile total time of the new version"
+      - "A comment saying it is faster"
+    answer: 1
+    explanation: Single runs are noisy and profiler totals include profiler overhead. Repeated timings on the same input, plus proof the result did not change, are what a reviewer can trust.
+  - id: gq.sefadv.7
+    stem: "A team's CI fails on mypy errors that pass on one developer's laptop, and their pre-commit hooks pull ruff and mypy from remote hook repositories at versions nobody updates. What change makes the hooks, the laptops and CI agree?"
+    options:
+      - "Delete the hooks and rely on CI"
+      - "Run mypy without strict mode"
+      - "Use local hooks with `language: system` that run the project's own tools (for example `uv run mypy src tests`), pinned once in uv.lock and used by CI too"
+      - "Ask everyone to commit with --no-verify"
+    answer: 2
+    explanation: When hooks, laptops and CI run the same pinned tool versions from the lock file, a pass in one place means a pass in the others.
+  - id: gq.sefadv.8
+    stem: "A Hypothesis test of a money-rounding function passed in CI for months, then failed once with a shrunk example. What should you do?"
+    options:
+      - "Mark the test flaky and rerun until it passes"
+      - "Lower max_examples so it fails less often"
+      - "Delete the property test and keep the example tests"
+      - "Treat it as a real bug: reproduce the shrunk example, fix the code, and add that case as an explicit example test"
+    answer: 3
+    explanation: Property tests sample inputs, so a bug can hide until one run reaches it. The shrunk case is a precise reproduction; keeping it as an example test guards the fix forever.

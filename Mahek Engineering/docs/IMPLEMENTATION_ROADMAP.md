@@ -250,7 +250,20 @@ model; see M6).**
   Actions on GitHub itself, and browser-only behaviour stated from the specifications. Cloud prices and SLO inputs are
   labelled assumptions. The validator now rejects a lesson objective or topic that YAML parsed as a mapping.
   All 10 planned paths are now built.
-- Still planned: intermediate and advanced content.
+- [x] Advanced stages (2026-12-09): every path gains an "Advanced" stage of 3 lessons (50-70 min each) in a course
+  marked `level: advanced`, with an 8-question stage check, and each path diagnostic gains 2 questions on it. The stage
+  sits before the capstone (or before DSA's timed practice), otherwise at the end. Lesson pages show an "Advanced" pill;
+  the validator checks course levels. Topics: PostgreSQL performance, locking and resilient APIs; hybrid retrieval,
+  multi-agent orchestration, fine-tuning vs RAG; tries, union-find, intervals, Fenwick and segment trees; git bisect and
+  history surgery, profiling, packaging and strict typing; gradient boosting, calibration, transfer learning;
+  quantisation and ONNX, async inference queues, OpenTelemetry; Kubernetes, release strategies, supply-chain security;
+  consensus, sagas, event-driven streams; concurrency, DDD and hexagonal architecture, legacy refactoring; STRIDE,
+  applied cryptography, secure development lifecycle. Walkthroughs were run here (PostgreSQL, Redis, PyTorch on CPU,
+  onnxruntime, OpenTelemetry SDK, pip-audit, bandit); not run and said so in the lessons: real model calls, a
+  Kubernetes cluster (manifests checked against a schema only), image scanning and signing, GitHub Actions on GitHub.
+  The existing lessons stay the intermediate core, matching the learner profile.
+- Still planned: more topics that the advanced lessons asked for (for example Idempotency, Rate limiting, Kubernetes,
+  Threat modelling, Cryptography) so they can be tagged precisely.
 
 ## 3. MVP
 M1 + M2 + M3 + M4 + M5a: static, $0/month. See `PRODUCT_REQUIREMENTS.md` §5.

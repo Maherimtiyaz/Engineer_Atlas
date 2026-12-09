@@ -1,0 +1,15 @@
+id: course.devops.advanced
+title: Advanced DevOps
+track: devops
+level: advanced
+summary: Run containers on Kubernetes with probes and resource limits, release with canaries, flags and backward-compatible migrations, and secure the software supply chain from lock file to signed artifact.
+chapters:
+  - id: chapter.devops.advanced.run-and-release
+    title: Running and releasing on Kubernetes
+    lessons:
+      - lesson.devops.kubernetes-fundamentals
+      - lesson.devops.release-strategies-rollback
+  - id: chapter.devops.advanced.supply-chain
+    title: Supply-chain security
+    lessons:
+      - lesson.devops.supply-chain-security

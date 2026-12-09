@@ -38,6 +38,14 @@ stages:
       - {type: lesson, ref: lesson.sec.agent-least-privilege-tools}
       - {type: lesson, ref: lesson.sec.agent-approval-sandbox}
       - {type: lesson, ref: lesson.sec.agent-audit-threat-model}
+  - id: stage.sec.advanced
+    title: Advanced application security
+    gate: assessment.gate.sec.advanced
+    topics: [Web security, Backend architecture, OWASP Top 10, Logging, CI/CD]
+    items:
+      - {type: lesson, ref: lesson.sec.threat-model-system}
+      - {type: lesson, ref: lesson.sec.applied-cryptography}
+      - {type: lesson, ref: lesson.sec.sdl-detection-response}
   - id: stage.sec.capstone
     title: "Capstone: red-team report"
     topics: [Security-focused AI projects]

@@ -1,0 +1,18 @@
+id: course.backend.advanced
+title: Advanced backend - performance and resilience
+track: backend
+level: advanced
+summary: Measure and fix slow PostgreSQL queries, keep data correct under concurrent writes, and make APIs safe to retry, reliable at publishing events and protected by rate limits.
+chapters:
+  - id: chapter.backend.advanced.performance
+    title: Query performance
+    lessons:
+      - lesson.backend.advanced.postgres-performance
+  - id: chapter.backend.advanced.concurrency
+    title: Transactions under concurrency
+    lessons:
+      - lesson.backend.advanced.transactions-concurrency
+  - id: chapter.backend.advanced.resilience
+    title: Resilient APIs
+    lessons:
+      - lesson.backend.advanced.resilient-apis

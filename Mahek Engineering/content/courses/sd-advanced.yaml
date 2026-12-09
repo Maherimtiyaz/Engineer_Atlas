@@ -1,0 +1,18 @@
+id: course.sd.advanced
+title: Advanced distributed systems
+track: system-design
+level: advanced
+summary: Reason about consistency and consensus with a runnable toy Raft, keep multi-service changes correct with two-phase commit or sagas, and build event-sourced systems and windowed stream aggregations that survive redelivery and late data.
+chapters:
+  - id: chapter.sd.advanced.consensus
+    title: Consistency and consensus
+    lessons:
+      - lesson.sd.consistency-and-consensus
+  - id: chapter.sd.advanced.transactions
+    title: Distributed transactions
+    lessons:
+      - lesson.sd.distributed-transactions-sagas
+  - id: chapter.sd.advanced.streams
+    title: Events and streams
+    lessons:
+      - lesson.sd.event-driven-streams

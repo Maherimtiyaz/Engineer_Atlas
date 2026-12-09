@@ -96,6 +96,18 @@ questions:
     options: ["Train a Transformer from random weights on the 2,000 tickets", "Fine-tune a pretrained model (or train a simple classifier on its embeddings)", "Count words by hand", "Collect a billion tickets first"]
     answer: 1
     explanation: Pretrained models already know a lot about language, so a small labelled set is often enough to adapt them.
+  - id: dq.mle.16
+    stage: stage.mle.advanced
+    stem: "You choose hyperparameters with cross-validation on the whole dataset and report that best CV score as the model's accuracy. What is wrong?"
+    options: ["Nothing; cross-validation scores are unbiased", "Cross-validation should never be used for tuning", "The score should be reported on the training set instead", "The score is optimistic because it was used to pick the hyperparameters; keep a held-out test set or use nested CV"]
+    answer: 3
+    explanation: "Selecting the best of many configurations fits the validation folds a little. Only data that played no part in the choice gives an honest estimate."
+  - id: dq.mle.17
+    stage: stage.mle.advanced
+    stem: "Cases that a fraud classifier scores 0.9 turn out to be fraud only 60% of the time. What is the problem?"
+    options: ["The model is poorly calibrated (overconfident), so its scores should not be read as probabilities until calibrated", "The model has too few features", "The data has no fraud cases", "The decision threshold must be 0.5"]
+    answer: 0
+    explanation: "A calibrated model's 0.9 means about 90%. Check with a reliability curve and calibrate (for example isotonic or sigmoid) before using scores as probabilities."
 coding:
   - id: dc.mle.1
     stage: stage.mle.math

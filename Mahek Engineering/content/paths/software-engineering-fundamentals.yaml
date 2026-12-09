@@ -35,3 +35,11 @@ stages:
       - {type: lesson, ref: lesson.sef.debugging.tracebacks-and-failing-tests}
       - {type: lesson, ref: lesson.sef.debugging.pdb-and-logging}
       - {type: lesson, ref: lesson.sef.debugging.venv-ruff-and-mypy}
+  - id: stage.sef.advanced
+    title: Advanced engineering practice
+    gate: assessment.gate.sef.advanced
+    topics: [Git and GitHub, Advanced Python, Packaging, Type hints, Testing]
+    items:
+      - {type: lesson, ref: lesson.sef.advanced.git-history-surgery}
+      - {type: lesson, ref: lesson.sef.advanced.profiling-performance}
+      - {type: lesson, ref: lesson.sef.advanced.packaging-typing-property-tests}

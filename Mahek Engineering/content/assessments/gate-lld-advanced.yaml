@@ -1,0 +1,51 @@
+id: assessment.gate.lld.advanced
+kind: stage_gate
+title: Stage check - Advanced low-level design
+intro: >
+  Eight questions on this stage: designing thread-safe classes, locks, queues and immutability, domain-driven
+  design with ports and adapters, and refactoring legacy code with characterisation tests and seams. Several
+  ask you to apply an idea to new code. Pass mark: 6 of 8 (75%). You can retake it at any time; your latest
+  attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.lldadv.1
+    stem: "A class has `def take(self): if self._items: return self._items.pop()` and is shared by worker threads. Two threads call it when one item is left. What can happen?"
+    options: ["Both see a non-empty list; one pops the item and the other's pop raises IndexError", "Nothing; list.pop is atomic so the method is safe", "Both get the same item", "The GIL queues the calls in order, so it is safe"]
+    answer: 0
+    explanation: Each call is atomic on its own, but the check and the pop are two steps. Hold one lock across both, or use queue.Queue, which was built for this.
+  - id: gq.lldadv.2
+    stem: A thread-safe token-cache class refreshes an expired token over HTTP while holding its lock. Under load, all requests slow to a crawl whenever a refresh happens. What is the best fix?
+    options: ["Remove the lock entirely", "Use more threads", "Check and mark under the lock, do the HTTP call outside it, then store the result under the lock, so other callers keep using the old token or wait only for that refresh", "Make the HTTP timeout longer"]
+    answer: 2
+    explanation: Never hold a lock during slow I/O. Keep critical sections to reading and writing the protected state.
+  - id: gq.lldadv.3
+    stem: Two methods of a class each take two locks, `a` and `b`. Under load the program sometimes freezes forever. What is the most likely cause and fix?
+    options: ["The GIL; switch to processes", "Deadlock - one method takes a then b while the other takes b then a; always take them in the same order or merge them into one lock", "The locks are too fast", "A missing sleep between acquiring the locks"]
+    answer: 1
+    explanation: Opposite lock order lets each thread hold one lock and wait for the other. A fixed global order removes the cycle.
+  - id: gq.lldadv.4
+    stem: Which of these should be a value object rather than an entity?
+    options: ["A customer account", "A bank transfer with a status that changes", "An order being edited", "A date range from 1 May to 7 May used for a booking"]
+    answer: 3
+    explanation: A date range has no identity of its own; two ranges with the same dates are interchangeable, so model it as an immutable, self-validating value object.
+  - id: gq.lldadv.5
+    stem: Your domain module imports `sqlalchemy` to load customers inside `Order.place()`. What does hexagonal architecture suggest?
+    options: ["Define a CustomerRepository port in the core, implement it with SQLAlchemy in an adapter, and have the use case load the customer and pass what the domain needs", "Move all code into the HTTP handler", "Import sqlalchemy in every module for consistency", "Put the SQL in a comment"]
+    answer: 0
+    explanation: The core must not depend on infrastructure. Ports are owned by the core; adapters implement them; the use case wires data to the domain.
+  - id: gq.lldadv.6
+    stem: An in-memory repository passes all tests, but the PostgreSQL one silently overwrites concurrent edits in production. How should the tests have caught this?
+    options: ["By testing only the PostgreSQL adapter manually", "By running one shared contract test, including a stale-version save that must fail, against every repository adapter", "By mocking the database in the use case tests", "They could not have caught it"]
+    answer: 1
+    explanation: A contract test holds every adapter to the same promises, so a fake and the real thing cannot drift apart unnoticed.
+  - id: gq.lldadv.7
+    stem: A legacy `send_reminders()` function reads `os.environ["SMTP_HOST"]`, calls `datetime.now()` and sends email directly. You must change how it picks which users to remind. What is the safest first move?
+    options: ["Rewrite the function from scratch and deploy", "Change the selection rule now and test it manually in production", "Add seams - parameters with defaults for the clock and the sender - then write characterisation tests of who gets reminded today, before changing the rule", "Delete the function and write a new one with a different name"]
+    answer: 2
+    explanation: Seams let tests control hidden inputs and capture side effects without touching callers. With the current behaviour pinned, the rule change becomes a visible, deliberate diff.
+  - id: gq.lldadv.8
+    stem: Halfway through a refactor, the characterisation test fails after you extracted a function. What should you do?
+    options: ["Update the pinned outputs so the test passes", "Keep going and fix all failures at the end", "Disable the test until the refactor is done", "Undo or fix that one step until the pin passes again, because a refactor must not change behaviour"]
+    answer: 3
+    explanation: A failing pin after one small step points straight at that step. Changing expectations is only for deliberate behaviour changes, made separately.

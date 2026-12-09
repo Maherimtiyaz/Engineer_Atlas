@@ -43,6 +43,14 @@ stages:
       - {type: lesson, ref: lesson.mle.text-preprocessing-tfidf}
       - {type: lesson, ref: lesson.mle.embeddings-attention}
       - {type: lesson, ref: lesson.mle.generating-text-sampling}
+  - id: stage.mle.advanced
+    title: Advanced machine learning
+    gate: assessment.gate.mle.advanced
+    topics: [Supervised learning, Model evaluation, Deep learning, PyTorch, Neural networks]
+    items:
+      - {type: lesson, ref: lesson.mle.gradient-boosting-tuning}
+      - {type: lesson, ref: lesson.mle.evaluation-calibration-interpretability}
+      - {type: lesson, ref: lesson.mle.transfer-learning-fine-tuning}
   - id: stage.mle.capstone
     title: Capstone ML project
     topics: [Machine learning projects]

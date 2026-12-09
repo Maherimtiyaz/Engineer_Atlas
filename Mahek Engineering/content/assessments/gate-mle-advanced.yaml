@@ -1,0 +1,51 @@
+id: assessment.gate.mle.advanced
+kind: stage_gate
+title: Stage check - Advanced machine learning
+intro: >
+  Eight questions on this stage: gradient boosting and honest hyperparameter search, calibration, cost-based
+  thresholds, imbalanced data, permutation importance and partial dependence, and transfer learning with
+  fine-tuning in PyTorch. Several ask you to apply an idea to a new case.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.mleadv.1
+    stem: A team runs a 200-setting random search with 5-fold CV on all 2,000 rows they have, then reports the search's best CV accuracy, 0.91, as the accuracy to expect in production. What should they change?
+    options: ["Use 10 folds instead of 5", "Switch to grid search", "Score the whole search on rows it never saw - nested CV, or a test set locked away before tuning - because 0.91 is the maximum of 200 noisy scores", "Nothing; cross-validation scores are already unbiased"]
+    answer: 2
+    explanation: The folds chose the winner, so they cannot also score it without optimism. More trials make the bias larger, as the noise-label demo showed.
+  - id: gq.mleadv.2
+    stem: You lower a gradient-boosting model's learning rate from 0.3 to 0.03 and keep early stopping on. What do you expect?
+    options: ["More boosting rounds before early stopping triggers, often with similar or slightly better validation scores", "Fewer rounds and a much worse model", "No change at all, because early stopping ignores the learning rate", "The model can no longer handle missing values"]
+    answer: 0
+    explanation: Each tree's contribution is scaled by the learning rate, so a smaller rate needs more trees. Early stopping finds the new number of rounds for you.
+  - id: gq.mleadv.3
+    stem: A screening test's model is well calibrated. Missing a sick patient costs 99; an unnecessary follow-up costs 1. Above which predicted probability should a patient be sent for follow-up?
+    options: ["0.5", "0.99", "0.10", "0.01"]
+    answer: 3
+    explanation: Act when p x 99 > (1 - p) x 1, which gives p > 1 / (1 + 99) = 0.01. Cheap false positives and expensive misses push the threshold down.
+  - id: gq.mleadv.4
+    stem: A model has ROC AUC 0.90, but in its reliability table the cases it scores about 0.6 turn out positive only 14% of the time. Which statement is right?
+    options: ["The model ranks badly and must be retrained", "Its ranking is fine, but its probabilities are overconfident; anything that uses them as probabilities, such as a cost threshold or expected-loss estimate, will be wrong until it is recalibrated on held-out rows", "Calibration would lower the ROC AUC", "A reliability table only applies to regression"]
+    answer: 1
+    explanation: Calibration and ranking are separate. Sigmoid or isotonic calibration fixes the numbers without changing their order, so ROC AUC stays the same.
+  - id: gq.mleadv.5
+    stem: For a churn model on 2% positives, a teammate proposes reporting accuracy because "it is 98.4%". What do you report instead, and why?
+    options: ["F1 at threshold 0.5 only, because it is a single number", "Training accuracy, because it is higher", "Mean squared error of the labels", "PR AUC and ROC AUC on test rows, plus the cost or precision and recall at the chosen threshold, because predicting 'no churn' for everyone already scores 98%"]
+    answer: 3
+    explanation: With rare positives, accuracy rewards the majority class. Ranking metrics show whether the model separates the classes; the threshold metrics show what the decision will do.
+  - id: gq.mleadv.6
+    stem: Permutation importance on the test rows says `sqft` and `sqft_m2` (the same area in two units) each matter very little, but dropping both makes the model much worse. How should you report feature importance?
+    options: ["Permute the two columns together as one group (or drop one before fitting) and report the group's importance", "Report both as unimportant, as the tool says", "Compute importance on the training rows instead", "Use more repeats; the result will flip"]
+    answer: 0
+    explanation: When one copy is shuffled, the model reads the signal from the other. Correlated features must be treated as a group.
+  - id: gq.mleadv.7
+    stem: A factory has 30 labelled photos per defect type and a backbone pretrained on general photos. Fine-tuning every layer at learning rate 1e-2 gives worse accuracy than training only a new head on the frozen backbone. What is the best next step?
+    options: ["Raise the learning rate to 1e-1", "Fine-tune with a much smaller learning rate for the backbone than the head, with a short warm-up, after first training the head frozen", "Give up on the pretrained backbone and train from scratch", "Remove the validation set to get more training data"]
+    answer: 1
+    explanation: A high rate everywhere lets the random new head's gradients overwrite useful features. Discriminative learning rates and warm-up let the backbone adapt gently.
+  - id: gq.mleadv.8
+    stem: Which change actually stops a BatchNorm layer in a "frozen" backbone from changing during training?
+    options: ["Setting requires_grad = False on its weight and bias", "Using a smaller learning rate", "Putting the backbone in eval mode after every model.train() call, so its running mean and variance stop updating", "Wrapping the forward pass in torch.no_grad() for the head"]
+    answer: 2
+    explanation: Running statistics are buffers updated by the forward pass in training mode, not by the optimiser. Only eval mode stops them.

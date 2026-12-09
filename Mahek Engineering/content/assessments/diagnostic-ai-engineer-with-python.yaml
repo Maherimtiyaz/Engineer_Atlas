@@ -95,6 +95,18 @@ questions:
     options: ["Nothing; models grade consistently", "Check its grades against a sample of human labels", "Use the same model that produced the answers", "Give it no rubric so it is unbiased"]
     answer: 1
     explanation: A judge is itself a model output; measure how often it agrees with careful human grading.
+  - id: dq.aie.16
+    stage: stage.aie.advanced
+    stem: "Why combine keyword search (BM25) with vector search in a RAG system?"
+    options: ["Vector search cannot handle more than a few hundred documents", "Keyword search finds exact terms such as error codes and product names that embeddings can miss, while vectors find paraphrases", "BM25 makes embeddings cheaper to compute", "It removes the need to evaluate retrieval"]
+    answer: 1
+    explanation: "The two methods fail in different ways, so merging their rankings (for example with reciprocal rank fusion) usually raises recall; measure it with recall@k on your own queries."
+  - id: dq.aie.17
+    stage: stage.aie.advanced
+    stem: "Your assistant answers wrongly because it lacks your company's documents, which change every week. What fits best?"
+    options: ["Fine-tune the model every week on the documents", "Write a longer system prompt asking the model to be accurate", "Switch to a larger model", "Retrieve the relevant documents at question time (RAG) and cite them"]
+    answer: 3
+    explanation: "Fresh, changing knowledge belongs in retrieval. Fine-tuning suits stable behaviour or format, not facts that change weekly."
 coding:
   - id: dc.aie.1
     stage: stage.aie.llm-apis

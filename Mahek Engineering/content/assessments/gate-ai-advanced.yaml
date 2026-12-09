@@ -1,0 +1,51 @@
+id: assessment.gate.aie.advanced
+kind: stage_gate
+title: Stage check - Advanced AI engineering
+intro: >
+  Eight questions on this stage: hybrid search, reranking and retrieval metrics, multi-agent orchestration
+  with checkpoints and limits, and choosing between prompting, RAG, fine-tuning and distillation. Most
+  questions describe a new situation. Pass mark: 6 of 8 (75%). You can retake it at any time; your latest
+  attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.aieadv.1
+    stem: "An internal parts search must answer both natural questions (\"which bracket fits the old door\") and exact part numbers such as AX-4471. Vector search handles the first well and often misses the second. What should you build first?"
+    options: ["Fine-tune the embedding model on part numbers", "Raise k from 5 to 50 and send everything to the model", "Hybrid search: BM25 and vector search in parallel, fused with reciprocal rank fusion, measured on an eval set with both kinds of question", "Replace vector search with BM25 only"]
+    answer: 2
+    explanation: Exact identifiers are keyword search's strength and natural phrasing is the vector side's. Fusing ranks keeps both, and the eval set must contain both kinds or it cannot show the gain.
+  - id: gq.aieadv.2
+    stem: "Your retrieval eval shows recall@5 = 0.95 but MRR = 0.30, and the app only puts the top 2 chunks into the prompt. Answers are often wrong. What is the most likely problem and fix?"
+    options: ["The useful chunk is usually retrieved but ranked 3rd to 5th, so it never reaches the prompt; rerank the top candidates (or send more of them) and re-measure", "Recall is too low; switch embedding models", "MRR is irrelevant when recall is high", "The chunks are too short; double the chunk size"]
+    answer: 0
+    explanation: High recall with low MRR means the right chunk is found but ranked low. A reranker targets exactly that, but only the numbers after the change can justify its latency.
+  - id: gq.aieadv.3
+    stem: "For three eval questions, the first useful chunk is at rank 1, at rank 2, and not in the top k at all. What is the MRR?"
+    options: ["0.33", "0.67", "0.75", "0.5"]
+    answer: 3
+    explanation: (1/1 + 1/2 + 0) / 3 = 0.5. A miss contributes zero.
+  - id: gq.aieadv.4
+    stem: "A research agent with six tasks is redeployed mid-run. On restart it calls the model for all six tasks again, although four had finished. What is the most likely cause?"
+    options: ["The model's context window is too small", "State is only checkpointed at the start of the run (or not at all), instead of after every step", "The planner is non-deterministic", "The step limit is too high"]
+    answer: 1
+    explanation: Resuming can only skip work the checkpoint records as done. Save the state, atomically, after each step.
+  - id: gq.aieadv.5
+    stem: "A writer agent and a reviewer agent keep sending a draft back and forth; one run made 40 model calls before anyone noticed. Which change stops this class of failure most directly?"
+    options: ["A bigger model for the reviewer", "Retrying failed calls with backoff", "A limit on handoff depth or review rounds, plus a total step budget that stops the run with its state saved", "Lower temperature for both agents"]
+    answer: 2
+    explanation: Ping-pong is unbounded growth. A per-chain limit catches it early; a global step budget is the backstop for any loop you did not foresee.
+  - id: gq.aieadv.6
+    stem: "During a long run, one worker call returns HTTP 529 (overloaded) and another fails because the tool it asked for does not exist. What should the orchestrator do?"
+    options: ["Retry the unknown tool error, which is transient, and fail the 529 at once", "Fail the whole run on the first error", "Retry both until they succeed", "Retry the 529 with backoff up to a limit; fail the unknown-tool task at once and stop the tasks that depend on it"]
+    answer: 3
+    explanation: Overload is transient and worth a bounded retry. An unknown tool is permanent; retrying spends money for the same failure.
+  - id: gq.aieadv.7
+    stem: "A large model, well prompted, extracts fields from invoices correctly, but at 2 million calls a day it is too slow and too expensive. The invoice format is stable. What fits best?"
+    options: ["RAG over past invoices", "A longer prompt with more examples on the same large model", "Distillation: label a large, cleaned set of real invoices with the large model, fine-tune a smaller model on it, and switch only if it matches on a held-out human-checked set", "Fine-tune the large model on yesterday's invoices"]
+    answer: 2
+    explanation: Quality is already there and knowledge is not missing, so the goal is cost and latency. A distilled student can keep the behaviour for less, and the held-out eval proves it.
+  - id: gq.aieadv.8
+    stem: "After fine-tuning on 10,000 logged tickets, accuracy on the eval set jumps to 0.99. The logs contain many repeated tickets and the split was a random shuffle. What should you suspect first?"
+    options: ["The eval set leaked: copies of training tickets are in it. Deduplicate and split by a hash of the normalised text, then re-evaluate", "Nothing; fine-tuning often gives this", "The model is overfitting to the system prompt", "The labels are too balanced"]
+    answer: 0
+    explanation: A random split of duplicated logs puts the same ticket on both sides, so the eval measures memory, not skill.

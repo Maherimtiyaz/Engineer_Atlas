@@ -1,0 +1,18 @@
+id: course.sef.advanced
+title: Advanced engineering practice
+track: python
+level: advanced
+summary: Rewrite Git history safely and find regressions with bisect, profile and speed up Python with measured results, and keep a growing codebase healthy with packaging, strict mypy, pre-commit hooks and property-based tests.
+chapters:
+  - id: chapter.sef.advanced.git
+    title: History surgery and finding regressions
+    lessons:
+      - lesson.sef.advanced.git-history-surgery
+  - id: chapter.sef.advanced.performance
+    title: Profiling and performance
+    lessons:
+      - lesson.sef.advanced.profiling-performance
+  - id: chapter.sef.advanced.quality
+    title: Code quality at scale
+    lessons:
+      - lesson.sef.advanced.packaging-typing-property-tests

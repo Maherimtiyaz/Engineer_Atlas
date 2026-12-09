@@ -1,0 +1,63 @@
+id: assessment.gate.pbe.advanced
+kind: stage_gate
+title: Stage check - Advanced backend, performance and resilience
+intro: >
+  Eight questions on this stage: query plans and indexes, N+1 queries, concurrent writes and locking,
+  deadlocks, idempotency keys, the transactional outbox and rate limiting. Several describe a situation you
+  have not seen before and ask what you would do. Pass mark: 6 of 8 (75%). You can retake it at any time; your
+  latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.pbeadv.1
+    stem: "A support tool runs `SELECT * FROM tickets WHERE org_id = $1 AND state = 'open' ORDER BY priority DESC, created_at LIMIT 25`. 95% of tickets are closed and EXPLAIN shows a Sort over 40,000 rows for the largest org. Which index best fits this query?"
+    options:
+      - "CREATE INDEX ON tickets (state)"
+      - "CREATE INDEX ON tickets (created_at, org_id)"
+      - "CREATE INDEX ON tickets (priority)"
+      - "CREATE INDEX ON tickets (org_id, priority DESC, created_at) WHERE state = 'open'"
+    answer: 3
+    explanation: Equality column first, then the sort columns in the query's order, and a partial condition that keeps only the open 5%. PostgreSQL can walk it in order and stop after 25 rows, with no sort.
+  - id: gq.pbeadv.2
+    stem: You compare two plans on your laptop. Plan A has `Execution Time 3 ms, Buffers shared hit=9000`; plan B has `Execution Time 4 ms, Buffers shared hit=40`. Which plan should you expect to hold up better on a production table that does not fit in memory, and why?
+    options: ["A, because it is faster", "B, because it touches far fewer pages; A was only fast because everything was already cached", "They are equal; the difference is noise", "Neither; EXPLAIN ANALYZE cannot be trusted"]
+    answer: 1
+    explanation: Pages touched is a property of the plan. Time on a warm laptop cache hides the disk reads that 9,000 pages cost when the data is cold.
+  - id: gq.pbeadv.3
+    stem: A test counts SQL statements for `GET /teams` and gets 1 + one per team. The response lists each team with its members. Which change fixes it, and keeps it fixed?
+    options: ["Add an index on members(team_id) only", "Increase the connection pool size", "Load members with selectinload(Team.members), and assert a small statement count in the test or set lazy='raise' on the relationship", "Cache the response for one minute"]
+    answer: 2
+    explanation: selectinload loads every team's members in one extra query. A statement-count assertion or lazy='raise' makes a future N+1 fail a test instead of reaching production.
+  - id: gq.pbeadv.4
+    stem: "A coupon has `uses_left = 1`. Two checkout requests each run `SELECT uses_left` and then, if it is above 0, `UPDATE coupons SET uses_left = uses_left - 1`, at READ COMMITTED. Both succeed and uses_left ends at -1. Which single change prevents this with the least code?"
+    options:
+      - "Run the two statements in a transaction"
+      - "Replace both with one statement, `UPDATE coupons SET uses_left = uses_left - 1 WHERE id = $1 AND uses_left > 0`, and treat 0 rows updated as 'coupon used up'"
+      - "Add an index on coupons(id)"
+      - "Read uses_left twice to make sure"
+    answer: 1
+    explanation: The guarded atomic UPDATE takes the row lock and re-checks the condition on the latest committed value, so only one request can match. A transaction alone does not stop both reading 1.
+  - id: gq.pbeadv.5
+    stem: An inventory sync job updates thousands of rows per transaction in whatever order its input file lists them, and it sometimes fails with DeadlockDetected when two jobs overlap. What is the best fix?
+    options: ["Sort the rows by primary key before updating them, and keep a capped retry with backoff for DeadlockDetected", "Raise deadlock_timeout to 60 seconds", "Turn on autocommit so each update is its own transaction", "Catch DeadlockDetected and continue as if it succeeded"]
+    answer: 0
+    explanation: A deadlock needs two transactions taking locks in different orders. Sorting gives every job the same order. Autocommit would avoid the deadlock but lose the all-or-nothing batch, and ignoring the error loses the work.
+  - id: gq.pbeadv.6
+    stem: Which situation suits optimistic locking with a version column better than SELECT ... FOR UPDATE?
+    options: ["Hundreds of requests per second increment the same counter row", "A user edits a profile form for a few minutes before saving, and two people rarely edit the same profile", "A batch job updates every row in a table", "A row must never be read while it is being changed"]
+    answer: 1
+    explanation: Holding a lock for minutes of user think time is not an option, and conflicts are rare, so checking the version at save time is cheap. A hot counter is the opposite case, where optimistic retries pile up.
+  - id: gq.pbeadv.7
+    stem: "An order service inserts the order, commits, and then calls `broker.publish('order.created')`. During a broker outage some orders are never shipped, because the warehouse never heard about them. What design removes this gap?"
+    options:
+      - "Publish before committing the order"
+      - "Retry the publish three times in the request"
+      - "Write the event to an outbox table in the same transaction as the order, and have a relay publish unpublished rows and mark them published"
+      - "Use a longer HTTP timeout for the broker"
+    answer: 2
+    explanation: The outbox makes the event part of the order's transaction, so it exists if and only if the order does. The relay delivers it when the broker is back, at least once, so the warehouse deduplicates by event id.
+  - id: gq.pbeadv.8
+    stem: A mobile app retries POST /transfers after a timeout, sending the same Idempotency-Key but, because of a bug, a different amount. What should the server do?
+    options: ["Process it as a new transfer", "Return the stored response of the first request", "Reject it (for example 422), because the key was already used with a different request body", "Overwrite the first transfer with the new amount"]
+    answer: 2
+    explanation: The server stores a hash of the request with the key. A matching hash is a retry and gets a replay; a different hash is a client bug, and replaying or reprocessing would hide it or move the wrong amount.

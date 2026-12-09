@@ -1,0 +1,18 @@
+id: course.mle.advanced
+title: Advanced machine learning
+track: ai-ml
+level: advanced
+summary: Gradient boosting with honest hyperparameter search, evaluation beyond accuracy - calibration, cost-based thresholds, imbalance and interpretability - and transfer learning with fine-tuning in PyTorch.
+chapters:
+  - id: chapter.mle.advanced.boosting
+    title: Gradient boosting and tuning
+    lessons:
+      - lesson.mle.gradient-boosting-tuning
+  - id: chapter.mle.advanced.evaluation
+    title: Evaluation in depth
+    lessons:
+      - lesson.mle.evaluation-calibration-interpretability
+  - id: chapter.mle.advanced.transfer
+    title: Transfer learning and fine-tuning
+    lessons:
+      - lesson.mle.transfer-learning-fine-tuning

@@ -49,3 +49,11 @@ stages:
       - {type: lesson, ref: lesson.devops.prometheus-metrics}
       - {type: lesson, ref: lesson.devops.log-aggregation}
       - {type: lesson, ref: lesson.devops.slos-alerts-oncall}
+  - id: stage.devops.advanced
+    title: Advanced DevOps
+    gate: assessment.gate.devops.advanced
+    topics: [Containers, Deployment, CI/CD, GitHub Actions, Web security]
+    items:
+      - {type: lesson, ref: lesson.devops.kubernetes-fundamentals}
+      - {type: lesson, ref: lesson.devops.release-strategies-rollback}
+      - {type: lesson, ref: lesson.devops.supply-chain-security}

@@ -76,6 +76,18 @@ questions:
     options: ["Rewrite it in another language", "Profile it, for example with `python -m cProfile -s cumulative script.py`", "Add caching everywhere", "Buy a faster machine"]
     answer: 1
     explanation: Measure first; the slow part is often not where you expect.
+  - id: dq.sef.13
+    stage: stage.sef.advanced
+    stem: "A test passed at release 1.0 and fails at HEAD, 500 commits later. What finds the first bad commit with the least effort?"
+    options: ["Read every commit message", "`git bisect run` with the test as the script, which needs about 9 steps", "Revert the last 500 commits one at a time", "`git reflog`"]
+    answer: 1
+    explanation: "Bisect is a binary search over history: log2(500) is about 9, and `git bisect run` marks each commit good or bad from the script's exit code."
+  - id: dq.sef.14
+    stage: stage.sef.advanced
+    stem: "A program is slow and you do not know why. What should you do first?"
+    options: ["Rewrite the loops that look slowest", "Add caching everywhere", "Measure with a profiler such as cProfile to see where the time goes", "Move to a faster computer"]
+    answer: 2
+    explanation: "Guesses about hotspots are often wrong. Profile first, change the real hotspot, then measure again to confirm the gain."
 coding:
   - id: dc.sef.1
     stage: stage.sef.linux-shell

@@ -1,0 +1,50 @@
+id: assessment.gate.sec.advanced
+kind: stage_gate
+title: Stage check - Advanced application security
+intro: >
+  Eight questions on this stage: threat modelling with STRIDE, applied cryptography and key rotation, and
+  scanning, detection and incident response. Several ask you to apply an idea to a new system.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.secadv.1
+    stem: A new feature lets partners upload CSV files that a background worker imports into PostgreSQL. In a data-flow diagram, which element deserves the highest likelihood score?
+    options: ["The worker's internal queue", "The PostgreSQL store", "The upload flow from the partner into your API, because it crosses a trust boundary from a party you do not control", "The CSV parser's unit tests"]
+    answer: 2
+    explanation: Flows that cross a trust boundary carry input someone else controls, so they are where attacks start. Internal elements still get threats, with lower likelihood.
+  - id: gq.secadv.2
+    stem: Applying STRIDE per element to the audit log store, why does Repudiation apply to it but not to an ordinary data store?
+    options: ["The audit log is the evidence of who did what; if it can be altered or lost, users can deny their actions", "Repudiation applies to every store", "Logs cannot be tampered with", "Repudiation only applies to external entities"]
+    answer: 0
+    explanation: Repudiation is about proving actions later. A log that is the proof becomes a target, so protect it with append-only storage or signatures.
+  - id: gq.secadv.3
+    stem: 'A mobile app sends `{"user_id": 42, "role": "member", "sig": sha256(user_id + role)}` and the server recomputes the SHA-256 to check that the role was not changed. What should replace the plain hash?'
+    options: ["MD5, because it is faster", "Base64 encoding of the role", "A longer SHA-512 hash", "An HMAC with a server-side key, compared with hmac.compare_digest, or better, keep the role on the server and do not trust the client for it"]
+    answer: 3
+    explanation: Anyone can compute a public hash after editing the role. Only a keyed MAC proves the server made the value, and data the server already knows should not come from the client at all.
+  - id: gq.secadv.4
+    stem: Which design encrypts a stored field correctly?
+    options: ["AES-CTR with a random nonce and no tag, because the data is secret", "AES-GCM with a random 12-byte nonce per value, the key id stored with the ciphertext, and the row's table, column and id as associated data", "AES-GCM with one fixed nonce, so values can be compared", "SHA-256 of the value, because hashes cannot be reversed"]
+    answer: 1
+    explanation: Authenticated encryption detects changes, a fresh nonce keeps equal values from matching, the key id allows rotation and associated data stops copying between rows.
+  - id: gq.secadv.5
+    stem: Your service starts in production and `FIELD_KEYS` is missing because of a deployment mistake. What should the key loader do?
+    options: ["Use a default development key so the service stays up", "Generate a new random key and continue", "Refuse to start with a clear error, so no data is written that cannot be read later or is protected by a known key", "Store values unencrypted until the key appears"]
+    answer: 2
+    explanation: Fail closed. A default key is public, and a random key makes every new value unreadable after a restart.
+  - id: gq.secadv.6
+    stem: A payment provider signs webhooks as `t=<unix time>,v1=<HMAC of "t.body">`. An attacker captured a valid "refund approved" request yesterday and sends it again today. What stops it, and what extra step stops a replay within the tolerance window?
+    options: ["Nothing; a valid signature is always valid", "The HMAC changes every day by itself", "TLS rejects old requests", "The timestamp check rejects requests outside the tolerance; storing processed event ids and refusing repeats stops replays inside it"]
+    answer: 3
+    explanation: The timestamp is inside the signed text, so it cannot be changed without breaking the HMAC. Idempotent handling by event id covers the remaining minutes.
+  - id: gq.secadv.7
+    stem: A CI run reports `B602 subprocess call with shell=True` in a function that builds a git command from a branch name. What is the best response?
+    options: ["Pass an argument list without a shell, validate the branch name, and add a test showing a name like `x; touch pwned` creates no file", "Add `# nosec` because the branch names come from developers", "Lower the bandit severity threshold so the build passes", "Wrap the call in try/except"]
+    answer: 0
+    explanation: Remove the shell so input is never parsed as commands, then pin the fix with a test that fails on the old code. Branch names can come from anyone who opens a pull request.
+  - id: gq.secadv.8
+    stem: The detector raises `success_after_failures` for an admin account at 03:10. Following the runbook, what is the right order of the first actions?
+    options: ["Restore the database, then investigate, then revoke sessions", "Triage that the alert is real, contain by revoking the admin's sessions and resetting credentials while copying the logs to read-only storage, then investigate what the session did", "Hold the blameless review first, then contain", "Delete the alert and watch for a second one"]
+    answer: 1
+    explanation: Triage, contain and preserve evidence, investigate, recover, then learn. Restoring before investigating can destroy evidence and miss what else was changed.

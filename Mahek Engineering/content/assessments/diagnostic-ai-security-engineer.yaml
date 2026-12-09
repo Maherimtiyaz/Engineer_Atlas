@@ -100,6 +100,18 @@ questions:
     options: ["In the system prompt", "In the tool's own code, using the real user's permissions, whatever the model asks for", "In the model's memory", "Nowhere, agents are trusted"]
     answer: 1
     explanation: The model only proposes a call. The code that executes it must enforce authorization.
+  - id: dq.sec.17
+    stage: stage.sec.advanced
+    stem: "What is the difference between a SHA-256 hash of a message and an HMAC of it?"
+    options: ["They are the same", "A hash is encrypted; an HMAC is not", "An HMAC needs a secret key, so only key holders can make a valid tag; anyone can recompute a plain hash, so it proves nothing about who sent the message", "An HMAC can be reversed to recover the message"]
+    answer: 2
+    explanation: "Hashes detect accidental change; HMACs detect deliberate tampering by anyone without the key. Neither one hides the message."
+  - id: dq.sec.18
+    stage: stage.sec.advanced
+    stem: "In a STRIDE threat model, an attacker changes the price field in a request that the server trusts. Which category is this?"
+    options: ["Spoofing", "Repudiation", "Denial of service", "Tampering"]
+    answer: 3
+    explanation: "Tampering is unauthorised change to data. The control is to never trust client-supplied prices and to look them up on the server."
 coding:
   - id: dc.sec.1
     stage: stage.sec.web

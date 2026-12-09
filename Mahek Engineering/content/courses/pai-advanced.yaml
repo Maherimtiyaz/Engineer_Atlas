@@ -1,0 +1,18 @@
+id: course.pai.advanced
+title: Advanced production AI
+track: ai-engineering
+level: advanced
+summary: Make models cheaper to run with quantisation and ONNX, run slow inference reliably on a Redis job queue with backpressure, retries and dead letters, and trace every AI request end to end with OpenTelemetry, linked to its cost and eval results.
+chapters:
+  - id: chapter.pai.advanced.optimise
+    title: Optimising models for inference
+    lessons:
+      - lesson.pai.quantise-and-onnx
+  - id: chapter.pai.advanced.queues
+    title: Async inference at scale
+    lessons:
+      - lesson.pai.async-inference-queue
+  - id: chapter.pai.advanced.tracing
+    title: End-to-end observability
+    lessons:
+      - lesson.pai.tracing-opentelemetry

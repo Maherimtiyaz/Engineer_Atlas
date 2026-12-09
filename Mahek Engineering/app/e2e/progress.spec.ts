@@ -55,7 +55,7 @@ test('a stage check shows what to review when it fails, and a pass counts on eve
   const stage = page.getByRole('heading', { name: 'Advanced Python' }).locator('../..');
   await expect(stage).toContainText('Stage check: passed');
   await expect(stage).toContainText('In progress');
-  await expect(page.getByText('0 of 6 available stages complete.', { exact: false })).toBeVisible();
+  await expect(page.getByText('0 of 7 available stages complete.', { exact: false })).toBeVisible();
 
   // The AI path's "Python for AI apps" stage uses the same check.
   await page.goto('./#/paths/path.ai-engineer-with-python');
@@ -69,7 +69,7 @@ test('a stage check shows what to review when it fails, and a pass counts on eve
   }
   await page.goto('./#/paths/path.ai-engineer-with-python');
   await expect(page.getByRole('heading', { name: 'Python for AI apps' }).locator('../..')).toContainText('Complete');
-  await expect(page.getByText('1 of 7 available stages complete.', { exact: false })).toBeVisible();
+  await expect(page.getByText('1 of 8 available stages complete.', { exact: false })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -97,14 +97,14 @@ test('a problem stage check passes once enough of the stage problems are solved'
   // A passed check alone does not complete the stage: its pattern lesson is not done yet.
   await page.goto('./#/paths/path.dsa-and-interview-preparation');
   await expect(page.getByRole('heading', { name: 'Binary search' }).locator('../..')).toContainText('In progress');
-  await expect(page.getByText('0 of 9 available stages complete.', { exact: false })).toBeVisible();
+  await expect(page.getByText('0 of 10 available stages complete.', { exact: false })).toBeVisible();
 
   await page.goto('./#/lessons/lesson.dsa.binary-search');
   await page.getByRole('button', { name: 'Mark lesson as done' }).click();
   await expect(page.getByRole('button', { name: 'Mark as not done' })).toBeVisible();
   await page.goto('./#/paths/path.dsa-and-interview-preparation');
   await expect(page.getByRole('heading', { name: 'Binary search' }).locator('../..')).toContainText('Complete');
-  await expect(page.getByText('1 of 9 available stages complete.', { exact: false })).toBeVisible();
+  await expect(page.getByText('1 of 10 available stages complete.', { exact: false })).toBeVisible();
   expect(errors).toEqual([]);
 });
 

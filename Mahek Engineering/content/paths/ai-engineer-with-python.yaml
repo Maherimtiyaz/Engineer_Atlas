@@ -51,6 +51,14 @@ stages:
       - {type: lesson, ref: lesson.ai.evals.eval-sets-and-graders}
       - {type: lesson, ref: lesson.ai.evals.logging-and-tracing}
       - {type: lesson, ref: lesson.ai.evals.conversation-memory}
+  - id: stage.aie.advanced
+    title: Advanced AI engineering
+    gate: assessment.gate.aie.advanced
+    topics: [Advanced RAG, RAG, AI evaluations, Multi-agent systems, AI agents]
+    items:
+      - {type: lesson, ref: lesson.ai.advanced.hybrid-retrieval-and-reranking}
+      - {type: lesson, ref: lesson.ai.advanced.multi-agent-orchestration}
+      - {type: lesson, ref: lesson.ai.advanced.fine-tuning-vs-prompting-vs-rag}
   - id: stage.aie.capstone
     title: Capstone AI application
     topics: [AI applications, RAG projects, Agent projects]

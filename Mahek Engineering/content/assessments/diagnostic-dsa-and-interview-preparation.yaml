@@ -84,6 +84,18 @@ questions:
     options: ["When the input is sorted", "When a problem has overlapping subproblems and an optimal answer can be built from optimal sub-answers", "Only for problems about money", "When recursion is not allowed"]
     answer: 1
     explanation: Those two properties let you store sub-results and reuse them instead of recomputing.
+  - id: dq.dsa.14
+    stage: stage.dsa.advanced
+    stem: "Edges are added to a graph one at a time, and after each one you must answer whether two nodes are connected. Which structure does this in nearly constant time per operation?"
+    options: ["Breadth-first search from scratch after every edge", "A trie", "Union-find with path compression and union by rank", "A min-heap"]
+    answer: 2
+    explanation: "Union-find merges components and finds a node's representative in amortised almost-constant time; re-running BFS costs O(V + E) each time."
+  - id: dq.dsa.15
+    stage: stage.dsa.advanced
+    stem: "You need sums over arbitrary ranges of an array while single elements also change. Which gives O(log n) for both the update and the query?"
+    options: ["A Fenwick (binary indexed) tree or a segment tree", "A plain prefix-sum array", "Sorting the array first", "A hash map from index to value"]
+    answer: 0
+    explanation: "A prefix-sum array answers a range sum in O(1) but needs O(n) to update; Fenwick and segment trees make both operations O(log n)."
 coding:
   - id: dc.dsa.1
     stage: stage.dsa.arrays-hashing

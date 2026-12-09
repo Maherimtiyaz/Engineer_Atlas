@@ -94,6 +94,18 @@ questions:
     options: ["Sort by each sender's device clock", "Route the conversation to one owner that assigns increasing sequence numbers, and show messages by seq", "Use UDP", "Store each message twice"]
     answer: 1
     explanation: Device clocks disagree and networks reorder. A single counter per conversation gives one order every device can check.
+  - id: dq.sd.16
+    stage: stage.sd.advanced
+    stem: "A booking spans three services, each with its own database. Why is a saga often preferred to two-phase commit?"
+    options: ["Sagas guarantee isolation between bookings", "Two-phase commit holds locks across services and blocks if the coordinator fails; a saga runs local transactions with compensating actions", "Two-phase commit cannot be used with PostgreSQL", "Sagas need no error handling"]
+    answer: 1
+    explanation: "Sagas trade isolation for availability: each step commits locally, and failures are undone by compensations, which must be idempotent."
+  - id: dq.sd.17
+    stage: stage.sd.advanced
+    stem: "A consumer may receive the same event twice. What makes processing it safe?"
+    options: ["Use a faster message broker", "Process events in parallel", "Turn on exactly-once delivery and assume duplicates cannot happen", "Make the handler idempotent, for example by recording processed event ids and skipping repeats"]
+    answer: 3
+    explanation: "At-least-once delivery is the norm, so effectively-once results come from idempotent handling, not from the transport."
 coding:
   - id: dc.sd.1
     stage: stage.sd.requirements

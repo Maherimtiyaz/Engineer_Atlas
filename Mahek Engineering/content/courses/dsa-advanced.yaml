@@ -1,0 +1,18 @@
+id: course.dsa.advanced
+title: Advanced data structures
+track: dsa
+level: advanced
+summary: Tries and union-find, monotonic stacks and queues with interval sweeps, and range queries with Fenwick and segment trees, each cross-checked against a brute force.
+chapters:
+  - id: chapter.dsa.advanced.tries-union-find
+    title: Tries and union-find
+    lessons:
+      - lesson.dsa.tries-union-find
+  - id: chapter.dsa.advanced.monotonic-intervals
+    title: Monotonic stacks, queues and intervals
+    lessons:
+      - lesson.dsa.monotonic-and-intervals
+  - id: chapter.dsa.advanced.range-queries
+    title: Range queries
+    lessons:
+      - lesson.dsa.range-queries

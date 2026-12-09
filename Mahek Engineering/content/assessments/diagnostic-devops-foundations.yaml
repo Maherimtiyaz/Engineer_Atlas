@@ -94,6 +94,18 @@ questions:
     options: ["CPU above 50% for one minute", "Any single error in the logs", "Disk usage changed", "Users are affected: for example the error rate of the API above 5% for 10 minutes"]
     answer: 3
     explanation: Page on symptoms users feel, held long enough to avoid noise; send causes such as high CPU to a dashboard or a ticket.
+  - id: dq.devops.16
+    stage: stage.devops.advanced
+    stem: "In Kubernetes, what happens when a pod's readiness probe fails?"
+    options: ["The pod is deleted", "The node is drained", "The pod is taken out of the Service's endpoints and receives no traffic, but is not restarted", "The whole deployment is rolled back"]
+    answer: 2
+    explanation: "Readiness controls traffic; liveness failures restart the container. A pod can be alive but not yet ready, for example while warming up."
+  - id: dq.devops.17
+    stage: stage.devops.advanced
+    stem: "You must rename a database column without downtime during a rolling deploy. What is the safe approach?"
+    options: ["Expand and contract: add the new column, write both and backfill, switch reads, then drop the old column in a later release", "Rename the column in the same release as the code change", "Stop the service, rename, and restart", "Keep both names forever"]
+    answer: 0
+    explanation: "During a rolling deploy old and new code run together, so every step must work with both; the old column is removed only when no code uses it."
 coding:
   - id: dc.devops.1
     stage: stage.devops.linux

@@ -1,0 +1,50 @@
+id: assessment.gate.devops.advanced
+kind: stage_gate
+title: Stage check - Advanced DevOps
+intro: >
+  Eight questions on this stage: Kubernetes objects, probes and resources, release strategies and rollback,
+  backward-compatible migrations, and supply-chain security. Several ask you to apply an idea to a new case.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.devadv.1
+    stem: A worker Deployment reads jobs from a queue and serves no HTTP traffic. Its liveness probe runs a script that checks the queue server is reachable. The queue server restarts for maintenance and is down for four minutes. What happens, and what is the better probe?
+    options: ["Nothing happens, because workers are not checked by probes", "The pods are removed from their Service, which is harmless", "Every worker pod is restarted repeatedly although restarting cannot fix the queue; the liveness check should only test that the worker process is making progress, for example a heartbeat file it updates", "Kubernetes pauses the Deployment until the queue returns"]
+    answer: 2
+    explanation: Liveness answers "would a restart help?". A dependency outage is not fixed by restarting, so it belongs in readiness (or in the worker's own retry logic), not in liveness.
+  - id: gq.devadv.2
+    stem: "A container's memory limit is 256Mi. Under load it keeps being restarted, and `kubectl describe pod` shows the last state as OOMKilled. Which change addresses the cause rather than the symptom?"
+    options: ["Find out how much memory the process really needs under that load (and whether it leaks), then set the request and limit from the measurement", "Add a CPU limit", "Remove the liveness probe", "Increase the replica count to 10"]
+    answer: 0
+    explanation: OOMKilled means the process went over its memory limit. Measure first; raising limits blindly can hide a leak, and more replicas each hit the same limit.
+  - id: gq.devadv.3
+    stem: "Which object gives a set of pods one stable name and address and sends traffic only to pods that are ready?"
+    options: ["ConfigMap", "ReplicaSet", "Secret", "Service"]
+    answer: 3
+    explanation: Pods come and go with new addresses; the Service selects them by label and tracks which are ready.
+  - id: gq.devadv.4
+    stem: A canary at 10% shows the same error rate as stable, but its 99th-percentile latency is twice as high. The analysis only compares error rates. What is the risk, and the fix?
+    options: ["No risk, because errors are what users notice", "The canary will be promoted and every user gets slow responses; add latency (and any other SLO metric) to the comparison with its own threshold", "The canary will be rolled back by mistake", "The flag service will turn the feature off"]
+    answer: 1
+    explanation: A canary is only as good as the metrics it compares. Use the same indicators as your SLOs.
+  - id: gq.devadv.5
+    stem: "A migration `ALTER TABLE orders ADD COLUMN tenant_id bigint NOT NULL` (no default) passed in staging, where `orders` was empty. Production's `orders` has millions of rows. What happens when it runs there, and what is the safe sequence?"
+    options: ["It succeeds and PostgreSQL fills the column with zero", "It fails with an error that the column contains null values; add the column as nullable, deploy code that always sets it, backfill in batches, then enforce NOT NULL", "It succeeds, and only new rows need a tenant_id", "It succeeds but takes the table offline until a VACUUM runs"]
+    answer: 1
+    explanation: Existing rows would get NULL, which NOT NULL forbids, so PostgreSQL rejects the change. Expand and contract avoids it, and also keeps old app versions working during the rollout.
+  - id: gq.devadv.6
+    stem: Which statement about feature flags is true?
+    options: ["A flag removes the need for tests of the new code", "Flags are free to keep forever", "Turning a flag off is a configuration change, so it can stop a bad feature without a deploy or rollback", "A flag is the same as a canary deploy"]
+    answer: 2
+    explanation: Flags separate deploying code from releasing a feature. They add code paths, so remove them once the rollout is done.
+  - id: gq.devadv.7
+    stem: A pull request from a fork adds a test that prints environment variables. The workflow runs on `pull_request_target`, checks out the PR's head commit and runs the tests, with a deploy token in its env. What is the problem?
+    options: ["None, because GitHub masks secrets in logs", "The test is too slow", "Forks cannot trigger workflows at all", "Untrusted code runs with the base repository's secrets and write token, so it can steal or encode the token past log masking; use `pull_request` for untrusted code and keep secrets out of it"]
+    answer: 3
+    explanation: Masking hides exact matches in logs only. Code you do not trust must never run where secrets are available.
+  - id: gq.devadv.8
+    stem: pip-audit reports a high-severity advisory in a transitive dependency with no fixed version yet. Your code never calls the affected function. What is a sound response?
+    options: ["Add an exception with the advisory id, the reason it does not apply, an owner and an expiry date, and watch for a fix", "Turn pip-audit off until a fix appears", "Delete the lock file so pip picks another version", "Ignore it permanently in the CI config"]
+    answer: 0
+    explanation: Exceptions are fine when they are explained and expire; the expiry forces someone to look again.

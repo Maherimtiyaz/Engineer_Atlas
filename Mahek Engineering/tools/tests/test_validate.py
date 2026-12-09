@@ -93,3 +93,9 @@ def test_objective_parsed_as_a_mapping_is_rejected(content_dir: Path) -> None:
     f = content_dir / "lessons" / "lesson.a.md"
     f.write_text(f.read_text().replace("objectives: [Learn it]", "objectives:\n  - Clean data: drop duplicates"))
     assert any("every item in 'objectives' must be text" in e for e in errors_for(content_dir))
+
+
+def test_unknown_course_level_is_rejected(content_dir: Path) -> None:
+    f = content_dir / "courses" / "c.yaml"
+    f.write_text(f.read_text().replace("id: course.c\n", "id: course.c\nlevel: expert\n"))
+    assert any("level must be one of" in e for e in errors_for(content_dir))

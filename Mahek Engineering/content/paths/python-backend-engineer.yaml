@@ -45,6 +45,14 @@ stages:
       - {type: lesson, ref: lesson.backend.deploy.ci-github-actions}
       - {type: lesson, ref: lesson.cs.networks.load-balancers}
       - {type: lesson, ref: lesson.backend.deploy.logs-health-metrics}
+  - id: stage.pbe.advanced
+    title: "Advanced backend: performance and resilience"
+    gate: assessment.gate.pbe.advanced
+    topics: [PostgreSQL, Query optimization, Indexing, Transactions, Isolation levels]
+    items:
+      - {type: lesson, ref: lesson.backend.advanced.postgres-performance}
+      - {type: lesson, ref: lesson.backend.advanced.transactions-concurrency}
+      - {type: lesson, ref: lesson.backend.advanced.resilient-apis}
   - id: stage.pbe.capstone
     title: Capstone API
     topics: [Backend projects]

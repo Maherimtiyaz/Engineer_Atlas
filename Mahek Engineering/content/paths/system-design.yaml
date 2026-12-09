@@ -44,3 +44,11 @@ stages:
       - {type: lesson, ref: lesson.sd.case-url-shortener}
       - {type: lesson, ref: lesson.sd.case-news-feed}
       - {type: lesson, ref: lesson.sd.case-chat}
+  - id: stage.sd.advanced
+    title: Advanced distributed systems
+    gate: assessment.gate.sd.advanced
+    topics: [Distributed systems, Reliability, Transactions, Architecture trade-offs, Message queues]
+    items:
+      - {type: lesson, ref: lesson.sd.consistency-and-consensus}
+      - {type: lesson, ref: lesson.sd.distributed-transactions-sagas}
+      - {type: lesson, ref: lesson.sd.event-driven-streams}

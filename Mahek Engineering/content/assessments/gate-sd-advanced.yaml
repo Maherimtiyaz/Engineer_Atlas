@@ -1,0 +1,51 @@
+id: assessment.gate.sd.advanced
+kind: stage_gate
+title: Stage check - Advanced distributed systems
+intro: >
+  Eight questions on this stage: consistency models, majorities and Raft, two-phase commit, sagas with
+  compensations and idempotent steps, event sourcing, CQRS, exactly-once effects and windowed stream
+  processing. Several ask you to apply an idea to a new situation. Pass mark: 6 of 8 (75%). You can retake
+  it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.sdadv.1
+    stem: A user's write of x=5 has returned. Their friend opens the page a second later and still sees x=4, and a minute later sees x=5. Which consistency model does the system provide at most?
+    options: ["Linearisable", "Eventual (the stale read rules out linearisability)", "Strict serializable", "None, since the data was lost"]
+    answer: 1
+    explanation: A read that starts after a completed write and returns the older value is not linearisable. The value arriving later fits eventual consistency.
+  - id: gq.sdadv.2
+    stem: A 3-node etcd cluster runs in three zones. One zone goes down and then a second zone is cut off by the network. What happens to writes?
+    options: ["They continue on the one remaining node", "They are accepted and merged later", "They stop - one node out of three is not a majority, so nothing can be committed", "They continue, but only reads fail"]
+    answer: 2
+    explanation: Consensus needs a majority (2 of 3). With one node left the cluster stays consistent by refusing writes, which is the CP choice in practice.
+  - id: gq.sdadv.3
+    stem: After a partition heals, a node that was leader in term 4 receives a message from a leader in term 5. What does Raft make it do?
+    options: ["Step down to follower and accept the term-5 leader's log, even if that overwrites its own uncommitted entries", "Keep leading, since it was leader first", "Start a vote in term 4", "Delete its committed entries"]
+    answer: 0
+    explanation: A higher term always wins. Entries the old leader appended without a majority were never committed and can be replaced; committed entries are never lost.
+  - id: gq.sdadv.4
+    stem: A transfer between two banks' systems uses two-phase commit. Both banks voted yes; then the coordinator's disk fails before it sends the decision. What is the state at the banks?
+    options: ["Both commit after a timeout", "Both abort after a timeout", "One commits and one aborts", "Both stay prepared, with the money locked, until the coordinator's decision can be recovered"]
+    answer: 3
+    explanation: Prepared participants cannot decide alone, because either outcome could be the right one. This blocking is why 2PC is rarely used across organisations.
+  - id: gq.sdadv.5
+    stem: "A hotel-booking saga has steps: hold room, charge card, send confirmation email. The charge fails. Which compensations run?"
+    options: ["Release the hold only; the charge did not happen and the email was never sent", "Refund the card and release the hold", "Send a cancellation email, refund and release", "None; the saga retries the charge forever"]
+    answer: 0
+    explanation: Compensate only steps that completed, in reverse order. Putting the email last (after the pivot) means it never needs undoing.
+  - id: gq.sdadv.6
+    stem: Your payment step in a saga calls a provider over HTTP and the call times out. Retrying could charge the customer twice. What makes the retry safe?
+    options: ["A longer timeout", "Sending the same idempotency key (for example the saga id) with every attempt, so the provider returns the first result", "Retrying from a different server", "Waiting one minute before retrying"]
+    answer: 1
+    explanation: A timeout does not tell you whether the charge happened. An idempotency key turns a possible duplicate into the same, single charge.
+  - id: gq.sdadv.7
+    stem: A Kafka consumer adds each order's amount to a revenue table, then commits its offset. It crashes between the two. What happens and what is the fix?
+    options: ["Nothing happens; Kafka guarantees exactly-once by default", "The events are lost; commit the offset first", "The order is processed twice after restart; store the last processed offset in the same database transaction as the revenue update and skip anything at or below it", "The consumer must be single-threaded"]
+    answer: 2
+    explanation: At-least-once delivery means redelivery after a crash. Keeping position and effect atomic, or making the effect idempotent, gives an exactly-once effect.
+  - id: gq.sdadv.8
+    stem: A dashboard counts sign-ups per hour by event time with 10 minutes of allowed lateness. A phone was offline and sends a 13:55 sign-up when the largest event time seen is 14:20. What should happen?
+    options: ["Count it in the 14:00 window", "Count it in the 13:00 window as normal", "Drop the whole 13:00 window", "Treat it as late - the watermark (14:10) has passed 14:00, so the 13:00 window is final; route it to a correction path"]
+    answer: 3
+    explanation: Watermark = 14:20 - 10 min = 14:10, past the 13:00 window's end at 14:00. Late data needs an explicit path, not silent loss or a wrong window.

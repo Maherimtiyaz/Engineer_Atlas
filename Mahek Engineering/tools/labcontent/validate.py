@@ -12,6 +12,7 @@ FREE_STATUS = {"free", "free_account", "free_audit", "freemium", "paid"}
 LANGUAGES = {"en", "hi"}
 RESOURCE_TYPES = {"playlist", "video", "doc", "course", "book", "lab", "repo"}
 LESSON_TYPES = {"video", "text", "note", "exercise"}
+COURSE_LEVELS = {"beginner", "intermediate", "advanced"}
 STAGE_ITEM_TYPES = {"lesson", "course", "chapter", "project"}
 ASSESSMENT_KINDS = {"diagnostic", "stage_gate", "mock"}
 # M2 acceptance: every diagnostic has at least this many questions and coding tasks.
@@ -277,6 +278,8 @@ def collect_errors(c: Content) -> list[str]:
     for co in c.courses:
         if co.get("track") not in tracks | subjects:
             errors.append(f"course '{co.get('id')}': unknown track '{co.get('track')}'")
+        if co.get("level") is not None and co.get("level") not in COURSE_LEVELS:
+            errors.append(f"course '{co.get('id')}': level must be one of {sorted(COURSE_LEVELS)}")
         for ch in co.get("chapters") or []:
             if not ch.get("id"):
                 errors.append(f"course '{co.get('id')}': a chapter is missing an 'id'")

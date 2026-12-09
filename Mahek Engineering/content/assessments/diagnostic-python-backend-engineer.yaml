@@ -90,6 +90,18 @@ questions:
     options: ["Logs, metrics and traces", "Tests, builds and deploys", "CPU, RAM and disk", "Errors, warnings and info"]
     answer: 0
     explanation: Logs record events, metrics aggregate numbers over time, and traces follow one request across components.
+  - id: dq.pbe.15
+    stage: stage.pbe.advanced
+    stem: "A query runs `WHERE customer_id = $1 ORDER BY created_at DESC LIMIT 20` on a large orders table. Which index serves it best?"
+    options: ["An index on created_at alone", "Separate indexes on customer_id and on created_at", "A composite index on (customer_id, created_at)", "No index, because LIMIT 20 already makes it fast"]
+    answer: 2
+    explanation: "The equality column comes first and the sort column second, so PostgreSQL can read the newest 20 rows for that customer straight from the index without sorting."
+  - id: dq.pbe.16
+    stage: stage.pbe.advanced
+    stem: "Two requests both read a balance of 100, add 10 and write back 110, so one deposit disappears. What is this and what prevents it?"
+    options: ["A lost update; use an atomic `UPDATE ... SET balance = balance + 10`, or lock the row with `SELECT ... FOR UPDATE`", "A deadlock; retry both requests", "A dirty read; lower the isolation level to READ UNCOMMITTED", "Nothing is wrong; PostgreSQL serialises all writes to a row automatically"]
+    answer: 0
+    explanation: "Read-then-write in application code loses updates under concurrency. Doing the arithmetic in one UPDATE, or locking the row first, makes the second writer see the first one's result."
 coding:
   - id: dc.pbe.1
     stage: stage.pbe.advanced-python

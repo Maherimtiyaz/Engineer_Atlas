@@ -39,6 +39,14 @@ stages:
       - {type: lesson, ref: lesson.pai.cost-latency-metrics}
       - {type: lesson, ref: lesson.pai.caching-batching-routing}
       - {type: lesson, ref: lesson.pai.timeouts-limits-budgets}
+  - id: stage.pai.advanced
+    title: Advanced production AI
+    gate: assessment.gate.pai.advanced
+    topics: [Model serving, Cost and latency, Message queues, Observability, AI evaluations]
+    items:
+      - {type: lesson, ref: lesson.pai.quantise-and-onnx}
+      - {type: lesson, ref: lesson.pai.async-inference-queue}
+      - {type: lesson, ref: lesson.pai.tracing-opentelemetry}
   - id: stage.pai.capstone
     title: "Capstone: ship it"
     topics: [Production engineering projects]

@@ -56,6 +56,14 @@ stages:
     topics: [Dynamic programming]
     items:
       - {type: lesson, ref: lesson.dsa.dynamic-programming}
+  - id: stage.dsa.advanced
+    title: Advanced data structures
+    gate: assessment.gate.dsa.advanced
+    topics: [Trees, Graphs, Stack and queues, Arrays]
+    items:
+      - {type: lesson, ref: lesson.dsa.tries-union-find}
+      - {type: lesson, ref: lesson.dsa.monotonic-and-intervals}
+      - {type: lesson, ref: lesson.dsa.range-queries}
   - id: stage.dsa.mixed
     title: Mixed sets and timed practice
     gate: assessment.gate.dsa.mixed

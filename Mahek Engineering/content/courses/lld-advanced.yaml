@@ -1,0 +1,18 @@
+id: course.lld.advanced
+title: Advanced low-level design
+track: lld
+level: advanced
+summary: Design classes that stay correct under many threads, model rich domains with aggregates behind ports and adapters, and refactor untested legacy code safely with characterisation tests and seams.
+chapters:
+  - id: chapter.lld.advanced.concurrency
+    title: Designing for concurrency
+    lessons:
+      - lesson.lld.designing-for-concurrency
+  - id: chapter.lld.advanced.architecture
+    title: Domain-driven design and hexagonal architecture
+    lessons:
+      - lesson.lld.ddd-hexagonal-architecture
+  - id: chapter.lld.advanced.legacy
+    title: Working with legacy code
+    lessons:
+      - lesson.lld.refactoring-legacy-code

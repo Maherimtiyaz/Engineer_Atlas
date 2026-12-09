@@ -1,0 +1,18 @@
+id: course.ai.advanced
+title: Advanced AI engineering
+track: ai-engineering
+level: advanced
+summary: Measure and improve retrieval with hybrid search, reranking and query rewriting, run multi-agent work that survives crashes and stays within limits, and decide between prompting, RAG, fine-tuning and distillation with a clean dataset and a held-out eval.
+chapters:
+  - id: chapter.ai.advanced.retrieval
+    title: Advanced retrieval
+    lessons:
+      - lesson.ai.advanced.hybrid-retrieval-and-reranking
+  - id: chapter.ai.advanced.agents
+    title: Multi-agent and long-running agents
+    lessons:
+      - lesson.ai.advanced.multi-agent-orchestration
+  - id: chapter.ai.advanced.adapting
+    title: Adapting models to a task
+    lessons:
+      - lesson.ai.advanced.fine-tuning-vs-prompting-vs-rag

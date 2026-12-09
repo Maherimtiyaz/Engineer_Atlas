@@ -77,6 +77,7 @@ export function LessonPage() {
     <article>
       <PageHeader eyebrow={course?.title} title={l.title} />
       <div className="mb-4 flex flex-wrap gap-1.5">
+        {course?.level === 'advanced' && <Pill>Advanced</Pill>}
         {l.est_min && <Pill>About {l.est_min} min</Pill>}
         {l.topics.map((t) => <Pill key={t}>{t}</Pill>)}
         {isDone && <Pill>Done</Pill>}

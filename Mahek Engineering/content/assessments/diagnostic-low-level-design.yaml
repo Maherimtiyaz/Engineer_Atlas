@@ -82,6 +82,18 @@ questions:
     options: ["With a boolean `sold_out` checked in a few places", "As explicit states (Idle, HasMoney, SoldOut) where each state allows only its own actions", "With a try/except around every method", "With one long method full of if/elif"]
     answer: 1
     explanation: When allowed actions depend on status, an explicit state machine (classes or a transition table) keeps illegal moves impossible.
+  - id: dq.lld.14
+    stage: stage.lld.advanced
+    stem: "Two threads run `counter.value += 1` on a shared object in Python. Why can increments be lost?"
+    options: ["`+=` is a read, an add and a write, and a thread switch between them loses an update; guard it with a lock", "Python integers are immutable, so `+=` always fails with threads", "The GIL makes this impossible", "Only processes, not threads, can lose updates"]
+    answer: 0
+    explanation: "The GIL does not make compound operations atomic. A lock (or a queue owned by one thread) makes the read-modify-write safe."
+  - id: dq.lld.15
+    stage: stage.lld.advanced
+    stem: "In a hexagonal (ports and adapters) design, how do you test the domain logic without a real database?"
+    options: ["Mock every line of SQL", "The domain depends on a port (an interface), so tests plug in an in-memory adapter", "Run the tests against production", "Put the SQL inside the domain classes"]
+    answer: 1
+    explanation: "Keeping infrastructure behind ports lets the same domain code run with an in-memory adapter in tests and a database adapter in production."
 coding:
   - id: dc.lld.1
     stage: stage.lld.objects
