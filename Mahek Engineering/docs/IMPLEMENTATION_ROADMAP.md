@@ -219,8 +219,12 @@ model; see M6).**
   API key), so model calls were tested against a mocked transport and replies are described, never shown as
   real; GitHub web steps are described, not run. Reference section names in notes were written from
   knowledge, not re-fetched. Only catalogued, link-checked resources are used.
-- Still planned: short pattern lessons for the DSA stages (they already work through problem-based stage checks);
-  then intermediate and advanced content.
+- [x] DSA and Interview Preparation (2026-12-09): one lesson per pattern (13) plus "Solving unseen problems" for the
+  mixed stage, wired into the 9 stages with one course each. Each lesson teaches its pattern on a worked example
+  that is not one of the Practice problems, compares it with a brute force, and ends with a "Practise it" list of the
+  stage's problems without solutions. All walkthrough programs and exercise claims were run. A stage is now complete
+  when its lessons are done and its problem check is passed.
+- Still planned: the System Design and Low-Level Design paths; then intermediate and advanced content.
 
 ## 3. MVP
 M1 + M2 + M3 + M4 + M5a: static, $0/month. See `PRODUCT_REQUIREMENTS.md` §5.

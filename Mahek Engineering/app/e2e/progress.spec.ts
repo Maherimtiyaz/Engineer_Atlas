@@ -94,6 +94,14 @@ test('a problem stage check passes once enough of the stage problems are solved'
   await expect(page.getByText('Solved so far: 2.')).toBeVisible();
   await expect(page.getByText('Passed', { exact: true })).toBeVisible();
 
+  // A passed check alone does not complete the stage: its pattern lesson is not done yet.
+  await page.goto('./#/paths/path.dsa-and-interview-preparation');
+  await expect(page.getByRole('heading', { name: 'Binary search' }).locator('../..')).toContainText('In progress');
+  await expect(page.getByText('0 of 9 available stages complete.', { exact: false })).toBeVisible();
+
+  await page.goto('./#/lessons/lesson.dsa.binary-search');
+  await page.getByRole('button', { name: 'Mark lesson as done' }).click();
+  await expect(page.getByRole('button', { name: 'Mark as not done' })).toBeVisible();
   await page.goto('./#/paths/path.dsa-and-interview-preparation');
   await expect(page.getByRole('heading', { name: 'Binary search' }).locator('../..')).toContainText('Complete');
   await expect(page.getByText('1 of 9 available stages complete.', { exact: false })).toBeVisible();

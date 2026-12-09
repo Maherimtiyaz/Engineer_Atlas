@@ -1,0 +1,10 @@
+id: course.dsa.binary-search
+title: Binary search
+track: dsa
+level: intermediate
+summary: Halve the search range at every step, first to find a position in a sorted list and then to find the smallest or largest answer that works.
+chapters:
+  - id: chapter.dsa.binary-search.binary-search
+    title: Binary search
+    lessons:
+      - lesson.dsa.binary-search

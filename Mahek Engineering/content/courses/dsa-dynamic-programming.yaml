@@ -1,0 +1,10 @@
+id: course.dsa.dynamic-programming
+title: Dynamic programming
+track: dsa
+level: intermediate
+summary: Turn a slow recursive answer into a memoised one and then a table, in one and two dimensions.
+chapters:
+  - id: chapter.dsa.dynamic-programming.dp
+    title: From recursion to a table
+    lessons:
+      - lesson.dsa.dynamic-programming

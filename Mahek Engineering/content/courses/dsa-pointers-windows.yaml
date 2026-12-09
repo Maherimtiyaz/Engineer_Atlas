@@ -1,0 +1,14 @@
+id: course.dsa.pointers-windows
+title: Two pointers and sliding window
+track: dsa
+level: beginner
+summary: Replace nested loops over a list or string with two indices that only move forward, first as two pointers and then as a sliding window.
+chapters:
+  - id: chapter.dsa.pointers-windows.two-pointers
+    title: Two pointers
+    lessons:
+      - lesson.dsa.two-pointers
+  - id: chapter.dsa.pointers-windows.sliding-window
+    title: Sliding window
+    lessons:
+      - lesson.dsa.sliding-window

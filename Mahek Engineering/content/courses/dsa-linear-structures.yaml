@@ -1,0 +1,14 @@
+id: course.dsa.linear-structures
+title: Stacks, queues and linked lists
+track: dsa
+level: beginner
+summary: Handle the newest or the oldest item first with stacks and queues, then rearrange linked lists with dummy nodes and slow and fast pointers.
+chapters:
+  - id: chapter.dsa.linear-structures.stack-and-queues
+    title: Stacks and queues
+    lessons:
+      - lesson.dsa.stack-and-queues
+  - id: chapter.dsa.linear-structures.linked-lists
+    title: Linked lists
+    lessons:
+      - lesson.dsa.linked-lists

@@ -1,0 +1,10 @@
+id: course.dsa.mixed
+title: Mixed sets and timed practice
+track: dsa
+level: intermediate
+summary: A step-by-step method for problems you have not seen, practised on mixed sets under a time limit.
+chapters:
+  - id: chapter.dsa.mixed.method
+    title: Solving unseen problems
+    lessons:
+      - lesson.dsa.solving-unseen-problems

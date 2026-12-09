@@ -1,0 +1,14 @@
+id: course.dsa.trees-heaps
+title: Trees and heaps
+track: dsa
+level: intermediate
+summary: Walk binary trees with recursive DFS and queue-based BFS, then use heaps from heapq to keep the smallest or the top k items at hand.
+chapters:
+  - id: chapter.dsa.trees-heaps.trees
+    title: Trees
+    lessons:
+      - lesson.dsa.trees
+  - id: chapter.dsa.trees-heaps.heaps
+    title: Heaps
+    lessons:
+      - lesson.dsa.heaps

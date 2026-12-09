@@ -1,0 +1,14 @@
+id: course.dsa.arrays-hashing
+title: Arrays and hashing
+track: dsa
+level: beginner
+summary: Answer list questions in one pass with running state, and replace repeated searches with dict and set lookups.
+chapters:
+  - id: chapter.dsa.arrays-hashing.arrays
+    title: Arrays
+    lessons:
+      - lesson.dsa.arrays
+  - id: chapter.dsa.arrays-hashing.hashing
+    title: Hashing
+    lessons:
+      - lesson.dsa.hashing

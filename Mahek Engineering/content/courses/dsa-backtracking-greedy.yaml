@@ -1,0 +1,14 @@
+id: course.dsa.backtracking-greedy
+title: Backtracking and greedy
+track: dsa
+level: intermediate
+summary: Search every possibility with backtracking and pruning, then learn when one locally best choice is enough and how to argue that it is safe.
+chapters:
+  - id: chapter.dsa.backtracking-greedy.backtracking
+    title: Backtracking
+    lessons:
+      - lesson.dsa.backtracking
+  - id: chapter.dsa.backtracking-greedy.greedy
+    title: Greedy algorithms
+    lessons:
+      - lesson.dsa.greedy

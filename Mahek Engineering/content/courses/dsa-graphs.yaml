@@ -1,0 +1,10 @@
+id: course.dsa.graphs
+title: Graphs
+track: dsa
+level: intermediate
+summary: Store graphs as adjacency lists, find what is connected with DFS and how far with BFS, and order dependencies with a topological sort.
+chapters:
+  - id: chapter.dsa.graphs.traversal
+    title: Graph traversal and topological order
+    lessons:
+      - lesson.dsa.graphs
