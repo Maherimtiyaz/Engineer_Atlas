@@ -1,0 +1,50 @@
+id: assessment.gate.ai.evals
+kind: stage_gate
+title: Stage check - Evaluation, observability and memory
+intro: >
+  Eight questions on this stage: eval sets, graders and regression runs, logging and tracing model calls,
+  and short-term and long-term conversation memory.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.aieval.1
+    stem: You changed a prompt and the eval pass rate stayed at 40/50. Which conclusion is safe?
+    options: ["Compare per case with the baseline first: some cases may have been fixed and the same number broken", "Nothing changed, ship it", "The eval set is broken", "The model ignored the new prompt"]
+    answer: 0
+    explanation: An unchanged total can hide fixes and regressions that cancel out. Read the cases that went from pass to fail.
+  - id: gq.aieval.2
+    stem: A feature must return one of five category names. Which grader fits best?
+    options: ["An LLM judge scoring 1 to 10", "Count the words in the output", "Normalise the output and check it equals the expected label and is one of the five", "Ask a colleague to read every output"]
+    answer: 2
+    explanation: When the right answer can be checked exactly, code is cheaper, faster and more consistent than a judge.
+  - id: gq.aieval.3
+    stem: Which is a known weakness of LLM-as-judge grading?
+    options: ["It cannot read text", "It is always stricter than people", "It only works for labels", "It can favour longer answers or the first option shown, and its grades vary between runs"]
+    answer: 3
+    explanation: Use a short pass/fail rubric and check the judge against human labels on a sample before trusting it.
+  - id: gq.aieval.4
+    stem: On an eval set of only 6 cases, v2 passes one more case than v1. What should you do before switching?
+    options: ["Switch immediately", "Rerun and grow the set, because a one-case difference on a small set can be noise from run to run", "Delete the case v1 failed", "Lower the pass threshold"]
+    answer: 1
+    explanation: Model output varies. Small differences on small sets need repeated runs or more cases before they mean anything.
+  - id: gq.aieval.5
+    stem: Which fields should every logged model call include to answer "which feature costs the most and why is it slow"?
+    options: ["Feature, model, latency, input and output tokens, cost and stop reason, plus a trace id", "Only the reply text", "The API key and request headers", "Only errors"]
+    answer: 0
+    explanation: These fields let you group by feature, sum cost and find slow or cut-off calls, and the trace id links them to the request.
+  - id: gq.aieval.6
+    stem: A user reports one slow answer. What lets you see which step was slow?
+    options: ["The average latency of the day", "The model's documentation", "Spans logged under that request's trace id, each with its own duration", "The number of tokens in the reply"]
+    answer: 2
+    explanation: A trace splits one request into timed steps, so you can see whether retrieval, the model or a tool took the time.
+  - id: gq.aieval.7
+    stem: A long chat starts failing because the request no longer fits the context window. Which fix keeps the conversation useful?
+    options: ["Delete the whole history", "Drop random messages", "Keep the newest turns that fit a token budget and replace the older ones with a summary", "Remove the system prompt"]
+    answer: 2
+    explanation: Recent turns verbatim plus a summary of older ones keeps both the immediate context and the important earlier facts.
+  - id: gq.aieval.8
+    stem: Which rule matters most for a long-term memory store shared by many users?
+    options: ["Scope every read and write by user, let users see and delete their memories, and never store secrets", "Store every message forever", "Store memories in the system prompt of every user", "Use one global list for speed"]
+    answer: 0
+    explanation: Memory is personal data. A missing user filter would leak one person's facts into another's answers.

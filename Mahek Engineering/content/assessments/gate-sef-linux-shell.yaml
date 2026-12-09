@@ -1,0 +1,50 @@
+id: assessment.gate.sef.linux-shell
+kind: stage_gate
+title: Stage check - Linux and the shell
+intro: >
+  Eight questions on this stage: paths and files, permissions, pipes and redirection, grep and find,
+  processes, environment variables and bash scripts. Pass mark: 6 of 8 (75%). You can retake it at any time;
+  your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.shell.1
+    stem: "You are in `/srv/app/logs` and run `cd ../config`. Which folder are you in now?"
+    options: ["/srv/app/logs/config", "/srv/app/config", "/srv/config", "/config"]
+    answer: 1
+    explanation: "`..` is the parent of where you are (`/srv/app`), so the relative path leads to `/srv/app/config`."
+  - id: gq.shell.2
+    stem: "A file shows `-rwxr-x---`. Which `chmod` number gives exactly these permissions?"
+    options: ["755", "750", "740", "700"]
+    answer: 1
+    explanation: "Owner rwx = 4+2+1 = 7, group r-x = 4+1 = 5, others --- = 0."
+  - id: gq.shell.3
+    stem: "To count requests per path, why must `sort` come before `uniq -c` in `cut -d' ' -f5 access.log | sort | uniq -c`?"
+    options: ["uniq only works on numbers", "uniq -c only merges equal lines that are next to each other, so equal lines must be grouped first", "sort removes duplicates by itself", "It does not matter; the order of a pipeline never changes the result"]
+    answer: 1
+    explanation: "Without sorting, the lines a, b, a give three counts of 1 instead of a = 2 and b = 1."
+  - id: gq.shell.4
+    stem: "You want both the output and the error messages of `python3 migrate.py` in one file, `run.log`. Which command does that?"
+    options: ["python3 migrate.py > run.log", "python3 migrate.py 2> run.log", "python3 migrate.py > run.log 2>&1", "python3 migrate.py | run.log"]
+    answer: 2
+    explanation: "`> run.log` sends standard output to the file, then `2>&1` sends standard error to the same place."
+  - id: gq.shell.5
+    stem: You need every file under the project that contains the text `API_KEY`. Which command fits?
+    options: ["find . -name API_KEY", "grep -rl API_KEY .", "ls -R | grep API_KEY", "cat API_KEY"]
+    answer: 1
+    explanation: "grep searches inside files; `-r` walks the folders and `-l` prints only the names. `find -name` matches file names, not contents."
+  - id: gq.shell.6
+    stem: "In the terminal you ran `DATABASE_URL=postgresql://localhost/app` on its own line, then `python3 app.py`. The app does `os.environ[\"DATABASE_URL\"]` and crashes. Why?"
+    options: ["The URL is invalid", "The variable was set in the shell but not exported, so the Python child process does not have it and the lookup raises KeyError", "Python cannot read environment variables", "Variable names cannot contain underscores"]
+    answer: 1
+    explanation: "Use `export DATABASE_URL=...` or put the assignment in front of the command on the same line."
+  - id: gq.shell.7
+    stem: "What does `python3 -m pytest -q && git push` do when a test fails?"
+    options: ["Runs git push anyway", "Does not run git push, because pytest exits with a non-zero code", "Pushes only the passing tests", "Waits until the tests pass"]
+    answer: 1
+    explanation: "`&&` runs the second command only if the first exits with 0, which means success."
+  - id: gq.shell.8
+    stem: "A script starts with `set -euo pipefail` and has the line `count=$(grep -c WARN app.log)`. The log has no WARN lines. What happens?"
+    options: ["count becomes 0 and the script continues", "grep exits with 1 when nothing matches, so set -e stops the script there", "The script loops forever", "bash prints a syntax error"]
+    answer: 1
+    explanation: "grep reports 'no match' as exit code 1. Write `|| true` after it when finding nothing is not an error."

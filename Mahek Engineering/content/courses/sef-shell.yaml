@@ -1,0 +1,15 @@
+id: course.sef.shell
+title: Linux and the shell
+track: devops
+level: beginner
+summary: Move around a Linux system from the terminal, manage files and permissions, combine commands with pipes and redirection, and write a first bash script.
+chapters:
+  - id: chapter.sef.shell.files
+    title: Files and permissions
+    lessons:
+      - lesson.sef.shell.navigation-files-permissions
+  - id: chapter.sef.shell.tools
+    title: Pipes, processes and scripts
+    lessons:
+      - lesson.sef.shell.pipes-redirection-search
+      - lesson.sef.shell.processes-env-scripts

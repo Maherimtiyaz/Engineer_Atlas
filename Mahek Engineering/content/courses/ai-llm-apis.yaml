@@ -1,0 +1,15 @@
+id: course.ai.llm-apis
+title: LLM fundamentals and model APIs
+track: ai-engineering
+level: beginner
+summary: What a model call is made of (messages, tokens, context window, stop reasons, cost), how to make it from Python with the Anthropic SDK, and how to handle errors, retries, timeouts and streaming.
+chapters:
+  - id: chapter.ai.llm-apis.basics
+    title: How an LLM call works
+    lessons:
+      - lesson.ai.llm-apis.what-an-llm-call-is
+  - id: chapter.ai.llm-apis.python
+    title: Model APIs from Python
+    lessons:
+      - lesson.ai.llm-apis.messages-api-in-python
+      - lesson.ai.llm-apis.errors-retries-streaming

@@ -1,0 +1,54 @@
+id: assessment.gate.sef.testing
+kind: stage_gate
+title: Stage check - Testing
+intro: >
+  Eight questions on this stage: pytest tests and assertions, reading failures, fixtures, parametrize, test
+  doubles with monkeypatch and mocks, and choosing what to test.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.sectest.1
+    stem: "A test does `assert total(cart) == 25.0` and fails. The report shows `E  assert 24.99 == 25.0`. Which value did your code return?"
+    options: ["25.0", "24.99", "Neither; pytest rounds both", "It cannot be told from the report"]
+    answer: 1
+    explanation: pytest shows the evaluated left side, the actual value from `total(cart)`, against the expected value on the right.
+  - id: gq.sectest.2
+    stem: Which test correctly checks that `withdraw(account, -5)` is refused with a ValueError?
+    options:
+      - "`assert withdraw(account, -5) == ValueError`"
+      - "`with pytest.raises(ValueError): withdraw(account, -5)`"
+      - "`try: withdraw(account, -5)` followed by `except ValueError: pass`"
+      - "`assert raises(withdraw(account, -5))`"
+    answer: 1
+    explanation: pytest.raises fails the test if no ValueError is raised. The try/except version passes even when nothing is raised.
+  - id: gq.sectest.3
+    stem: Two tests share a `cart` fixture. The first adds an item. What does the second test see?
+    options: ["A fresh cart built by the fixture again, without the first test's change", "The cart with the extra item", "An empty list", "It depends on the order the files were saved"]
+    answer: 0
+    explanation: By default a fixture runs once per test, so tests do not share state and can run in any order.
+  - id: gq.sectest.4
+    stem: "A fixture opens a database connection and must close it even when the test fails. How should it be written?"
+    options: ["Return the connection and close it at the end of every test", "Use `yield conn` and put `conn.close()` after the yield", "Close it before returning it", "Use a global variable"]
+    answer: 1
+    explanation: Code after yield is teardown, and pytest runs it whether the test passed or failed.
+  - id: gq.sectest.5
+    stem: "A rule says orders of 100 or more get free delivery. Which parametrize rows give the best coverage for the fewest cases?"
+    options: ["0, 50, 200", "100, 100, 100", "99.99, 100, 100.01", "1000, 2000, 3000"]
+    answer: 2
+    explanation: Just below, exactly on and just above the limit is where a mistake such as > instead of >= shows up.
+  - id: gq.sectest.6
+    stem: "`report()` calls `send_email()`, which talks to a real mail server. In a unit test of `report()`, what is the best approach?"
+    options: ["Let it send a real email to a test address", "Replace send_email with a stub or mock (for example with monkeypatch.setattr) and check the result or the call", "Skip testing report()", "Comment out send_email while running the tests"]
+    answer: 1
+    explanation: A test double keeps the test fast and repeatable, and a mock can still check that exactly one email would be sent.
+  - id: gq.sectest.7
+    stem: "What happens to an environment variable set with `monkeypatch.setenv` once the test ends?"
+    options: ["It stays set for the rest of the test run", "It is written to the .env file", "It stays set until the computer restarts", "monkeypatch restores the previous value, or removes the variable if it was not set"]
+    answer: 3
+    explanation: monkeypatch undoes every change it made, which is why one test cannot leak settings into the next.
+  - id: gq.sectest.8
+    stem: Which of these tests is most likely to break during a harmless refactor without catching any bug?
+    options: ["A test that checks the name of a private helper variable inside the function", "A test that the function returns 0.0 for an empty cart", "A test that a negative quantity raises ValueError", "A test of the total exactly at the free-shipping boundary"]
+    answer: 0
+    explanation: Test behaviour callers rely on, not implementation details. Details change when code is tidied; behaviour should not.

@@ -204,7 +204,23 @@ model; see M6).**
   sideways (three rows in total). The home page counted 45 "practice problems" while My Progress counted 42;
   the home page now lists 42 problems to solve and 3 debugging challenges, and My Progress says that
   debugging challenges are not counted.
-- [ ] Still planned on that path: Auth, testing and background jobs; Deploy and observe.
+- [x] All remaining planned stages (2026-12-09), each with three new lessons, a course and an 8-question
+  stage check (pass mark 75%):
+  - Python Backend Engineer: "Auth, testing and background jobs" (password hashing and signed tokens;
+    authorization, 401 vs 403 and owner checks; BackgroundTasks and an idempotent Redis queue) and "Deploy
+    and observe" (a container image; CI with GitHub Actions; logs, health checks and metrics; it also reuses
+    the CS note on load balancers).
+  - AI Engineer with Python: "LLM fundamentals and model APIs", "Prompting and structured output",
+    "Embeddings, vector databases and RAG", "Tools, agents and MCP" and "Evaluation, observability and memory".
+  - Software Engineering Fundamentals: "Linux and the shell", "Git and GitHub", "Testing" and "Debugging and
+    tooling".
+  Code samples, commands and exercise claims were run locally (PostgreSQL 16, Redis, Docker, git, pytest,
+  ruff, mypy, the MCP SDK). What was not run is stated in the lessons: no real model API call was made (there is no
+  API key), so model calls were tested against a mocked transport and replies are described, never shown as
+  real; GitHub web steps are described, not run. Reference section names in notes were written from
+  knowledge, not re-fetched. Only catalogued, link-checked resources are used.
+- Still planned: short pattern lessons for the DSA stages (they already work through problem-based stage checks);
+  then intermediate and advanced content.
 
 ## 3. MVP
 M1 + M2 + M3 + M4 + M5a: static, $0/month. See `PRODUCT_REQUIREMENTS.md` §5.

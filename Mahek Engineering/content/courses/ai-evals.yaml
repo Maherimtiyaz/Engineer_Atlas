@@ -1,0 +1,18 @@
+id: course.ai.evals
+title: Evaluation, observability and memory
+track: ai-engineering
+level: intermediate
+summary: Measure an AI feature with an eval set and regression runs, log and trace every model call with its latency, tokens and cost, and give a chat short-term and long-term memory.
+chapters:
+  - id: chapter.ai.evals.measure
+    title: Measuring quality
+    lessons:
+      - lesson.ai.evals.eval-sets-and-graders
+  - id: chapter.ai.evals.observe
+    title: Observing model calls
+    lessons:
+      - lesson.ai.evals.logging-and-tracing
+  - id: chapter.ai.evals.memory
+    title: Memory
+    lessons:
+      - lesson.ai.evals.conversation-memory

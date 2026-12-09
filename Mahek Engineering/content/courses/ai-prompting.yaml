@@ -1,0 +1,15 @@
+id: course.ai.prompting
+title: Prompting and structured output
+track: ai-engineering
+level: beginner
+summary: Write clear prompts with rules, examples and delimiters, keep them as tested and versioned templates, and turn model replies into validated Pydantic objects.
+chapters:
+  - id: chapter.ai.prompting.prompts
+    title: Writing and testing prompts
+    lessons:
+      - lesson.ai.prompting.clear-instructions-and-examples
+      - lesson.ai.prompting.templates-and-testing
+  - id: chapter.ai.prompting.structured
+    title: Structured output
+    lessons:
+      - lesson.ai.prompting.structured-output-with-pydantic

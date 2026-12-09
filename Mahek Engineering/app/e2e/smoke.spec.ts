@@ -95,7 +95,7 @@ test('study flow: continue, quiz, note, mark done, progress moves on', async ({ 
 
   await page.goto('./#/');
   await expect(page.getByRole('main').getByText('Running tasks concurrently')).toBeVisible();
-  await expect(page.getByText('1 of 10 available lessons complete')).toBeVisible();
+  await expect(page.getByText('1 of 17 available lessons complete')).toBeVisible();
 
   await page.goto('./#/notes');
   await expect(page.getByText('await yields to the event loop')).toBeVisible();
@@ -156,13 +156,13 @@ test('diagnostic marks a stage Known; skipping it completes the shared lessons i
   await page.getByRole('button', { name: 'Skip 2 lessons in stages marked Known' }).click();
   await expect(page.getByText('2 lessons marked as skipped')).toBeVisible();
   // Skipping lessons does not pass the stage check (M7): the stage waits for it.
-  await expect(page.getByText('2 of 2 available lessons complete; 0 of 2 available stages complete.')).toBeVisible();
+  await expect(page.getByText('2 of 17 available lessons complete; 0 of 7 available stages complete.')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Python for AI apps' }).locator('..')).toContainText('Stage check due');
 
   // The same two lessons belong to the Python Backend path: they count there too, once each.
-  // That path also has the three FastAPI lessons, so 2 of its 5 lessons are done.
+  // That path also has its other stages' lessons, so 2 of its 17 lessons are done.
   await page.goto('./#/paths/path.python-backend-engineer');
-  await expect(page.getByText('2 of 10 available lessons complete; 0 of 4 available stages complete.')).toBeVisible();
+  await expect(page.getByText('2 of 17 available lessons complete; 0 of 6 available stages complete.')).toBeVisible();
 
   // The skip can be undone from the lesson page.
   await page.goto('./#/lessons/lesson.python.async.coroutines-and-the-loop');

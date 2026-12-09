@@ -82,14 +82,14 @@ test('a capstone project: milestones, self-assessment, repository link, completi
   const stage = page.getByRole('heading', { name: /Capstone/ }).locator('../..');
   await expect(stage).toContainText('Complete');
   await expect(stage.getByRole('link', { name: /bookmarks API/ })).toBeVisible();
-  await expect(page.getByText('1 of 4 available stages complete.', { exact: false })).toBeVisible();
+  await expect(page.getByText('1 of 6 available stages complete.', { exact: false })).toBeVisible();
 
   // Reopening takes it out of the evidence and the stage.
   await page.goto(CAPSTONE);
   await page.getByRole('button', { name: 'Reopen the project' }).click();
   await expect(page.getByRole('status')).toHaveText('Reopened. It no longer counts as evidence until you complete it again.');
   await page.goto('./#/paths/path.python-backend-engineer');
-  await expect(page.getByText('0 of 4 available stages complete.', { exact: false })).toBeVisible();
+  await expect(page.getByText('0 of 6 available stages complete.', { exact: false })).toBeVisible();
   expect(errors).toEqual([]);
 });
 

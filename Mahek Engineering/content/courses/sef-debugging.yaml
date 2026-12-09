@@ -1,0 +1,15 @@
+id: course.sef.debugging
+title: Debugging and tooling
+track: python
+level: beginner
+summary: Read tracebacks and reproduce bugs with failing tests, inspect running code with breakpoint() and pdb, log with the logging module, and set up a project with uv, ruff and mypy.
+chapters:
+  - id: chapter.sef.debugging.bugs
+    title: Finding and fixing bugs
+    lessons:
+      - lesson.sef.debugging.tracebacks-and-failing-tests
+      - lesson.sef.debugging.pdb-and-logging
+  - id: chapter.sef.debugging.tooling
+    title: Project tooling
+    lessons:
+      - lesson.sef.debugging.venv-ruff-and-mypy

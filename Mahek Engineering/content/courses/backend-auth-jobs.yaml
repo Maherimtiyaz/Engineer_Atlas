@@ -1,0 +1,15 @@
+id: course.backend.auth-jobs
+title: Auth, testing and background jobs
+track: backend
+level: intermediate
+summary: Log users in with hashed passwords and signed tokens, enforce who may do what with tested owner checks, and move slow work into idempotent background jobs.
+chapters:
+  - id: chapter.backend.auth-jobs.auth
+    title: Authentication and authorization
+    lessons:
+      - lesson.backend.auth-jobs.passwords-and-tokens
+      - lesson.backend.auth-jobs.authorization
+  - id: chapter.backend.auth-jobs.jobs
+    title: Background jobs
+    lessons:
+      - lesson.backend.auth-jobs.background-jobs

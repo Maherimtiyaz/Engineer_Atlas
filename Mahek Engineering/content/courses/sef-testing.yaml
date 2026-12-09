@@ -1,0 +1,15 @@
+id: course.sef.testing
+title: Testing with pytest
+track: python
+level: beginner
+summary: Write and run tests with pytest, share setup with fixtures, cover many cases with parametrize, replace slow or unpredictable dependencies with test doubles, and decide what is worth testing.
+chapters:
+  - id: chapter.sef.testing.basics
+    title: Tests and fixtures
+    lessons:
+      - lesson.sef.testing.pytest-basics
+      - lesson.sef.testing.fixtures-and-parametrize
+  - id: chapter.sef.testing.doubles
+    title: Test doubles and test design
+    lessons:
+      - lesson.sef.testing.test-doubles-and-what-to-test

@@ -1,0 +1,50 @@
+id: assessment.gate.sef.git
+kind: stage_gate
+title: Stage check - Git and GitHub
+intro: >
+  Eight questions on this stage: commits and the staging area, branches and merging, conflicts, remotes and
+  pull requests, and undoing changes safely. Pass mark: 6 of 8 (75%). You can retake it at any time; your
+  latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.gitf.1
+    stem: "`git status --short` shows `MM app.py`. What does that mean?"
+    options: ["app.py was merged twice", "app.py has a staged change and also a newer change that is not staged", "app.py has a merge conflict", "app.py is untracked"]
+    answer: 1
+    explanation: "The first column is the staging area, the second is the working folder. A commit now would include only the staged change."
+  - id: gq.gitf.2
+    stem: Before committing, you want to see exactly what the next commit will contain. Which command shows it?
+    options: ["git diff", "git diff --staged", "git log", "git status --ignored"]
+    answer: 1
+    explanation: "`git diff` shows changes not yet staged; `git diff --staged` shows what is staged for the next commit."
+  - id: gq.gitf.3
+    stem: You branched `fix-typo` off main, made one commit, and nobody changed main meanwhile. What does `git merge fix-typo` on main do?
+    options: ["Creates a merge commit with two parents", "A fast-forward: main simply moves to the branch's commit", "Reports a conflict", "Deletes the branch"]
+    answer: 1
+    explanation: With no new commits on main there is nothing to combine, so Git moves the pointer forward.
+  - id: gq.gitf.4
+    stem: A merge stops with a conflict in `settings.py`. What is the right order of steps?
+    options: ["git commit, then edit the file", "Edit the file to the correct content and remove the markers, run the tests, git add settings.py, git commit", "git restore settings.py, then git push", "git branch -D the other branch"]
+    answer: 1
+    explanation: "Adding the file marks the conflict resolved and the commit records the merge. `git merge --abort` is the way out if you want to start again."
+  - id: gq.gitf.5
+    stem: "`git push` is rejected with `! [rejected] main -> main (fetch first)`. What happened, and what do you do?"
+    options: ["Your password is wrong; log in again", "Someone pushed commits you do not have; pull them (merge or rebase), fix any conflict, then push again", "The branch was deleted; create a new repository", "Use git push --force to overwrite their work"]
+    answer: 1
+    explanation: Git refuses a push that would drop commits on the remote. Integrate them first; force-pushing would delete a teammate's work.
+  - id: gq.gitf.6
+    stem: A commit on main that teammates have already pulled introduced a bug. Which undo is safe?
+    options: ["git reset --hard HEAD~1, then git push --force", "git revert <commit id> and push the new commit", "git commit --amend", "Delete the .git folder"]
+    answer: 1
+    explanation: Revert adds a commit that undoes the change, so nobody's history is rewritten. Reset and amend rewrite commits others already have.
+  - id: gq.gitf.7
+    stem: "You committed locally, have not pushed, and want to change the commit's content before committing again. What does `git reset --soft HEAD~1` leave you with?"
+    options: ["Nothing; the change is deleted", "The branch moved back one commit, and the change is still in your files and staged", "A new revert commit", "A detached HEAD with no branch"]
+    answer: 1
+    explanation: "`--soft` only moves the branch pointer. `--hard` would also discard the change from your files."
+  - id: gq.gitf.8
+    stem: In the GitHub flow, how does a change reach main?
+    options: ["Each developer pushes directly to main", "A branch is pushed, a pull request is opened, reviewed and checked by CI, then merged", "The repository owner copies files into main by hand", "git fetch merges it automatically"]
+    answer: 1
+    explanation: The pull request is where review and automated checks happen before main changes.

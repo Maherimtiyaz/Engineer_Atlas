@@ -1,0 +1,15 @@
+id: course.backend.deploy
+title: Deploy and observe a FastAPI app
+track: devops
+level: intermediate
+summary: Package a FastAPI app as a Docker image configured by environment variables, check every change with GitHub Actions, and make the running app observable with JSON logs, request ids, health checks and metrics.
+chapters:
+  - id: chapter.backend.deploy.ship
+    title: Build and check
+    lessons:
+      - lesson.backend.deploy.containerise-fastapi
+      - lesson.backend.deploy.ci-github-actions
+  - id: chapter.backend.deploy.observe
+    title: Observe the running app
+    lessons:
+      - lesson.backend.deploy.logs-health-metrics

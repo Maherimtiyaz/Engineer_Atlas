@@ -1,0 +1,50 @@
+id: assessment.gate.sef.debugging
+kind: stage_gate
+title: Stage check - Debugging and tooling
+intro: >
+  Eight questions on this stage: reading tracebacks, reproducing a bug with a failing test, pdb and
+  breakpoint(), logging, virtual environments with uv, ruff and mypy.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.debugf.1
+    stem: "A traceback has three frames: `main.py` line 6, `stats.py` line 9, `stats.py` line 2, then `KeyError: 'email'`. Where was the error raised?"
+    options: ["main.py line 6", "stats.py line 9", "stats.py line 2, the deepest frame, just above the exception line", "It cannot be told"]
+    answer: 2
+    explanation: The frame closest to the exception line is where it was raised. The frames above it are the callers.
+  - id: gq.debugf.2
+    stem: "`KeyError: 'email'` is raised by `row[\"email\"]`. What does it tell you?"
+    options: ["The dict `row` has no key 'email'", "The email address is invalid", "The variable `email` is not defined", "The file is empty"]
+    answer: 0
+    explanation: A KeyError names the missing key. Check where `row` came from, for example a CSV header spelled differently.
+  - id: gq.debugf.3
+    stem: A user reports a crash on a certain input. What is the best first step after reading the traceback?
+    options: ["Change the code until the crash goes away", "Write the smallest test that reproduces the crash, and watch it fail", "Wrap the whole function in try/except", "Add print statements everywhere and deploy"]
+    answer: 1
+    explanation: A failing test confirms the cause, proves the fix and stays in the suite to stop the bug returning.
+  - id: gq.debugf.4
+    stem: "Execution stops at `breakpoint()`. Which command shows the value of `subtotal`?"
+    options: ["p subtotal", "n subtotal", "c subtotal", "q subtotal"]
+    answer: 0
+    explanation: p prints an expression. n runs the next line, c continues, q quits.
+  - id: gq.debugf.5
+    stem: "A module calls `logger.debug(\"cache miss for %s\", key)`, and the app is configured with `logging.basicConfig(level=logging.WARNING)`. What is printed?"
+    options: ["The debug message", "Nothing from this call, because DEBUG is below WARNING", "An error saying debug is disabled", "The message twice"]
+    answer: 1
+    explanation: Only messages at the configured level or above are emitted. Lower the level to INFO or DEBUG to see more.
+  - id: gq.debugf.6
+    stem: Which pair of files should be committed for a uv project so a teammate gets the same package versions?
+    options: [".venv and requirements.txt", "uv.lock and .venv", "pyproject.toml and uv.lock", "Only the .py files"]
+    answer: 2
+    explanation: pyproject.toml lists what the project needs and uv.lock pins exact versions. `uv sync` rebuilds .venv from them.
+  - id: gq.debugf.7
+    stem: "`def find(id: int) -> User | None` is used as `find(7).name` with no check. Which tool reports this without running the code?"
+    options: ["ruff check", "mypy", "pip", "pytest, with no tests written"]
+    answer: 1
+    explanation: mypy sees that the result may be None, which has no `name`. It needs type hints to do this.
+  - id: gq.debugf.8
+    stem: "`ruff check` reports `F841 Local variable 'total' is assigned to but never used`. What is the most useful reaction?"
+    options: ["Ignore it; it is only style", "Turn ruff off", "Rename the variable to _total everywhere without looking", "Look at the code: either the variable is not needed, or it was meant to be used and there is a bug"]
+    answer: 3
+    explanation: An unused variable is often a sign of a mistake, such as computing a value and then returning a different one.

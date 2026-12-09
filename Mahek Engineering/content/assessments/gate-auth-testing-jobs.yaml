@@ -1,0 +1,50 @@
+id: assessment.gate.auth-testing-jobs
+kind: stage_gate
+title: Stage check - Auth, testing and background jobs
+intro: >
+  Eight questions on this stage: password hashing, signed tokens, 401 versus 403, owner checks, testing access
+  rules, and background jobs with retries and idempotency.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.authjobs.1
+    stem: A database of users leaks. Which way of storing passwords does the most to protect them?
+    options: ["Plain text in a column only admins can read", "Encrypted with a key kept in an environment variable", "A slow, salted hash such as Argon2id", "A single SHA-256 of the password"]
+    answer: 2
+    explanation: A slow, salted hash cannot be reversed and makes every guess expensive. Encryption can be undone by anyone who also gets the key, and a fast hash allows billions of guesses per second.
+  - id: gq.authjobs.2
+    stem: Login returns a JWT signed with HS256. Which statement is true?
+    options: ["Nobody can read the payload without the secret key", "Anyone holding the token can read the payload, but cannot change it without the server's secret key", "The server must look the token up in the database on every request", "The token never expires unless the user logs out"]
+    answer: 1
+    explanation: Signing gives integrity, not secrecy. The payload is only base64url-encoded, and the `exp` claim makes the token expire.
+  - id: gq.authjobs.3
+    stem: Why does the login endpoint verify the password against a dummy hash when the username does not exist?
+    options: ["To create the user automatically", "So the 'no such user' answer takes about as long as the 'wrong password' answer and does not reveal which usernames exist", "Because pwdlib requires a hash on every call", "To warm up the password hasher"]
+    answer: 1
+    explanation: Skipping the slow hash for unknown users would make that failure much faster, letting an attacker find valid usernames by timing. The same 401 message for both cases helps too.
+  - id: gq.authjobs.4
+    stem: Which pair of status codes is right?
+    options: ["No token gives 403; a valid token for a user who is not an admin, on an admin route, gives 401", "No token gives 401; a valid token for a user who is not an admin, on an admin route, gives 403", "Both give 401", "Both give 404"]
+    answer: 1
+    explanation: 401 means the server does not know who you are. 403 means it knows, and you are not allowed.
+  - id: gq.authjobs.5
+    stem: "`DELETE /notes/{id}` checks the token, then deletes the note with that id. What should be added?"
+    options: ["Nothing; a valid token is enough", "An owner check that answers 404 (or 403) unless the note belongs to the current user", "A rate limit only", "A second token in the request body"]
+    answer: 1
+    explanation: Without an owner check any logged-in user can delete any note by changing the id. That is an insecure direct object reference (IDOR).
+  - id: gq.authjobs.6
+    stem: A test sets `app.dependency_overrides[get_current_username]` to return "bob" and expects 404 when Bob reads Ada's note. What does this test guard?
+    options: ["That the password hashing works", "That the owner check is in place; removing it makes the test fail", "That tokens expire", "That FastAPI routes requests correctly"]
+    answer: 1
+    explanation: The override skips the login so the test focuses on one rule. Keep at least one end-to-end test with a real token so the login wiring is also covered.
+  - id: gq.authjobs.7
+    stem: A sign-up endpoint must send a welcome email even if the web process restarts a second after responding. Which design fits?
+    options: ["Send the email inside the request before responding", "FastAPI BackgroundTasks", "Push a job onto a queue such as a Redis list, and let a separate worker process send it with retries", "Send it from the browser"]
+    answer: 2
+    explanation: BackgroundTasks run in the web process and are lost on a restart. A queue keeps the job until a worker has done it.
+  - id: gq.authjobs.8
+    stem: A worker may receive the same "charge order 17" job twice. What makes that safe?
+    options: ["Retrying failures forever", "Recording success under a key such as `done:charge:17` and skipping the job when that key already exists", "Running only one web server", "Using BRPOP instead of RPOP"]
+    answer: 1
+    explanation: Queues deliver at least once, so jobs must be idempotent. A done-key turns a duplicate into a no-op.

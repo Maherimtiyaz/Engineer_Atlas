@@ -1,0 +1,58 @@
+id: assessment.gate.ai.agents
+kind: stage_gate
+title: Stage check - Tools, agents, MCP and LangGraph
+intro: >
+  Eight questions on this stage: tool calling with the Anthropic SDK, a safe agent loop with a step limit,
+  MCP servers and clients, and when a framework such as LangGraph or several agents is worth it.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.agent.1
+    stem: The model replies with one tool_use block (id toolu_7, name get_weather, input {"city":"Pune"}). What must your next request contain?
+    options:
+      - "Only a user message with the weather text"
+      - "The history, the assistant turn with the tool_use block, then a user turn with a tool_result whose tool_use_id is toolu_7"
+      - "A new request with tools removed so the model must answer"
+      - "The tool_result inside the system prompt"
+    answer: 1
+    explanation: The API is stateless and every tool result must follow the tool request it answers, matched by id.
+  - id: gq.agent.2
+    stem: A reply contains two tool_use blocks. How do you return the results?
+    options: ["Answer the first one and drop the second", "Send two separate requests, one per result", "Send one user turn holding two tool_result blocks, each with its own tool_use_id", "Merge both results into one string under the first id"]
+    answer: 2
+    explanation: Each request gets its own result, and all results for one assistant turn go back together.
+  - id: gq.agent.3
+    stem: An agent loop has no step limit, and on a confusing question the model keeps calling search with slightly different queries. What happens?
+    options: ["It runs until something else breaks, spending tokens and time on every step", "The API stops it after three calls", "The model eventually refuses", "Python raises RecursionError"]
+    answer: 0
+    explanation: Nothing outside your code bounds the loop. A max_steps limit turns a runaway into a clear, logged error.
+  - id: gq.agent.4
+    stem: Which tool design is safest for an agent that reads untrusted documents?
+    options:
+      - "A `run_python(code)` tool so it can do anything it needs"
+      - "Look up any function by name with getattr so new tools work automatically"
+      - "A small allowlist of read-only tools, with anything that writes or sends needing human approval"
+      - "All tools available, but a system prompt saying 'be careful'"
+    answer: 2
+    explanation: Text the model reads can contain injected instructions. Limit what tools can do rather than trusting the prompt.
+  - id: gq.agent.5
+    stem: A tool raises an exception because the model passed a wrong argument name. What should the loop do?
+    options: ["Let the exception end the request with a 500", "Retry the same call until it works", "Silently return an empty string", "Return the error text as a tool_result with is_error true, so the model can correct the call"]
+    answer: 3
+    explanation: An error result keeps the conversation valid and gives the model the information it needs to fix the call.
+  - id: gq.agent.6
+    stem: What does an MCP server provide to an MCP client?
+    options: ["A hosted model to call", "Tools, resources and prompts it exposes over a standard protocol", "Training data for fine-tuning", "A replacement for the Messages API"]
+    answer: 1
+    explanation: MCP standardises how tools and data are offered. The model call still happens in your app.
+  - id: gq.agent.7
+    stem: In a Python MCP server, where do a tool's description and input schema come from?
+    options: ["A separate JSON file you upload", "The function's docstring and type hints", "The client invents them", "The model's training data"]
+    answer: 1
+    explanation: Clear docstrings and precise type hints are what clients, and through them models, see.
+  - id: gq.agent.8
+    stem: When is moving from a plain agent loop to LangGraph or a multi-agent design most justified?
+    options: ["For a single question that needs one tool call", "Whenever you add a second tool", "To make tool calls cheaper", "When the flow needs branches, saved state across steps, pauses for human approval or separate specialised roles"]
+    answer: 3
+    explanation: Frameworks and multiple agents add moving parts. Use them when the control flow itself is the hard part.

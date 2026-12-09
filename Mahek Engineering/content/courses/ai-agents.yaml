@@ -1,0 +1,15 @@
+id: course.ai.agents
+title: Tools, agents and MCP
+track: ai-engineering
+level: intermediate
+summary: Let a model call your Python functions with the Anthropic SDK, run a safe agent loop with a step limit, and expose tools to any AI client with a small MCP server.
+chapters:
+  - id: chapter.ai.agents.tools-and-loops
+    title: Tool calling and agent loops
+    lessons:
+      - lesson.ai.agents.tool-calling
+      - lesson.ai.agents.agent-loop
+  - id: chapter.ai.agents.mcp
+    title: The Model Context Protocol
+    lessons:
+      - lesson.ai.agents.mcp-servers

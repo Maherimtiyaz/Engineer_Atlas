@@ -1,0 +1,54 @@
+id: assessment.gate.ai.rag
+kind: stage_gate
+title: Stage check - Embeddings, vector databases and RAG
+intro: >
+  Eight questions on this stage: embeddings and cosine similarity, chunking and pgvector, grounded answers
+  with citations, and measuring retrieval. Pass mark: 6 of 8 (75%). You can retake it at any time; your
+  latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.rag.1
+    stem: You embedded your notes with model A. Later you embed questions with model B, which has the same number of dimensions. What happens?
+    options: ["Retrieval works as before, because the dimensions match", "Scores become meaningless: vectors from different models live in different spaces, so you must re-embed the notes with model B", "PostgreSQL converts the vectors automatically", "Only the scores change; the ranking stays the same"]
+    answer: 1
+    explanation: Each model places meaning in its own coordinates. Equal length does not make vectors comparable.
+  - id: gq.rag.2
+    stem: A one-line question and a two-page note are about the same topic. Why is cosine similarity a better score than the raw dot product here?
+    options: ["Cosine is faster to compute", "Cosine divides by both lengths, so the long note does not win just by having more words", "The dot product cannot be negative", "Cosine works only on short texts"]
+    answer: 1
+    explanation: The dot product grows with vector length. Cosine compares direction only.
+  - id: gq.rag.3
+    stem: Your chunker cuts every file into fixed 200-word pieces and stores only the text. Which problem will the capstone rubric flag first?
+    options: ["The vectors will be too long", "Chunks can mix two topics, and answers cannot cite which file and heading they came from", "PostgreSQL cannot store 200 words", "The embedding model will refuse the chunks"]
+    answer: 1
+    explanation: Split by structure before size, and keep the source and heading with every chunk.
+  - id: gq.rag.4
+    stem: Every night a job re-ingests all notes, and the chunks table grows by the same amount each night although the notes barely change. What is the most likely cause and fix?
+    options: ["The HNSW index is too small; rebuild it", "Chunk ids are random; derive each id from the chunk's source and content and insert with ON CONFLICT DO NOTHING", "The embedding model changed; pin its version", "PostgreSQL autovacuum is off"]
+    answer: 1
+    explanation: A content-derived id makes ingestion idempotent. Also delete chunks a changed file no longer produces.
+  - id: gq.rag.5
+    stem: With pgvector, which query returns the five chunks most similar to the question vector `%(q)s`?
+    options:
+      - "`SELECT id FROM chunks ORDER BY embedding <=> %(q)s::vector DESC LIMIT 5`"
+      - "`SELECT id FROM chunks ORDER BY embedding <=> %(q)s::vector LIMIT 5`"
+      - "`SELECT id FROM chunks WHERE embedding = %(q)s::vector LIMIT 5`"
+      - "`SELECT id FROM chunks ORDER BY 1 - (embedding <=> %(q)s::vector) LIMIT 5`"
+    answer: 1
+    explanation: "`<=>` is cosine distance: smallest first means most similar. Ordering by 1 - distance ascending gives the least similar."
+  - id: gq.rag.6
+    stem: A question's best retrieval score is far below your threshold. What should the RAG service do?
+    options: ["Send the question to the model without sources so it can still help", "Return \"I don't know\" (not in your notes) without calling the model", "Lower the threshold until something passes", "Return the top chunk as the answer"]
+    answer: 1
+    explanation: Weak retrieval means the notes do not cover it. Answering anyway produces an answer that cannot be grounded or cited.
+  - id: gq.rag.7
+    stem: Which check belongs in code after the model replies with citations like `[ecd6e2edf07aa6bd]`?
+    options: ["That every cited id is one of the chunks sent in the prompt", "That the answer is shorter than the prompt", "That the reply has no square brackets", "Nothing; citations are always correct when the system prompt asks for them"]
+    answer: 0
+    explanation: A citation to an id you never sent points at nothing. Reject or flag the answer.
+  - id: gq.rag.8
+    stem: You add a re-ranking step. Hit rate @1 on your evaluation set goes from 0.70 to 0.71, and latency doubles. What is a sound decision?
+    options: ["Keep it; any improvement is worth it", "Probably drop it, or test on more questions first: the gain is within noise for a small set and the cost is real", "Remove the evaluation set; it is slowing you down", "Keep it and lower MIN_SCORE to compensate"]
+    answer: 1
+    explanation: Advanced RAG techniques are kept only when the measured gain justifies their cost in latency and money.

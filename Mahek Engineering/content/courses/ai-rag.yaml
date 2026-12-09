@@ -1,0 +1,15 @@
+id: course.ai.rag
+title: Embeddings, vector databases and RAG
+track: ai-engineering
+level: intermediate
+summary: Turn text into vectors, store and search them in PostgreSQL with pgvector, and answer questions from your own notes with checked citations and an honest "I don't know".
+chapters:
+  - id: chapter.ai.rag.retrieval
+    title: Embeddings and retrieval
+    lessons:
+      - lesson.ai.rag.embeddings-and-similarity
+      - lesson.ai.rag.chunking-and-pgvector
+  - id: chapter.ai.rag.generation
+    title: Grounded answers
+    lessons:
+      - lesson.ai.rag.grounded-answers

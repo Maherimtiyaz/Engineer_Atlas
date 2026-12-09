@@ -13,24 +13,44 @@ stages:
       - {type: lesson, ref: lesson.python.async.running-tasks-concurrently}
   - id: stage.aie.llm-apis
     title: LLM fundamentals and model APIs
+    gate: assessment.gate.ai.llm-apis
     topics: [LLM fundamentals, Tokens and context windows, Model APIs]
-    planned: true
+    items:
+      - {type: lesson, ref: lesson.ai.llm-apis.what-an-llm-call-is}
+      - {type: lesson, ref: lesson.ai.llm-apis.messages-api-in-python}
+      - {type: lesson, ref: lesson.ai.llm-apis.errors-retries-streaming}
   - id: stage.aie.prompting
     title: Prompting and structured output
+    gate: assessment.gate.ai.prompting
     topics: [Prompt engineering, Structured outputs]
-    planned: true
+    items:
+      - {type: lesson, ref: lesson.ai.prompting.clear-instructions-and-examples}
+      - {type: lesson, ref: lesson.ai.prompting.templates-and-testing}
+      - {type: lesson, ref: lesson.ai.prompting.structured-output-with-pydantic}
   - id: stage.aie.rag
     title: Embeddings, vector databases and RAG
+    gate: assessment.gate.ai.rag
     topics: [Embeddings, Vector databases, RAG, Advanced RAG]
-    planned: true
+    items:
+      - {type: lesson, ref: lesson.ai.rag.embeddings-and-similarity}
+      - {type: lesson, ref: lesson.ai.rag.chunking-and-pgvector}
+      - {type: lesson, ref: lesson.ai.rag.grounded-answers}
   - id: stage.aie.agents
     title: Tools, agents, MCP and LangGraph
+    gate: assessment.gate.ai.agents
     topics: [Tool calling, AI agents, MCP, LangGraph, Multi-agent systems]
-    planned: true
+    items:
+      - {type: lesson, ref: lesson.ai.agents.tool-calling}
+      - {type: lesson, ref: lesson.ai.agents.agent-loop}
+      - {type: lesson, ref: lesson.ai.agents.mcp-servers}
   - id: stage.aie.evals
     title: Evaluation, observability and memory
+    gate: assessment.gate.ai.evals
     topics: [AI evaluations, Observability, Memory]
-    planned: true
+    items:
+      - {type: lesson, ref: lesson.ai.evals.eval-sets-and-graders}
+      - {type: lesson, ref: lesson.ai.evals.logging-and-tracing}
+      - {type: lesson, ref: lesson.ai.evals.conversation-memory}
   - id: stage.aie.capstone
     title: Capstone AI application
     topics: [AI applications, RAG projects, Agent projects]

@@ -1,0 +1,15 @@
+id: course.sef.git
+title: Git and GitHub
+track: devops
+level: beginner
+summary: Record work as clean commits, branch and merge (including resolving a conflict), collaborate through GitHub pull requests, and undo mistakes without rewriting shared history.
+chapters:
+  - id: chapter.sef.git.local
+    title: Commits and branches
+    lessons:
+      - lesson.sef.git.commits-and-staging
+      - lesson.sef.git.branches-and-merging
+  - id: chapter.sef.git.team
+    title: Working with a team
+    lessons:
+      - lesson.sef.git.github-flow-and-undoing

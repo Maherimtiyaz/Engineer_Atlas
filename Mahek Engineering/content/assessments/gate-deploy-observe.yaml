@@ -1,0 +1,50 @@
+id: assessment.gate.deploy-observe
+kind: stage_gate
+title: Stage check - Deploy and observe
+intro: >
+  Eight questions on this stage: Docker images and settings from the environment, CI with GitHub Actions,
+  structured logs, request ids, health and readiness checks, and metrics. Pass mark: 6 of 8 (75%). You can
+  retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.deploy.1
+    stem: You change one line in `app/main.py` and rebuild. The Dockerfile copies `requirements.txt`, runs `pip install`, then copies `app`. Which steps run again?
+    options: ["Every step, from FROM onwards", "Only the steps from `COPY app ./app` onwards; the pip install layer is reused from the cache", "Only pip install", "None; Docker never rebuilds a tagged image"]
+    answer: 1
+    explanation: A layer is rebuilt when its inputs change, and so is every layer after it. requirements.txt did not change, so the install layer is cached.
+  - id: gq.deploy.2
+    stem: The same image must run in staging and in production against different databases. What is the right way to do that?
+    options: ["Build a separate image for each, with the URL written into settings.py", "Put both URLs in the Dockerfile and pick one with an if statement", "Edit the code inside the running container", "Build one image and pass DATABASE_URL as an environment variable when each container starts"]
+    answer: 3
+    explanation: Build once, configure per environment. The image you tested in staging is exactly the one that reaches production.
+  - id: gq.deploy.3
+    stem: A container started with `uvicorn app.main:app --host 127.0.0.1` answers inside the container but not from the host, even with `-p 8000:8000`. What fixes it?
+    options: ["Start uvicorn with `--host 0.0.0.0`", "Use a bigger base image", "Add EXPOSE 8000 and nothing else", "Run the container as root"]
+    answer: 0
+    explanation: 127.0.0.1 inside a container accepts only connections from that container. 0.0.0.0 listens on the interface Docker forwards the published port to.
+  - id: gq.deploy.4
+    stem: In a GitHub Actions job, the step `ruff check .` exits with code 1. What happens next?
+    options: ["The job carries on and the run is green", "GitHub fixes the code automatically", "The remaining steps are skipped and the run is marked failed (red)", "Only a warning is shown on the pull request"]
+    answer: 2
+    explanation: A non-zero exit code fails the step, and by default a failed step stops the job. That red mark is what blocks a merge.
+  - id: gq.deploy.5
+    stem: "CI passed yesterday and fails today with a new lint rule, but nobody changed the code. The workflow runs `pip install ruff pytest`. What is the most likely cause and fix?"
+    options: ["A new ruff release was installed; pin tool versions in a requirements file and upgrade them on purpose", "GitHub is down; rerun later", "The tests are flaky; delete them", "The cache is full; clear it"]
+    answer: 0
+    explanation: Unpinned tools change under you. Pinned versions make every run install the same thing.
+  - id: gq.deploy.6
+    stem: A user reports an error and quotes the `X-Request-ID` from the response. How does that help?
+    options: ["It identifies the user's password", "It tells the browser to retry", "It is only used for caching", "Every log line of that request carries the same id, so you can find exactly what happened to it"]
+    answer: 3
+    explanation: The middleware stores the id in a ContextVar that the log formatter reads, so all lines of one request share it.
+  - id: gq.deploy.7
+    stem: The database becomes unreachable for an instance. Which pair of responses is correct?
+    options: ["/health 503 and /ready 503", "/health 200 and /ready 503", "/health 503 and /ready 200", "/health 200 and /ready 200"]
+    answer: 1
+    explanation: The process is alive, so restarting it would not help (liveness 200), but it cannot serve real requests, so it should get no traffic (readiness 503).
+  - id: gq.deploy.8
+    stem: Which metric definition is the safest?
+    options: ["A counter labelled with the full URL, such as /notes/7", "A counter labelled with the user's email", "A counter labelled with method, route template and status code", "A counter labelled with the request id"]
+    answer: 2
+    explanation: Each distinct label value creates a time series. Route templates, methods and status codes are small fixed sets; URLs, emails and request ids grow without limit and belong in logs.

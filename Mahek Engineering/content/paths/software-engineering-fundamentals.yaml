@@ -5,17 +5,33 @@ diagnostic: assessment.diagnostic.software-engineering-fundamentals
 stages:
   - id: stage.sef.linux-shell
     title: Linux and the shell
+    gate: assessment.gate.sef.linux-shell
     topics: [Linux, Shell fundamentals]
-    planned: true
+    items:
+      - {type: lesson, ref: lesson.sef.shell.navigation-files-permissions}
+      - {type: lesson, ref: lesson.sef.shell.pipes-redirection-search}
+      - {type: lesson, ref: lesson.sef.shell.processes-env-scripts}
   - id: stage.sef.git
     title: Git and GitHub
+    gate: assessment.gate.sef.git
     topics: [Git and GitHub]
-    planned: true
+    items:
+      - {type: lesson, ref: lesson.sef.git.commits-and-staging}
+      - {type: lesson, ref: lesson.sef.git.branches-and-merging}
+      - {type: lesson, ref: lesson.sef.git.github-flow-and-undoing}
   - id: stage.sef.testing
     title: Testing
+    gate: assessment.gate.sef.testing
     topics: [Testing]
-    planned: true
+    items:
+      - {type: lesson, ref: lesson.sef.testing.pytest-basics}
+      - {type: lesson, ref: lesson.sef.testing.fixtures-and-parametrize}
+      - {type: lesson, ref: lesson.sef.testing.test-doubles-and-what-to-test}
   - id: stage.sef.debugging
     title: Debugging and tooling
+    gate: assessment.gate.sef.debugging
     topics: [Testing, Python foundations]
-    planned: true
+    items:
+      - {type: lesson, ref: lesson.sef.debugging.tracebacks-and-failing-tests}
+      - {type: lesson, ref: lesson.sef.debugging.pdb-and-logging}
+      - {type: lesson, ref: lesson.sef.debugging.venv-ruff-and-mypy}

@@ -30,12 +30,21 @@ stages:
       - {type: lesson, ref: lesson.backend.data.sqlalchemy-in-fastapi}
   - id: stage.pbe.auth-testing-jobs
     title: Auth, testing and background jobs
+    gate: assessment.gate.auth-testing-jobs
     topics: [Authentication, Authorization, Testing, Background jobs]
-    planned: true
+    items:
+      - {type: lesson, ref: lesson.backend.auth-jobs.passwords-and-tokens}
+      - {type: lesson, ref: lesson.backend.auth-jobs.authorization}
+      - {type: lesson, ref: lesson.backend.auth-jobs.background-jobs}
   - id: stage.pbe.deploy-observe
     title: Deploy and observe
+    gate: assessment.gate.deploy-observe
     topics: [Docker, CI/CD, Logging, Monitoring, Deployment]
-    planned: true
+    items:
+      - {type: lesson, ref: lesson.backend.deploy.containerise-fastapi}
+      - {type: lesson, ref: lesson.backend.deploy.ci-github-actions}
+      - {type: lesson, ref: lesson.cs.networks.load-balancers}
+      - {type: lesson, ref: lesson.backend.deploy.logs-health-metrics}
   - id: stage.pbe.capstone
     title: Capstone API
     topics: [Backend projects]

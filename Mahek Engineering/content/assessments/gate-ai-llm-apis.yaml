@@ -1,0 +1,50 @@
+id: assessment.gate.ai.llm-apis
+kind: stage_gate
+title: Stage check - LLM fundamentals and model APIs
+intro: >
+  Eight questions on this stage: what a model call is made of, tokens, context windows and cost, the
+  Messages API from Python, and errors, retries, timeouts and streaming.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.llmapi.1
+    stem: A user asks a follow-up question in a chat feature. What must the request contain for the model to use the earlier exchange?
+    options: ["Only the new question; the API remembers the rest", "Only the system prompt and the new question", "The earlier user and assistant messages followed by the new question", "A conversation id that the API looks up"]
+    answer: 2
+    explanation: The Messages API is stateless. Your code keeps the history and sends it on every call.
+  - id: gq.llmapi.2
+    stem: A summary endpoint sometimes returns text that stops mid-sentence. Which field tells you why, and what value do you expect?
+    options: ["stop_reason, value max_tokens", "usage.output_tokens, value 0", "stop_reason, value end_turn", "model, value claude-haiku-5-5"]
+    answer: 0
+    explanation: max_tokens means the reply hit its output limit. Raise max_tokens or ask for a shorter answer.
+  - id: gq.llmapi.3
+    stem: A model has a 200,000-token context window. Your prompt and history are 199,500 tokens and you set max_tokens to 1,024. What is the problem?
+    options: ["None; only the input counts", "max_tokens must always be at least 4,096", "The system prompt is not counted, so it fits", "Input plus the requested output does not fit in the window, so you must trim the history or lower max_tokens"]
+    answer: 3
+    explanation: The window holds input and output together. 199,500 + 1,024 is more than 200,000.
+  - id: gq.llmapi.4
+    stem: Input costs $0.10 and output $0.50 per million tokens. A feature makes 20,000 calls a day, each with 1,000 input and 200 output tokens. What does it cost per day?
+    options: ["$0.40", "$4.00", "$40.00", "$0.04"]
+    answer: 1
+    explanation: "Per call: (1,000 x 0.10 + 200 x 0.50) / 1,000,000 = $0.0002. Times 20,000 calls = $4.00."
+  - id: gq.llmapi.5
+    stem: Which way of giving the SDK an API key is right for a backend?
+    options: ["Set the ANTHROPIC_API_KEY environment variable and create the client with anthropic.Anthropic()", "Write it in the source file next to the client", "Put it in the system prompt", "Commit it in a config file so the team can share it"]
+    answer: 0
+    explanation: Keys in source or git leak. The SDK reads the environment variable, which you set from a secret store in production.
+  - id: gq.llmapi.6
+    stem: Which of these failures will the SDK retry on its own with the default settings?
+    options: ["400 invalid_request_error", "401 authentication_error", "429 rate_limit_error", "404 not_found_error"]
+    answer: 2
+    explanation: Rate limits, 408, 409, 5xx, 529, timeouts and connection errors are retried (default max_retries is 2). The others need a code or configuration fix.
+  - id: gq.llmapi.7
+    stem: "A test gives the client an httpx2.MockTransport that returns 529 every time, with max_retries=1. How many requests does the handler see before the SDK raises?"
+    options: ["1", "2", "3", "It retries forever"]
+    answer: 1
+    explanation: One first attempt plus one retry. Then the SDK raises an APIStatusError subclass with status_code 529.
+  - id: gq.llmapi.8
+    stem: Why would a chat endpoint stream its reply with client.messages.stream(...)?
+    options: ["Streaming uses fewer output tokens", "The user sees the first words almost at once, and get_final_message() still returns the full message with stop_reason and usage", "Streamed calls cannot hit rate limits", "Streaming lets you skip max_tokens"]
+    answer: 1
+    explanation: The cost and the content are the same; streaming improves how fast the answer appears and keeps long replies from sitting on a silent connection.
