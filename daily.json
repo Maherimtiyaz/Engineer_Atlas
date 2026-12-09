@@ -1,6 +1,84 @@
 {
  "days": [
   {
+   "date": "2026-12-09",
+   "summary": "Most-upvoted papers on Hugging Face Daily Papers.",
+   "items": [
+    {
+     "kind": "paper",
+     "title": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
+     "url": "https://huggingface.co/papers/2612.09708",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "A fully open 27B model is post-trained through benchmark-driven task construction and environment-task recursive self-improvement, achieving strong benchmark performance and faster training and inference while revealing trade-offs in reasoning length and tool …"
+    },
+    {
+     "kind": "paper",
+     "title": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
+     "url": "https://huggingface.co/papers/2612.09310",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "peft",
+     "note": "ECOS stabilizes on-policy self-distillation by calibrating extrapolated targets to control generation entropy, improving task performance and cross-seed stability."
+    },
+    {
+     "kind": "paper",
+     "title": "Armil: Verifiable Recursive Self-Improvement of AI Infrastructure",
+     "url": "https://huggingface.co/papers/2612.11567",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "pretrain",
+     "note": "A system that independently verifies and automatically promotes a language model's self-optimizations of its own execution stack prevents silent numerical faults and safely compounds speed improvements across generations."
+    },
+    {
+     "kind": "paper",
+     "title": "Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model",
+     "url": "https://huggingface.co/papers/2612.12517",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "speech",
+     "note": "A full-duplex audio-language model that reasons privately while speaking clause-by-clause improves spoken question answering accuracy and reduces retractions with minimal added latency."
+    },
+    {
+     "kind": "paper",
+     "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+     "url": "https://huggingface.co/papers/2612.12838",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "evals",
+     "note": "A benchmark evaluates whether large language model agents can improve working methods so that gains generalize to hidden inputs, revealing that current systems still fall short."
+    },
+    {
+     "kind": "paper",
+     "title": "Code Any Shape: Feedforward 3D Program Generation from a Single Image",
+     "url": "https://huggingface.co/papers/2612.11712",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "safety",
+     "note": "Most 3D shapes are represented as meshes or other dense formats, which are unstructured and difficult to edit. Code offers a compelling alternative: programs express shapes as structured, editable compositions of parametric operations and can be generated auto…"
+    },
+    {
+     "kind": "paper",
+     "title": "MetroMesh: City Mesh Generation from Sparse Aerial Views via Geometry-Anchored Masked Voxel Completion",
+     "url": "https://huggingface.co/papers/2612.13005",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "peft",
+     "note": "Reconstructing city meshes from aerial images typically relies on per-scene optimization, which requires dense observations and is repeated for every new city. 3D generative models learn a prior that completes unobserved regions from a single image, but they g…"
+    },
+    {
+     "kind": "paper",
+     "title": "EdenLive: Real-Time Generative Rendering from Any Visual Reference",
+     "url": "https://huggingface.co/papers/2612.11880",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "We present EdenLive, a real-time generative video renderer for interactive applications in the Project Eden series. EdenLive continuously renders enhanced and stylized video from reference videos of different geometric granularities that range from proxy video…"
+    }
+   ]
+  },
+  {
    "date": "2026-12-08",
    "summary": "Most-upvoted papers on Hugging Face Daily Papers.",
    "items": [
