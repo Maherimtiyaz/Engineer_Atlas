@@ -1,0 +1,18 @@
+id: course.sd.scaling
+title: Caching, queues and scaling
+track: system-design
+level: intermediate
+summary: Take load off the database with caches, move slow work onto queues with idempotent consumers, and scale out with stateless servers, load balancers and consistent hashing.
+chapters:
+  - id: chapter.sd.scaling.caching
+    title: Caching
+    lessons:
+      - lesson.sd.caching-strategies
+  - id: chapter.sd.scaling.queues
+    title: Message queues
+    lessons:
+      - lesson.sd.message-queues-idempotency
+  - id: chapter.sd.scaling.scale-out
+    title: Load balancing and horizontal scaling
+    lessons:
+      - lesson.sd.load-balancing-horizontal-scaling

@@ -1,0 +1,15 @@
+id: course.sd.case-studies
+title: Case studies
+track: system-design
+level: intermediate
+summary: Put the whole design flow to work on three systems - a URL shortener, a news feed and a chat service - with computed estimates, runnable models of the core piece, and named trade-offs.
+chapters:
+  - id: chapter.sd.case-studies.read-heavy
+    title: Read-heavy systems
+    lessons:
+      - lesson.sd.case-url-shortener
+      - lesson.sd.case-news-feed
+  - id: chapter.sd.case-studies.realtime
+    title: Real-time messaging
+    lessons:
+      - lesson.sd.case-chat

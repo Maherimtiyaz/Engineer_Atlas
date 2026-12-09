@@ -1,0 +1,18 @@
+id: course.lld.patterns
+title: Design patterns in Python
+track: lld
+level: intermediate
+summary: The creational, structural and behavioural patterns you will meet most, each written in idiomatic Python, with a clear note on when a plain function or keyword argument is enough.
+chapters:
+  - id: chapter.lld.patterns.creational
+    title: Creating objects
+    lessons:
+      - lesson.lld.creational-factory-builder
+  - id: chapter.lld.patterns.structural
+    title: Wrapping and fitting objects
+    lessons:
+      - lesson.lld.structural-adapter-decorator
+  - id: chapter.lld.patterns.behavioural
+    title: Swapping behaviour, events and states
+    lessons:
+      - lesson.lld.behavioural-strategy-observer-state

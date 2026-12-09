@@ -1,0 +1,15 @@
+id: course.sd.requirements
+title: Requirements and estimation
+track: system-design
+level: intermediate
+summary: Turn a vague product idea into functional and non-functional requirements with numbers, estimate its load, storage and bandwidth in Python, and follow a repeatable design flow.
+chapters:
+  - id: chapter.sd.requirements.requirements
+    title: Requirements
+    lessons:
+      - lesson.sd.requirements
+  - id: chapter.sd.requirements.estimation
+    title: Estimation and the design flow
+    lessons:
+      - lesson.sd.capacity-estimation
+      - lesson.sd.design-interview-flow

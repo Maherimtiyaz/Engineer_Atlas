@@ -1,0 +1,50 @@
+id: assessment.gate.sd.apis-data
+kind: stage_gate
+title: Stage check - APIs and data
+intro: >
+  Eight questions on this stage: REST resources, pagination, idempotency keys and versioning, choosing a data
+  store, indexes, replication and sharding. Pass mark: 6 of 8 (75%). You can retake it at any time; your
+  latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.sdapi.1
+    stem: Which HTTP method is not idempotent by definition, so retries need extra protection?
+    options: ["GET", "PUT", "DELETE", "POST"]
+    answer: 3
+    explanation: Repeating GET, PUT or DELETE has the same effect as doing it once. Repeating POST can create a second resource.
+  - id: gq.sdapi.2
+    stem: A feed is listed newest first with cursor pagination. The last item on the current page has id 900. What should the next query look like?
+    options: ["`... ORDER BY id DESC LIMIT 20 OFFSET 20`", "`... WHERE id < 900 ORDER BY id DESC LIMIT 20`", "`... WHERE id > 900 ORDER BY id DESC LIMIT 20`", "`... ORDER BY random() LIMIT 20`"]
+    answer: 1
+    explanation: The cursor remembers the last item seen, so new or deleted rows elsewhere cannot shift the page. An index on id makes it fast at any depth.
+  - id: gq.sdapi.3
+    stem: Where should a payment API store the idempotency key and its saved response?
+    options: ["In the client's memory only", "In a log file", "In the same database transaction that records the payment", "Nowhere; the key is only checked for format"]
+    answer: 2
+    explanation: If the payment and the key are saved separately, a crash between them can let a retry charge twice or lose the saved response.
+  - id: gq.sdapi.4
+    stem: Which change to the response of `GET /v1/orders/{id}` is usually safe without a new version?
+    options: ["Adding a new optional field", "Renaming `amount` to `total`", "Changing `amount` from a decimal to integer cents", "Removing the `status` field"]
+    answer: 0
+    explanation: Well-behaved clients ignore fields they do not know. Renaming, changing or removing a field breaks clients that use it.
+  - id: gq.sdapi.5
+    stem: You need to look up login sessions by token tens of thousands of times a second, and each session expires after 30 minutes. Which store fits best?
+    options: ["A key-value store with expiry", "A relational table scanned on every request", "A document store with every session embedded in one user document", "A CSV file"]
+    answer: 0
+    explanation: The only access pattern is "get by key", with a time to live. That is exactly what key-value stores are built for.
+  - id: gq.sdapi.6
+    stem: "The query is `SELECT id FROM orders WHERE user_id = ? ORDER BY created DESC LIMIT 5`. Which index serves it best?"
+    options: ["An index on (created)", "An index on (user_id, created)", "An index on (created, user_id)", "No index; the primary key is enough"]
+    answer: 1
+    explanation: The leading column matches the filter and the next column gives the order, so the database reads five index entries and stops.
+  - id: gq.sdapi.7
+    stem: Reads go to asynchronous followers. A user changes their display name and the next page still shows the old one. Which fix keeps follower reads for everyone else?
+    options: ["Turn off replication", "Send that user's reads to the leader for a short time after they write", "Add an index on display_name", "Shard by display name"]
+    answer: 1
+    explanation: Read-your-writes routing gives the writer fresh data while other reads still use followers.
+  - id: gq.sdapi.8
+    stem: Per-user data (notes, settings) is queried almost always by user. Which shard key is the best start?
+    options: ["The row's creation time", "The user's country", "A stable hash of the user id", "A random number chosen per row"]
+    answer: 2
+    explanation: Hashing the user id spreads load evenly and keeps each user's queries on one shard. Time creates a hot spot, country is uneven, and random keys scatter one user's rows across all shards.

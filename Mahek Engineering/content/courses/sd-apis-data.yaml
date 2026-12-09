@@ -1,0 +1,15 @@
+id: course.sd.apis-data
+title: APIs and data
+track: system-design
+level: intermediate
+summary: Design APIs that survive retries and changing data, choose a data store from the access patterns, and learn when and how to replicate and shard.
+chapters:
+  - id: chapter.sd.apis-data.api
+    title: API design
+    lessons:
+      - lesson.sd.api-design
+  - id: chapter.sd.apis-data.data
+    title: Data stores, replication and sharding
+    lessons:
+      - lesson.sd.choosing-a-datastore
+      - lesson.sd.replication-and-sharding

@@ -1,0 +1,46 @@
+id: path.low-level-design
+title: Low-Level Design
+summary: Model real problems as clean Python classes, apply SOLID and the common design patterns, and work through design exercises end to end.
+diagnostic: assessment.diagnostic.low-level-design
+stages:
+  - id: stage.lld.objects
+    title: Objects and modelling
+    gate: assessment.gate.lld.objects
+    topics: [OOP, Composition, Inheritance]
+    items:
+      - {type: lesson, ref: lesson.lld.classes-and-invariants}
+      - {type: lesson, ref: lesson.lld.dataclasses-and-value-objects}
+      - {type: lesson, ref: lesson.lld.composition-inheritance-protocols}
+  - id: stage.lld.solid
+    title: SOLID principles
+    gate: assessment.gate.lld.solid
+    topics: [SOLID]
+    items:
+      - {type: lesson, ref: lesson.lld.single-responsibility-open-closed}
+      - {type: lesson, ref: lesson.lld.liskov-interface-segregation}
+      - {type: lesson, ref: lesson.lld.dependency-inversion}
+  - id: stage.lld.patterns
+    title: Design patterns
+    gate: assessment.gate.lld.patterns
+    topics: [Design patterns]
+    items:
+      - {type: lesson, ref: lesson.lld.creational-factory-builder}
+      - {type: lesson, ref: lesson.lld.structural-adapter-decorator}
+      - {type: lesson, ref: lesson.lld.behavioural-strategy-observer-state}
+  - id: stage.lld.diagrams
+    title: Class diagrams and modelling
+    gate: assessment.gate.lld.diagrams
+    topics: [UML, Class diagrams, Practical object modelling]
+    items:
+      - {type: lesson, ref: lesson.lld.reading-class-diagrams}
+      - {type: lesson, ref: lesson.lld.class-relationships}
+      - {type: lesson, ref: lesson.lld.requirements-to-classes}
+  - id: stage.lld.exercises
+    title: Design exercises
+    gate: assessment.gate.lld.exercises
+    topics: [Design exercises]
+    capstone: true
+    items:
+      - {type: lesson, ref: lesson.lld.exercise-parking-lot}
+      - {type: lesson, ref: lesson.lld.exercise-ticket-booking}
+      - {type: lesson, ref: lesson.lld.exercise-vending-machine}

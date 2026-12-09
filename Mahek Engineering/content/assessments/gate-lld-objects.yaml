@@ -1,0 +1,50 @@
+id: assessment.gate.lld.objects
+kind: stage_gate
+title: Stage check - Objects and modelling
+intro: >
+  Eight questions on this stage: class invariants and encapsulation, dataclasses, value objects and entities,
+  composition over inheritance, abstract base classes and Protocols.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.lldobj.1
+    stem: A `Booking` class must always have `start < end`. Where should that rule be checked?
+    options: ["Only in the web form that creates bookings", "In `__init__` and in every method that changes `start` or `end`, before any state changes", "In a nightly script that finds bad bookings", "Nowhere; the database will catch it"]
+    answer: 1
+    explanation: If the class checks its invariant on construction and on every change, no code path can create or leave a bad booking.
+  - id: gq.lldobj.2
+    stem: "`Cart.items` is a property that returns `self._items`, the internal list. What can go wrong?"
+    options: ["Nothing; properties are read-only", "Callers can append or remove items directly, skipping the checks in `add_item`", "The list is copied on every access, which is slow", "Python raises an error when a property returns a list"]
+    answer: 1
+    explanation: A property with no setter stops reassignment, not mutation of the object it returns. Return a copy or a tuple.
+  - id: gq.lldobj.3
+    stem: Which is the best fit for a frozen dataclass value object?
+    options: ["A user account whose email can change", "An `EmailAddress` that is checked once and compared by its text", "A database connection", "A shopping cart"]
+    answer: 1
+    explanation: Value objects are defined by their values and never change. Accounts and carts are entities whose contents change over time.
+  - id: gq.lldobj.4
+    stem: "With `@dataclass(frozen=True) class Point: x: int; y: int`, what does `{Point(1, 2), Point(1, 2)}` contain?"
+    options: ["Two points", "One point, because equal frozen dataclasses have equal hashes", "It raises TypeError: unhashable type", "An empty set"]
+    answer: 1
+    explanation: frozen=True with the default eq=True generates `__hash__` from the fields, so equal points collapse into one set entry.
+  - id: gq.lldobj.5
+    stem: "Two `Customer` objects loaded separately have the same name and address. Your model uses `@dataclass(eq=False)` for `Customer`. What does `a == b` return, and why is that the choice?"
+    options: ["True, because the fields match", "False, because a customer is an entity identified by who it is (its id), not by its current field values", "It raises an error", "True only if the objects are frozen"]
+    answer: 1
+    explanation: eq=False keeps identity comparison. Two different customers can share a name; compare entities by id when you need to.
+  - id: gq.lldobj.6
+    stem: A `Logger` base class has `FileLogger`, `ConsoleLogger`, `JsonFileLogger`, `JsonConsoleLogger`, `BufferedJsonFileLogger` and more subclasses. What is the better design?
+    options: ["Add an abstract base class above Logger", "Compose a Logger from a formatter object and a destination object, and add buffering as a wrapper", "Merge everything into one class with flags", "Use multiple inheritance for every combination"]
+    answer: 1
+    explanation: Formats, destinations and buffering vary independently, so they should be separate parts combined at runtime, not a subclass per combination.
+  - id: gq.lldobj.7
+    stem: A subclass of an `abc.ABC` base forgets to implement one `@abstractmethod`. When do you find out?
+    options: ["Never", "When the missing method is first called", "When you try to create an instance: Python raises TypeError", "Only when running mypy"]
+    answer: 2
+    explanation: The ABC refuses to instantiate an incomplete class, so the mistake shows up at construction, not deep inside a later call.
+  - id: gq.lldobj.8
+    stem: You want a function to accept any object with a `.read() -> bytes` method, including classes from a library you cannot change. What fits best?
+    options: ["An abstract base class the library classes must inherit from", "A `typing.Protocol` with a `read` method, which matches structurally with no inheritance", "Checking `type(obj).__name__`", "Accepting only `io.BytesIO`"]
+    answer: 1
+    explanation: Protocols describe the shape an object must have, so existing and third-party classes fit without being changed.

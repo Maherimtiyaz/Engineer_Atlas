@@ -1,0 +1,18 @@
+id: course.sd.reliability
+title: Reliability and observability
+track: system-design
+level: intermediate
+summary: Survive failing dependencies with timeouts, retries and circuit breakers, reason about replicas and the CAP trade-off, and protect and measure a service with rate limits, SLOs and burn-rate alerts.
+chapters:
+  - id: chapter.sd.reliability.failures
+    title: Handling failure
+    lessons:
+      - lesson.sd.timeouts-retries-circuit-breakers
+  - id: chapter.sd.reliability.replication
+    title: Replication and consistency
+    lessons:
+      - lesson.sd.replication-consistency-cap
+  - id: chapter.sd.reliability.operate
+    title: Rate limits, SLOs and alerting
+    lessons:
+      - lesson.sd.rate-limiting-slos-alerting

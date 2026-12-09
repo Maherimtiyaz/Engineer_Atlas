@@ -1,0 +1,50 @@
+id: assessment.gate.sd.requirements
+kind: stage_gate
+title: Stage check - Requirements and estimation
+intro: >
+  Eight questions on this stage: functional and non-functional requirements, availability and latency
+  targets, back-of-envelope estimates of QPS, storage and bandwidth, and the order of a design discussion.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.sdreq.1
+    stem: For a ride-booking app, which item is a non-functional requirement?
+    options: ["Riders can request a ride", "Drivers can accept or decline a ride", "Riders can rate a driver", "A ride request gets a response within 2 seconds for 99% of requests"]
+    answer: 3
+    explanation: It describes how well the system behaves and has a number you can measure. The others are actions the system supports.
+  - id: gq.sdreq.2
+    stem: A service promises 99.99% availability per 30-day month. About how much downtime does that allow?
+    options: ["About 43 minutes", "About 4.3 minutes", "About 7 hours", "None at all"]
+    answer: 1
+    explanation: 30 x 24 x 60 = 43,200 minutes, and 0.01% of that is 4.32 minutes.
+  - id: gq.sdreq.3
+    stem: A request must pass through two services in a row, each 99% available and failing independently. What is the availability of the request?
+    options: ["About 98%", "99%", "About 99.99%", "198%"]
+    answer: 0
+    explanation: In series you multiply - 0.99 x 0.99 = 0.9801. Every required part lowers availability.
+  - id: gq.sdreq.4
+    stem: Which latency target best protects the experience of most users, including the unlucky ones?
+    options: ["Mean under 100 ms", "Fastest request under 10 ms", "p99 under 300 ms", "Median of the slowest server under 1 s"]
+    answer: 2
+    explanation: The mean and the median hide the slow tail. A p99 target says 99 requests in 100 must be at or under the limit.
+  - id: gq.sdreq.5
+    stem: A service gets 100 million requests per day. What is the average QPS, roughly?
+    options: ["About 120", "About 1,200", "About 12,000", "About 100,000"]
+    answer: 1
+    explanation: 100,000,000 / 86,400 is about 1,157. With a peak factor of 3 you would plan for about 3,500.
+  - id: gq.sdreq.6
+    stem: 1 million new rows a day, 1 KB each, kept with 3 copies. About how much storage does one year need?
+    options: ["About 1 GB", "About 365 GB", "About 1.1 TB", "About 1 PB"]
+    answer: 2
+    explanation: 1 GB per day x 365 days x 3 copies = 1,095 GB, about 1.1 TB.
+  - id: gq.sdreq.7
+    stem: 2,000 reads per second each return a 200 KB image. What outgoing bandwidth is needed on average?
+    options: ["About 400 KB/s", "About 40 MB/s", "About 400 MB/s, or 3.2 Gbit/s", "About 4 TB/s"]
+    answer: 2
+    explanation: 2,000 x 200 KB = 400,000 KB = 400 MB per second; times 8 bits is 3.2 Gbit/s. Numbers like this push images to a CDN.
+  - id: gq.sdreq.8
+    stem: In a 45-minute design discussion, what is the best order for the first steps?
+    options: ["Draw the architecture, then ask what it should do", "Agree requirements, estimate scale, define the API, then the data model and the architecture", "Choose the database, then the programming language, then the requirements", "Start with the deep dives, then summarise"]
+    answer: 1
+    explanation: Each step uses the answers of the earlier ones. Drawing first usually designs the wrong system.

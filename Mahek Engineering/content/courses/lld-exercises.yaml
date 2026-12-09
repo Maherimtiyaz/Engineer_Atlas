@@ -1,0 +1,15 @@
+id: course.lld.exercises
+title: Design exercises
+track: lld
+level: intermediate
+summary: Three full low-level design exercises, each taken from requirements to entities, a class diagram, a tested Python core and the extensions an interviewer asks for next.
+chapters:
+  - id: chapter.lld.exercises.resources
+    title: Allocating and booking resources
+    lessons:
+      - lesson.lld.exercise-parking-lot
+      - lesson.lld.exercise-ticket-booking
+  - id: chapter.lld.exercises.state-machines
+    title: State machines
+    lessons:
+      - lesson.lld.exercise-vending-machine

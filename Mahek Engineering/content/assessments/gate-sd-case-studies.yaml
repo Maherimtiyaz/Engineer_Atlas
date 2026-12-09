@@ -1,0 +1,50 @@
+id: assessment.gate.sd.case-studies
+kind: stage_gate
+title: Stage check - Case studies
+intro: >
+  Eight questions on this stage: a URL shortener, a news feed and a chat service, from estimates to
+  bottlenecks and trade-offs. Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt
+  counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.sdcase.1
+    stem: A shortener creates 2 million links a day and each link is opened 100 times on average. Roughly what is the average redirect rate?
+    options: ["About 23 per second", "About 230 per second", "About 2,300 per second", "About 23,000 per second"]
+    answer: 2
+    explanation: 200 million redirects divided by 86,400 seconds is about 2,315 per second. Size for a peak a few times higher.
+  - id: gq.sdcase.2
+    stem: Several app servers create short links. Which way of getting unique ids avoids both collisions and a shared call on every write?
+    options: ["Each server picks a random 7-character code and hopes", "Each server leases a block of ids from a shared allocator and uses them locally", "Every server asks one counter for each new id", "Hash the long URL and keep the first 3 characters"]
+    answer: 1
+    explanation: Blocks are unique by construction and the allocator is touched once per block. Random codes and short hashes can collide; a per-write counter is a bottleneck.
+  - id: gq.sdcase.3
+    stem: One short link goes viral and gets most of the traffic. Which part of the design protects the key-value store?
+    options: ["The range allocator", "A cache of hot codes in front of the store", "Longer codes", "A 404 page"]
+    answer: 1
+    explanation: Reads are skewed, so a small cache of the hottest codes takes most redirects off the store.
+  - id: gq.sdcase.4
+    stem: An account with 10 million followers posts. In a pure fan-out-on-write design, what happens?
+    options: ["One row is written", "10 million timeline entries must be written, which can delay every follower's feed", "Followers must refresh twice", "The post is rejected"]
+    answer: 1
+    explanation: Push costs one write per follower. That is why hybrid designs pull posts from very large accounts at read time instead.
+  - id: gq.sdcase.5
+    stem: In a pure fan-out-on-read (pull) feed, what grows with the number of accounts a user follows?
+    options: ["The cost of each post", "The work done on every feed load", "The size of each post", "Nothing"]
+    answer: 1
+    explanation: Each feed load reads the recent posts of every followee and merges them. Pull makes writes cheap and reads expensive.
+  - id: gq.sdcase.6
+    stem: Two group members send messages at almost the same moment. How does the design give everyone the same order?
+    options: ["Each phone sorts by its own clock", "The conversation's single owner assigns increasing sequence numbers, and devices show messages by seq", "Messages are shown in arrival order on each phone", "The server sorts by text"]
+    answer: 1
+    explanation: Device clocks disagree and networks reorder. One writer per conversation with a counter gives one order everyone can check.
+  - id: gq.sdcase.7
+    stem: A chat client receives seq 12 twice. What should it do with the second copy?
+    options: ["Show it again", "Ignore it, because seq 12 was already shown", "Ask the sender to delete it", "Close the connection"]
+    answer: 1
+    explanation: Delivery is at least once, so duplicates are expected. Checking the seq against the last shown one makes them harmless.
+  - id: gq.sdcase.8
+    stem: What is the best way to present trade-offs at the end of a case study?
+    options: ["Say the design has none", "Name a weak point, why it matters for the requirements, the options, and which one you chose and what it costs", "List every database you know", "Redraw the diagram with more boxes"]
+    answer: 1
+    explanation: Every design gives something up. Showing what, and why it is acceptable for these requirements, is the point of the exercise.

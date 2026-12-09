@@ -1,0 +1,117 @@
+id: assessment.diagnostic.low-level-design
+kind: diagnostic
+path: path.low-level-design
+title: Low-Level Design - diagnostic
+intro: About 25 minutes. Classes, SOLID, patterns, class diagrams and design exercises in Python; skip what you clearly know.
+questions:
+  - id: dq.lld.1
+    stage: stage.lld.objects
+    stem: A class must never hold a negative `balance`. What is the most reliable way to keep that rule?
+    options: ["Document it in the README", "Check it in `__init__` and in every method that changes the balance, and keep the attribute private with a read-only property", "Check it in the web layer only", "Use a global variable for the balance"]
+    answer: 1
+    explanation: If the class is the only code that can change its data and it checks the rule on every change, no caller can break it.
+  - id: dq.lld.2
+    stage: stage.lld.objects
+    stem: What does `@dataclass(frozen=True)` give you?
+    options: ["A class whose instances cannot be created", "Instances whose fields cannot be reassigned after creation, and which are hashable when all fields are", "A faster class with no methods", "A singleton"]
+    answer: 1
+    explanation: Frozen dataclasses suit value objects such as Money or a Vehicle plate, and can be used in sets and as dict keys.
+  - id: dq.lld.3
+    stage: stage.lld.objects
+    stem: "`class Car(Engine)` is used so that Car can call `start()`. What is the usual better design?"
+    options: ["Keep the inheritance; it saves code", "Composition: Car has an Engine attribute and calls `self.engine.start()`, since a car is not an engine", "Make Engine a subclass of Car", "Copy Engine's methods into Car"]
+    answer: 1
+    explanation: Inherit for a real "is-a" relationship; use composition for "has-a". Composition also lets you swap the engine.
+  - id: dq.lld.4
+    stage: stage.lld.solid
+    stem: A `Report` class loads data from the database, computes totals and writes a PDF. Which principle does it break most clearly?
+    options: ["Single responsibility: it has three reasons to change", "Liskov substitution", "Interface segregation", "None"]
+    answer: 0
+    explanation: A change to storage, to the maths or to the output format would all edit the same class. Split it along those lines.
+  - id: dq.lld.5
+    stage: stage.lld.solid
+    stem: "`Square` subclasses `Rectangle`, and setting its width also changes its height. Code that sets width 2 and height 3 on a Rectangle expects area 6 but gets 9 from a Square. Which principle is broken?"
+    options: ["Open/closed", "Liskov substitution: a subclass must work wherever its base class is expected", "Dependency inversion", "Single responsibility"]
+    answer: 1
+    explanation: The subclass changed a promise the base class made, so callers written for Rectangle break.
+  - id: dq.lld.6
+    stage: stage.lld.solid
+    stem: "`OrderService.__init__` creates `SmtpMailer()` itself. What does dependency inversion suggest?"
+    options: ["Make SmtpMailer a global", "Pass a mailer in (typed as a small Protocol), so production gives SmtpMailer and tests give a fake", "Subclass SmtpMailer in the test", "Send no email"]
+    answer: 1
+    explanation: High-level code depends on an abstraction it owns; the concrete mailer is chosen at the edge of the program.
+  - id: dq.lld.7
+    stage: stage.lld.patterns
+    stem: Shipping cost is computed differently for standard, express and international orders, and new methods arrive often. Which pattern fits?
+    options: ["Singleton", "Strategy: one interchangeable function or class per method", "Adapter", "Builder"]
+    answer: 1
+    explanation: Strategy swaps an algorithm. In Python a plain function is often enough.
+  - id: dq.lld.8
+    stage: stage.lld.patterns
+    stem: Your code expects `send(to, body)`, but a new SMS library offers `dispatch(number=..., text=...)`. Which pattern connects them without changing either?
+    options: ["Observer", "Adapter: a small class with `send` that calls `dispatch`", "Factory", "Decorator"]
+    answer: 1
+    explanation: An adapter translates one interface into the one your code already uses.
+  - id: dq.lld.9
+    stage: stage.lld.patterns
+    stem: You want to add timing and retry to several functions without editing their bodies. What fits best in Python?
+    options: ["Copy the timing code into each function", "A decorator that wraps the function", "A singleton", "Inheritance from a Timed base class"]
+    answer: 1
+    explanation: Python decorators are a direct form of the decorator pattern for functions.
+  - id: dq.lld.10
+    stage: stage.lld.diagrams
+    stem: In a UML class diagram, a filled diamond on the `Order` end of a line to `OrderLine` means what?
+    options: ["OrderLine inherits from Order", "Composition: an Order owns its lines, and lines do not exist without their order", "Order depends on OrderLine for one call", "They are unrelated"]
+    answer: 1
+    explanation: Filled diamond is composition (owns, same lifetime); hollow diamond is the looser aggregation; a hollow triangle is inheritance.
+  - id: dq.lld.11
+    stage: stage.lld.diagrams
+    stem: On a class diagram, the line between `Library` and `Book` is labelled `1` at one end and `*` at the other. What does it say?
+    options: ["A library has exactly one book", "One library has zero or more books", "Books inherit from Library", "Every book is in every library"]
+    answer: 1
+    explanation: Multiplicities say how many objects take part at each end of an association.
+  - id: dq.lld.12
+    stage: stage.lld.exercises
+    stem: In a ticket booking design, two users try to hold the last seat at the same time. What prevents both from getting it?
+    options: ["Checking twice", "Making 'check it is free' and 'record the hold' one atomic step: a lock in one process, or a unique constraint or row lock in a shared database", "A longer hold timeout", "Sorting the users by name"]
+    answer: 1
+    explanation: Check-then-act without atomicity is a race; whatever enforces the rule must be shared by every request that can reach it.
+  - id: dq.lld.13
+    stage: stage.lld.exercises
+    stem: A vending machine refuses a coin when it is sold out but accepts it when idle. How should this behaviour be modelled?
+    options: ["With a boolean `sold_out` checked in a few places", "As explicit states (Idle, HasMoney, SoldOut) where each state allows only its own actions", "With a try/except around every method", "With one long method full of if/elif"]
+    answer: 1
+    explanation: When allowed actions depend on status, an explicit state machine (classes or a transition table) keeps illegal moves impossible.
+coding:
+  - id: dc.lld.1
+    stage: stage.lld.objects
+    title: A Money value object
+    prompt: >
+      Write a frozen dataclass `Money(amount_paise: int, currency: str)` that rejects negative amounts and
+      unknown currencies, supports `+` only between the same currency (raising `ValueError` otherwise), and
+      can be used as a dict key. Add pytest tests.
+    solved_when: Your tests show that a negative amount and mixed-currency addition both raise, that `Money(100, "INR") == Money(100, "INR")`, and that assigning to a field raises `FrozenInstanceError`.
+  - id: dc.lld.2
+    stage: stage.lld.solid
+    title: Invert a dependency
+    prompt: >
+      Write `Notifier` that sends a welcome message when a user signs up. It must take its sender as a
+      constructor argument typed as a `Protocol` with one method, `send(to: str, text: str) -> None`. Write an
+      `EmailSender` that prints, and a test that uses a fake sender which records calls.
+    solved_when: The test passes without printing or touching the network, and `Notifier` never names `EmailSender`.
+  - id: dc.lld.3
+    stage: stage.lld.patterns
+    title: Discounts as strategies
+    prompt: >
+      Write `checkout(cart, pricing)` where `pricing` is any callable that takes a list of `(price, qty)` pairs
+      and returns a total. Provide `no_discount`, `percent_off(p)` and a buy-2-get-1-free rule, without any
+      if/elif on the rule's name inside `checkout`.
+    solved_when: Parametrized tests cover all three rules on the same cart, and adding a fourth rule needs no edit to `checkout`.
+  - id: dc.lld.4
+    stage: stage.lld.exercises
+    title: A library lending core
+    prompt: >
+      Model a small library: books with several copies, members who may borrow at most 3 copies, loans that are
+      due in 14 days, and a fine per late day on return. Take the date as an argument (or inject a clock). Write
+      the requirements as a short list first, then the classes, then tests.
+    solved_when: Tests cover borrowing the last copy, a fourth loan being refused, returning on time (no fine), returning 3 days late (3 days of fine), and returning a copy that is not on loan being refused, and a failed call changes nothing.

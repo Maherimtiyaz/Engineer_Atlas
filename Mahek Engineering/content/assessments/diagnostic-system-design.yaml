@@ -1,0 +1,131 @@
+id: assessment.diagnostic.system-design
+kind: diagnostic
+path: path.system-design
+title: System Design - diagnostic
+intro: About 25 minutes. Requirements, estimates, APIs and data, scaling, reliability and full designs; skip what you clearly know.
+questions:
+  - id: dq.sd.1
+    stage: stage.sd.requirements
+    stem: Which of these is a non-functional requirement?
+    options: ["Users can upload a profile photo", "Redirects return within 100 ms for 99% of requests", "Users can delete their account", "Admins can ban a user"]
+    answer: 1
+    explanation: Functional requirements say what the system does; non-functional ones say how well, such as latency, availability and durability.
+  - id: dq.sd.2
+    stage: stage.sd.requirements
+    stem: 5 million users each make 20 requests a day. Roughly what is the average request rate?
+    options: ["About 115 per second", "About 1,160 per second", "About 11,600 per second", "About 116,000 per second"]
+    answer: 1
+    explanation: 100 million requests divided by 86,400 seconds is about 1,157 per second. Multiply by a peak factor for the busiest hour.
+  - id: dq.sd.3
+    stage: stage.sd.requirements
+    stem: A service promises 99.9% availability. About how much downtime does that allow in a 30-day month?
+    options: ["About 43 seconds", "About 43 minutes", "About 7 hours", "About 3 days"]
+    answer: 1
+    explanation: 0.1% of 30 x 24 x 60 = 43,200 minutes is 43.2 minutes.
+  - id: dq.sd.4
+    stage: stage.sd.apis-data
+    stem: A client retries `POST /payments` after a timeout. What lets the server avoid charging twice?
+    options: ["Using GET instead of POST", "An idempotency key sent by the client, so the server returns the first result for a repeated key", "A longer timeout", "HTTP/2"]
+    answer: 1
+    explanation: POST is not idempotent by itself. A client-chosen key makes a retried request safe to repeat.
+  - id: dq.sd.5
+    stage: stage.sd.apis-data
+    stem: Why is cursor pagination (`?after=<last id>`) usually better than `?page=500` with OFFSET on a large, changing list?
+    options: ["Cursors are shorter strings", "OFFSET reads and skips every earlier row, and inserts shift pages so items repeat or go missing; a cursor continues from a fixed point", "OFFSET is not valid SQL", "Cursors need no index"]
+    answer: 1
+    explanation: A cursor uses an index to start right after the last item the client saw.
+  - id: dq.sd.6
+    stage: stage.sd.apis-data
+    stem: Orders, payments and stock must change together or not at all, and reports join them in many ways. Which store fits best as the main database?
+    options: ["A relational database with transactions", "A cache with no persistence", "A plain file on one server", "A message queue"]
+    answer: 0
+    explanation: Transactions keep the related changes consistent, and SQL handles joins and ad hoc queries.
+  - id: dq.sd.7
+    stage: stage.sd.scaling
+    stem: With cache-aside, what does the application do on a cache miss?
+    options: ["Return an error", "Read from the database, put the value in the cache with a TTL, and return it", "Wait for the cache to fill itself", "Write the value to the database"]
+    answer: 1
+    explanation: The application owns both the read and the fill. A TTL limits how long a stale value can live.
+  - id: dq.sd.8
+    stage: stage.sd.scaling
+    stem: A queue delivers each message at least once. What must the consumer be?
+    options: ["Fast", "Idempotent: processing the same message twice has the same effect as once", "Single-threaded", "Written in the same language as the producer"]
+    answer: 1
+    explanation: Redelivery after a crash or a lost ack is normal, so duplicates must be harmless, for example by recording processed message ids.
+  - id: dq.sd.9
+    stage: stage.sd.scaling
+    stem: Why does consistent hashing beat `hash(key) % N` when a node is added?
+    options: ["It is faster to compute", "Only about 1/N of the keys move, instead of almost all of them", "It needs no hash function", "It keeps keys in sorted order"]
+    answer: 1
+    explanation: With modulo, changing N changes almost every key's node. On a ring, a new node takes over only the keys between it and its neighbour.
+  - id: dq.sd.10
+    stage: stage.sd.reliability
+    stem: Why add random jitter to retry backoff?
+    options: ["To make retries faster", "So many clients that failed together do not all retry at the same moment and overload the service again", "To hide errors from users", "Because timeouts are random"]
+    answer: 1
+    explanation: Without jitter, clients retry in synchronised waves. Spreading the retries gives the service a chance to recover.
+  - id: dq.sd.11
+    stage: stage.sd.reliability
+    stem: What does an open circuit breaker do?
+    options: ["Retries the call forever", "Fails calls to the broken dependency immediately for a while, instead of waiting on timeouts, then lets a test call through", "Restarts the dependency", "Logs every request"]
+    answer: 1
+    explanation: Failing fast protects your own threads and the struggling dependency; a half-open test call checks whether it has recovered.
+  - id: dq.sd.12
+    stage: stage.sd.reliability
+    stem: During a network partition between replicas, what does the CAP trade-off say a replicated store must choose between?
+    options: ["Speed and cost", "Answering every request (availability) or refusing some so that no client reads stale data (consistency)", "SQL and NoSQL", "Caching and queueing"]
+    answer: 1
+    explanation: When replicas cannot talk to each other, a replica either answers with what it has, possibly stale, or refuses until it can be sure.
+  - id: dq.sd.13
+    stage: stage.sd.case-studies
+    stem: A URL shortener needs codes for 100 million new links a month for 10 years. Are 7 base62 characters enough?
+    options: ["No, 62 x 7 is only 434", "Yes, 62^7 is about 3.5 trillion, far more than the 12 billion links needed", "Only with lowercase letters", "No, base62 cannot encode numbers"]
+    answer: 1
+    explanation: 100 million x 12 x 10 is 12 billion. 62^7 covers that almost 300 times over.
+  - id: dq.sd.14
+    stage: stage.sd.case-studies
+    stem: In a news feed, why do many designs pull posts from accounts with millions of followers at read time instead of pushing them?
+    options: ["Celebrity posts are larger", "Pushing one such post means millions of timeline writes; pulling costs a few extra reads per feed load", "Pull is always faster", "Followers of celebrities never read their feed"]
+    answer: 1
+    explanation: Push cost grows with followers; for a few huge accounts it dominates everything else, so the hybrid treats them separately.
+  - id: dq.sd.15
+    stage: stage.sd.case-studies
+    stem: How can every member of a chat conversation see messages in the same order?
+    options: ["Sort by each sender's device clock", "Route the conversation to one owner that assigns increasing sequence numbers, and show messages by seq", "Use UDP", "Store each message twice"]
+    answer: 1
+    explanation: Device clocks disagree and networks reorder. A single counter per conversation gives one order every device can check.
+coding:
+  - id: dc.sd.1
+    stage: stage.sd.requirements
+    title: Estimate a photo-sharing app
+    prompt: >
+      Write a Python script with named assumptions for a photo-sharing app: 20 million daily users, 2 uploads
+      per user per day, 2 MB per photo, 30 photo views per user per day, photos kept forever with 3 copies,
+      and a peak of 3 times the average. Print average and peak upload and view rates, storage added per year,
+      and outgoing bandwidth at the average view rate.
+    solved_when: Every number is computed from the named assumptions, at least two results are checked with asserts worked out by hand, and you can say which assumption most affects storage.
+  - id: dc.sd.2
+    stage: stage.sd.scaling
+    title: An LRU cache with a hit rate
+    prompt: >
+      Write an `LRUCache(capacity)` class with `get(key, load)` that returns the cached value or calls
+      `load(key)` on a miss, stores it, and evicts the least recently used key when full. Count hits and
+      misses, and measure the hit rate for 10,000 skewed reads (some keys much more popular than others).
+    solved_when: "`get` and eviction are O(1) (for example with `collections.OrderedDict`), asserts show the least recently used key is the one evicted, and you report the hit rate for two capacities."
+  - id: dc.sd.3
+    stage: stage.sd.reliability
+    title: A token-bucket rate limiter
+    prompt: >
+      Write a `TokenBucket(rate_per_sec, capacity)` class with `allow(now)` that refills tokens based on the
+      time passed and returns True if a request may go ahead. Pass the time in as an argument so it can be
+      tested without sleeping.
+    solved_when: Asserts show a burst of `capacity` requests is allowed, the next one is refused, and after enough simulated time requests are allowed again at the refill rate; tokens never exceed capacity.
+  - id: dc.sd.4
+    stage: stage.sd.case-studies
+    title: Design a notification service
+    prompt: >
+      On one page, design a service that sends email and push notifications for other teams' events (about 50
+      million notifications a day). Cover requirements, a Python estimate with named assumptions, the API, the
+      data model, an ASCII diagram, how retries avoid sending the same notification twice, and two trade-offs
+      with your choice.
+    solved_when: The design follows requirements, estimates, API, data model, diagram and trade-offs in order; the numbers come from your script; it uses a queue with idempotent senders (for example a notification id checked before sending); and each trade-off says what you give up.

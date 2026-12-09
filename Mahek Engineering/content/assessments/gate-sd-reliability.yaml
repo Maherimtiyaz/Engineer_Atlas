@@ -1,0 +1,50 @@
+id: assessment.gate.sd.reliability
+kind: stage_gate
+title: Stage check - Reliability and observability
+intro: >
+  Eight questions on this stage: timeouts, retries with backoff and jitter, circuit breakers, replication
+  and consistency, the CAP trade-off, rate limiting, SLOs and alerting. Pass mark: 6 of 8 (75%). You can
+  retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.sdrel.1
+    stem: An endpoint calls a recommendation service with no timeout. That service starts taking 60 seconds to answer. What is the most likely effect on the endpoint?
+    options: ["None; the endpoint returns quickly anyway", "Its workers and connections fill up with waiting calls and it stops answering other requests too", "The recommendation service speeds up", "Only the recommendation section is slow; everything else is unaffected"]
+    answer: 1
+    explanation: Slow calls hold resources. Without a timeout, one slow dependency spreads into an outage of the caller.
+  - id: gq.sdrel.2
+    stem: Which retry policy is best for a call that sometimes returns 503?
+    options: ["Retry immediately, forever", "Retry up to a few times with exponential backoff and jitter, within a total time budget", "Never retry anything", "Retry every 100 ms exactly, 50 times"]
+    answer: 1
+    explanation: Bounded attempts, growing random waits and a time budget give the dependency room to recover without a retry storm.
+  - id: gq.sdrel.3
+    stem: Why must a retried POST that creates an order carry an idempotency key?
+    options: ["HTTP requires it", "The first attempt may have succeeded with the reply lost; the key lets the server return the first result instead of creating a second order", "It makes the request faster", "It encrypts the order"]
+    answer: 1
+    explanation: A timeout does not tell you whether the work happened. Only safe-to-repeat operations should be retried.
+  - id: gq.sdrel.4
+    stem: A circuit breaker has been OPEN for longer than its reset time. What happens on the next call?
+    options: ["It stays open forever", "One trial call is let through; success closes the breaker, failure opens it again", "All queued calls are sent at once", "The breaker deletes the dependency"]
+    answer: 1
+    explanation: The half-open state tests recovery with a single call instead of a flood.
+  - id: gq.sdrel.5
+    stem: A leaderless store has N = 5 replicas. Writes wait for W = 3. What is the smallest read quorum R that guarantees every read reaches a replica with the latest write?
+    options: ["1", "2", "3", "5"]
+    answer: 2
+    explanation: R + W must be greater than N, so R + 3 > 5 gives R = 3.
+  - id: gq.sdrel.6
+    stem: A network partition splits 3 replicas into {A} and {B, C}. The system is designed to prefer consistency. What does A do with a write request?
+    options: ["Accepts it and syncs later", "Refuses it, because A cannot reach a majority", "Forwards it to the client", "Accepts it and deletes B and C"]
+    answer: 1
+    explanation: A consistent design only accepts writes where a majority can agree; the minority side gives up availability.
+  - id: gq.sdrel.7
+    stem: An API allows each key 10 requests per second with a token bucket of capacity 10. A client sends 15 requests in one instant after being idle. What should it receive?
+    options: ["15 responses with 200", "10 responses with 200 and 5 with 429 and a Retry-After header", "15 responses with 429", "10 with 200 and 5 with 500"]
+    answer: 1
+    explanation: The full bucket allows a burst of 10. The rest are refused with 429 so the client knows to back off, not that the server broke.
+  - id: gq.sdrel.8
+    stem: A service has an SLO of 99.9% successful requests over 30 days. In the last hour 2% of requests failed. What is the burn rate, and should someone be paged?
+    options: ["0.02; no", "2; no", "20; yes - at that rate the month's budget is gone in about a day and a half", "Burn rate cannot be computed from one hour"]
+    answer: 2
+    explanation: 0.02 / 0.001 = 20, above a common paging threshold of 14.4. 720 hours / 20 = 36 hours until the budget is spent.

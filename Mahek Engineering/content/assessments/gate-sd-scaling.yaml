@@ -1,0 +1,50 @@
+id: assessment.gate.sd.scaling
+kind: stage_gate
+title: Stage check - Caching, queues and scaling
+intro: >
+  Eight questions on this stage: caching and invalidation, message queues with idempotent consumers, load
+  balancing, stateless services and consistent hashing. Pass mark: 6 of 8 (75%). You can retake it at any
+  time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.sdscale.1
+    stem: A product page is read 5,000 times a second and its price changes a few times a day. The team adds cache-aside with a 5 minute TTL and deletes the key on every price update. What does the TTL add?
+    options: ["Nothing; the delete already makes it correct in every case", "A bound on staleness if a delete is ever missed, for example a crash between the database write and the delete", "It makes the cache hit ratio 100%", "It stops the cache from using memory"]
+    answer: 1
+    explanation: Invalidation can be missed. The TTL caps how long a wrong value can be served.
+  - id: gq.sdscale.2
+    stem: Which order is safer for an update in a cache-aside setup?
+    options: ["Update the database, then delete the cache key", "Delete the cache key, then wait a minute, then update the database", "Write the new value into the cache only, and update the database later", "Update the cache, then update the database"]
+    answer: 0
+    explanation: The database stays the source of truth, and the next read refills the cache from it.
+  - id: gq.sdscale.3
+    stem: A popular key expires and 2,000 requests miss at the same moment, all querying the database. What is this and what helps?
+    options: ["Replication lag; read from the leader", "A cache stampede; let one request refill the key and add a little random time to TTLs", "A partition; choose availability", "An N+1 query; add an index"]
+    answer: 1
+    explanation: Many simultaneous misses on one key overload the database. Single-flight refills and jittered TTLs spread them out.
+  - id: gq.sdscale.4
+    stem: A payment worker reads from a queue with at-least-once delivery. It charges the card, then crashes before acknowledging. What happens next, and what prevents a double charge?
+    options: ["The message is lost; nothing is needed", "The message is delivered again; the worker records processed message ids with the charge and skips ids it has seen", "The queue detects the charge and drops the message", "The producer cancels the first charge"]
+    answer: 1
+    explanation: The queue cannot know the charge happened, so it redelivers. An idempotent consumer makes the second delivery harmless.
+  - id: gq.sdscale.5
+    stem: One message fails every time because its data is invalid. What is the standard handling?
+    options: ["Retry forever", "Delete the queue", "Retry a fixed number of times, then move it to a dead-letter queue and alert", "Acknowledge it before processing so it never fails"]
+    answer: 2
+    explanation: A retry limit plus a dead-letter queue keeps one bad message from looping while keeping it for a person to inspect.
+  - id: gq.sdscale.6
+    stem: You want to add app servers behind a load balancer at any time and remove them without logging anyone out. What must be true of the servers?
+    options: ["They must all run on one machine", "They must be stateless - sessions and uploads live in shared stores, not in a server's memory or disk", "They must use sticky sessions", "Each must have its own database"]
+    answer: 1
+    explanation: If any server can serve any request, servers can come and go freely.
+  - id: gq.sdscale.7
+    stem: A cache cluster of 4 nodes uses a consistent hashing ring and a 5th node is added. About what share of keys move, and where to?
+    options: ["About 80%, spread over all nodes", "About 20%, all to the new node", "None", "About 50%, to the two nearest nodes"]
+    answer: 1
+    explanation: On a ring only the keys in the new node's arcs move, about 1/N of them, and they all move to the new node.
+  - id: gq.sdscale.8
+    stem: A load balancer health check finds that one of three app servers is not ready. What should it do?
+    options: ["Keep sending it a third of the traffic", "Stop sending it requests until it passes the check again", "Restart the database", "Send all traffic to it to warm it up"]
+    answer: 1
+    explanation: Health checks take a bad instance out of rotation so users only reach healthy servers.

@@ -1,0 +1,15 @@
+id: course.lld.diagrams
+title: Class diagrams and object modelling
+track: lld
+level: intermediate
+summary: Read and draw UML class diagrams as text, choose the right relationship between classes, and turn written requirements into classes and sequence diagrams.
+chapters:
+  - id: chapter.lld.diagrams.notation
+    title: Reading and drawing class diagrams
+    lessons:
+      - lesson.lld.reading-class-diagrams
+      - lesson.lld.class-relationships
+  - id: chapter.lld.diagrams.modelling
+    title: From requirements to a model
+    lessons:
+      - lesson.lld.requirements-to-classes

@@ -1,0 +1,50 @@
+id: assessment.gate.lld.diagrams
+kind: stage_gate
+title: Stage check - Class diagrams and modelling
+intro: >
+  Eight questions on this stage: reading and drawing class diagrams, the relationships between classes,
+  turning requirements into classes, and sequence diagrams. Pass mark: 6 of 8 (75%). You can retake it at any
+  time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.lldd.1
+    stem: In a class box, what does `+ borrow(book, today) -> Loan` describe?
+    options: ["A private attribute", "A public method that takes a book and a date and returns a Loan", "A subclass called borrow", "An association to Loan"]
+    answer: 1
+    explanation: The plus marks public visibility; the parentheses and return type mark a method in the third compartment.
+  - id: gq.lldd.2
+    stem: An arrow between Customer and Order has `1` at the Customer end and `0..*` at the Order end. What does it mean?
+    options: ["Each order has many customers", "A customer has zero or more orders, and each order belongs to exactly one customer", "There is exactly one order", "Order inherits from Customer"]
+    answer: 1
+    explanation: Read each multiplicity at the far end of the line from the class you start at.
+  - id: gq.lldd.3
+    stem: "What does the Mermaid line `Shape <|-- Circle` draw?"
+    options: ["Circle has a Shape", "Inheritance: Circle is a Shape (hollow triangle at Shape)", "A dependency of Shape on Circle", "Composition: Shape owns Circles"]
+    answer: 1
+    explanation: The `<|` end is the hollow triangle and sits on the parent class.
+  - id: gq.lldd.4
+    stem: An Invoice creates its InvoiceLines, never hands them out to be kept, and deleting the invoice should delete them. Which relationship and which UML end?
+    options: ["Aggregation, hollow diamond on Invoice", "Composition, filled diamond on Invoice", "Association, plain arrow", "Inheritance, hollow triangle"]
+    answer: 1
+    explanation: Whole-part ownership with a shared lifetime is composition, drawn with a filled diamond on the whole.
+  - id: gq.lldd.5
+    stem: A Playlist holds Songs that exist in the music library on their own and can be in many playlists. Which relationship is it?
+    options: ["Composition", "Aggregation", "Inheritance", "No relationship"]
+    answer: 1
+    explanation: The parts are created elsewhere, shared and outlive the playlist, which is aggregation (hollow diamond on Playlist).
+  - id: gq.lldd.6
+    stem: Requirement - "a seat can be held by at most one booking at a time". Where should this rule live?
+    options: ["In every caller that books seats", "In one class that holds the data to check it, such as `Seat.hold()` refusing when already held", "In the README only", "In a subclass of Booking per seat"]
+    answer: 1
+    explanation: One owner per rule means the rule is enforced however the seat is reached.
+  - id: gq.lldd.7
+    stem: While modelling a food-delivery app you list the noun "delivery address". It has a street, a city and a pin code, and no behaviour of its own. What is it most likely?
+    options: ["A service class", "An attribute of Order or Customer, possibly a small frozen value object", "A subclass of Customer", "A new use case"]
+    answer: 1
+    explanation: Nouns without behaviour are attributes or value objects, not full classes with their own identity.
+  - id: gq.lldd.8
+    stem: Which question is a sequence diagram best at answering?
+    options: ["Which attributes does Order have?", "In what order do the objects call each other when a user checks out?", "Which classes inherit from Account?", "How many orders can a customer have?"]
+    answer: 1
+    explanation: Sequence diagrams show one interaction over time; class diagrams show structure and multiplicities.

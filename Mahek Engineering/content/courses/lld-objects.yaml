@@ -1,0 +1,15 @@
+id: course.lld.objects
+title: Objects and modelling
+track: lld
+level: intermediate
+summary: Model problems as Python classes that protect their own rules, use dataclasses for value objects and entities, and choose composition, inheritance, ABCs or Protocols for the job.
+chapters:
+  - id: chapter.lld.objects.classes
+    title: Classes and data
+    lessons:
+      - lesson.lld.classes-and-invariants
+      - lesson.lld.dataclasses-and-value-objects
+  - id: chapter.lld.objects.relationships
+    title: Relationships between classes
+    lessons:
+      - lesson.lld.composition-inheritance-protocols

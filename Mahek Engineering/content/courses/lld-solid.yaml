@@ -1,0 +1,15 @@
+id: course.lld.solid
+title: SOLID principles
+track: lld
+level: intermediate
+summary: The five SOLID principles, each shown as a before/after refactor of runnable Python with tests, and a sense of when they help and when they only add layers.
+chapters:
+  - id: chapter.lld.solid.change
+    title: Designing for change
+    lessons:
+      - lesson.lld.single-responsibility-open-closed
+      - lesson.lld.liskov-interface-segregation
+  - id: chapter.lld.solid.dependencies
+    title: Dependencies
+    lessons:
+      - lesson.lld.dependency-inversion

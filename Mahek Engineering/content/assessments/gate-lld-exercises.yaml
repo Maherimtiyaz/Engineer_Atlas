@@ -1,0 +1,50 @@
+id: assessment.gate.lld.exercises
+kind: stage_gate
+title: Stage check - Design exercises
+intro: >
+  Eight questions on this stage: turning a prompt into requirements, choosing entities and value objects,
+  allocation and pricing rules, holds and races in booking, state machines, and extending a design.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.lldex.1
+    stem: You are asked to "design a library system". What should you do in the first five minutes?
+    options: ["Write the Book class", "Agree the requirements and non-goals: who borrows, loan limits, due dates and fines, reservations in scope or not", "Choose between PostgreSQL and MongoDB", "List every design pattern that might apply"]
+    answer: 1
+    explanation: Requirements decide the entities and rules. Non-goals keep the exercise small enough to finish.
+  - id: gq.lldex.2
+    stem: In a library design, which is best modelled as a frozen value object rather than an entity with an identity and changing state?
+    options: ["A member's account", "A physical copy of a book that is borrowed and returned", "An ISBN", "A loan that can be renewed"]
+    answer: 2
+    explanation: An ISBN is just a value; two equal ISBNs are the same thing. Copies, members and loans change over time and need identity.
+  - id: gq.lldex.3
+    stem: A parking lot must support new pricing (weekend rates, monthly passes) every few months. Where should pricing live?
+    options: ["In if/elif branches inside `ParkingLot.leave`", "Behind a small pricing interface passed into the lot, one class or function per rule", "In the Ticket class", "In a global variable"]
+    answer: 1
+    explanation: The strategy pattern keeps the parts that change often out of the core, so new rules need no edits to the lot.
+  - id: gq.lldex.4
+    stem: "`hold()` does `if seat in free: holds[seat] = user` without a lock, and two requests run at once. What is the bug?"
+    options: ["None; dict writes are atomic so it is safe", "Both requests can pass the check before either writes, so both think they hold the seat", "The dict grows too large", "Only the second request can ever win"]
+    answer: 1
+    explanation: Check-then-act needs both steps to be one atomic operation, with a lock in one process or a constraint or row lock in a shared database.
+  - id: gq.lldex.5
+    stem: Why does a seat booking flow usually have a hold that expires a few minutes later?
+    options: ["To make the system slower for bots", "So seats are reserved while the user pays, and released automatically if they never pay", "Because payments are always refunded", "To avoid writing a Booking class"]
+    answer: 1
+    explanation: Without expiry, abandoned checkouts would block seats forever; without a hold, two users could pay for the same seat.
+  - id: gq.lldex.6
+    stem: In a vending machine, `select` lowers the stock count and then finds it cannot make change, and raises. What is wrong?
+    options: ["Nothing", "The action is not all-or-nothing: the item is lost even though no sale happened; all checks must run before any change", "It should return None instead of raising", "Stock should never be counted"]
+    answer: 1
+    explanation: Run every check first, then change state. A failed action must leave the object exactly as it was.
+  - id: gq.lldex.7
+    stem: An elevator can be Idle, MovingUp, MovingDown or DoorsOpen, and "open doors" is only allowed when it is stopped. Which design fits best?
+    options: ["A boolean flag for each condition", "A state machine: a state enum with a transition table, or one class per state when states have real behaviour", "A singleton", "An adapter around the motor"]
+    answer: 1
+    explanation: When the allowed actions depend on the current status, make the status explicit and refuse moves that are not in the diagram.
+  - id: gq.lldex.8
+    stem: The interviewer adds "now support electric-vehicle charging spots" to your parking lot. What makes a strong answer?
+    options: ["Start over with a new design", "Name the classes that change (spot type and fit rule, maybe pricing) and the ones that do not (tickets, levels), then add tests for the new rule", "Say it is out of scope", "Add a boolean to every class"]
+    answer: 1
+    explanation: Extensions check whether the design localises change. Saying exactly what changes and what stays is the point of the question.

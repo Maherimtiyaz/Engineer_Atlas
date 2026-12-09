@@ -224,7 +224,19 @@ model; see M6).**
   that is not one of the Practice problems, compares it with a brute force, and ends with a "Practise it" list of the
   stage's problems without solutions. All walkthrough programs and exercise claims were run. A stage is now complete
   when its lessons are done and its problem check is passed.
-- Still planned: the System Design and Low-Level Design paths; then intermediate and advanced content.
+- [x] Two new paths (2026-12-09), each with 5 stages of 3 lessons, an 8-question stage check per stage and a
+  diagnostic (at least 12 questions and 3 design tasks):
+  - System Design: Requirements and estimation; APIs and data; Caching, queues and scaling; Reliability and
+    observability; Case studies (URL shortener, news feed, chat). Each walkthrough is a runnable Python model
+    (capacity estimates, an LRU/TTL cache, an idempotent queue consumer, consistent hashing, retries with jitter
+    and a circuit breaker, quorum reads and writes, a token-bucket limiter), and every number in a lesson comes
+    from that code or is labelled as an assumption.
+  - Low-Level Design: Objects and modelling; SOLID principles; Design patterns; Class diagrams and modelling;
+    Design exercises (parking lot, ticket booking, vending machine), all in runnable, tested Python.
+  The Lab now has 6 of the 10 planned paths. Known issue: the e2e check that the first Python run takes under 4 s
+  is borderline on a loaded 4-core machine (3.0 to 4.0 s measured both before and after this content).
+- Still planned: the other 4 paths (Machine Learning Engineer, Production AI Engineer, DevOps Foundations, AI
+  Security Engineer); then intermediate and advanced content.
 
 ## 3. MVP
 M1 + M2 + M3 + M4 + M5a: static, $0/month. See `PRODUCT_REQUIREMENTS.md` §5.

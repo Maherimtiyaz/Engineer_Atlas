@@ -1,0 +1,46 @@
+id: path.system-design
+title: System Design
+summary: Design backend systems that scale and stay up, from requirements and estimates to caching, queues, reliability and full case studies.
+diagnostic: assessment.diagnostic.system-design
+stages:
+  - id: stage.sd.requirements
+    title: Requirements and estimation
+    gate: assessment.gate.sd.requirements
+    topics: [Requirements gathering, Capacity estimation]
+    items:
+      - {type: lesson, ref: lesson.sd.requirements}
+      - {type: lesson, ref: lesson.sd.capacity-estimation}
+      - {type: lesson, ref: lesson.sd.design-interview-flow}
+  - id: stage.sd.apis-data
+    title: APIs and data
+    gate: assessment.gate.sd.apis-data
+    topics: [API design, Database selection]
+    items:
+      - {type: lesson, ref: lesson.sd.api-design}
+      - {type: lesson, ref: lesson.sd.choosing-a-datastore}
+      - {type: lesson, ref: lesson.sd.replication-and-sharding}
+  - id: stage.sd.scaling
+    title: Caching, queues and scaling
+    gate: assessment.gate.sd.scaling
+    topics: [Caching, Message queues, Load balancing, Horizontal scaling]
+    items:
+      - {type: lesson, ref: lesson.sd.caching-strategies}
+      - {type: lesson, ref: lesson.sd.message-queues-idempotency}
+      - {type: lesson, ref: lesson.sd.load-balancing-horizontal-scaling}
+  - id: stage.sd.reliability
+    title: Reliability and observability
+    gate: assessment.gate.sd.reliability
+    topics: [Distributed systems, Reliability, Observability]
+    items:
+      - {type: lesson, ref: lesson.sd.timeouts-retries-circuit-breakers}
+      - {type: lesson, ref: lesson.sd.replication-consistency-cap}
+      - {type: lesson, ref: lesson.sd.rate-limiting-slos-alerting}
+  - id: stage.sd.case-studies
+    title: Case studies
+    gate: assessment.gate.sd.case-studies
+    topics: [Architecture trade-offs]
+    capstone: true
+    items:
+      - {type: lesson, ref: lesson.sd.case-url-shortener}
+      - {type: lesson, ref: lesson.sd.case-news-feed}
+      - {type: lesson, ref: lesson.sd.case-chat}

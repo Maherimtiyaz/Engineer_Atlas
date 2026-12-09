@@ -1,0 +1,50 @@
+id: assessment.gate.lld.solid
+kind: stage_gate
+title: Stage check - SOLID principles
+intro: >
+  Eight questions on this stage: single responsibility, open/closed, Liskov substitution, interface
+  segregation, dependency inversion, and when applying them helps.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.lldsolid.1
+    stem: "`ReportJob.run()` queries the database, computes totals, renders HTML and emails it. The design team wants a new layout. Which principle points at the problem?"
+    options: ["Liskov substitution", "Single responsibility: the layout is one of several reasons this method changes, so it should live in its own unit", "Interface segregation", "None; one method is simpler"]
+    answer: 1
+    explanation: Querying, calculating, rendering and sending change for different reasons and different owners. Split them so a layout change edits only the renderer.
+  - id: gq.lldsolid.2
+    stem: Shipping cost is chosen by an if/elif on the courier name, and a new courier is added every month. Which change follows the open/closed principle?
+    options: ["Add another elif each month", "Give each courier a class that follows a `ShippingRate` protocol and have the calculator use whichever rate objects it is given", "Copy the function per courier", "Store the if/elif in a config file as text"]
+    answer: 1
+    explanation: The varying part gets an interface; a new courier is a new class, and the tested calculator is not edited.
+  - id: gq.lldsolid.3
+    stem: "`class CachedRepo(Repo)` overrides `save()` to update only its in-memory cache and not the database. Code that calls `repo.save(x)` then `Repo.load(x.id)` from a new process gets nothing. Which principle is broken?"
+    options: ["Single responsibility", "Open/closed", "Liskov substitution: the subtype breaks the base type's promise that save persists the object", "Dependency inversion"]
+    answer: 2
+    explanation: It does not raise, but it silently changes the promised effect. Callers written for Repo break when given CachedRepo.
+  - id: gq.lldsolid.4
+    stem: What is the best way to catch a Liskov violation in a new implementation automatically?
+    options: ["Code review only", "A contract test: one set of checks for the base type's promises that runs against every implementation", "Adding more type hints", "Making every class final"]
+    answer: 1
+    explanation: A contract test turns the promises into code, so any implementation that breaks one fails, even when nothing raises.
+  - id: gq.lldsolid.5
+    stem: "A `Device` interface has `print_doc`, `scan`, `fax` and `staple`. A basic printer implements `scan`, `fax` and `staple` by raising `NotImplementedError`. What is the interface segregation fix?"
+    options: ["Catch NotImplementedError in every caller", "Split into small Protocols such as `Printer`, `Scanner` and `Fax`, implement only the true ones, and type each function with the one it needs", "Add a `supports(feature)` method", "Make the basic printer inherit from a scanner"]
+    answer: 1
+    explanation: Small interfaces mean a class never promises what it cannot do, and a type checker can reject a basic printer where a scanner is needed.
+  - id: gq.lldsolid.6
+    stem: "`OrderService.__init__` contains `self.db = PostgresOrders(os.environ[\"DB_URL\"])` and `self.payments = StripeClient()`. What does dependency inversion suggest?"
+    options: ["Make them global variables", "Define the `Orders` and `Payments` abstractions the service needs, pass implementations into the constructor, and create the real ones in a composition root", "Subclass OrderService for tests", "Read the environment variable later"]
+    answer: 1
+    explanation: The policy then depends only on the abstractions it owns, and tests or new providers plug in without editing it.
+  - id: gq.lldsolid.7
+    stem: A trial-expiry rule calls `date.today()` inside the method. How do you test the last day of a trial reliably?
+    options: ["Run the test on that exact day", "Pass a clock (a callable returning the date) into the class and use a fixed clock in the test", "Sleep until the date changes", "Skip the test"]
+    answer: 1
+    explanation: Time is a dependency. Injecting it makes any date testable, instantly and repeatably.
+  - id: gq.lldsolid.8
+    stem: When is adding Protocols, rule classes and injection layers usually not worth it?
+    options: ["When the code is tested", "For a small script with one job, one implementation of everything and no change in sight", "For code with several payment providers", "For business rules that change every month"]
+    answer: 1
+    explanation: SOLID is for code under change. Add the seams when a second implementation, a test fake or repeated change gives a real reason.

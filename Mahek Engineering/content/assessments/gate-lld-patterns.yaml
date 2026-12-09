@@ -1,0 +1,50 @@
+id: assessment.gate.lld.patterns
+kind: stage_gate
+title: Stage check - Design patterns
+intro: >
+  Eight questions on this stage: factory and builder, adapter and decorator, strategy, observer and state, and
+  when a plain Python function is enough. Pass mark: 6 of 8 (75%). You can retake it at any time; your latest
+  attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.lldpat.1
+    stem: A settings value `storage = "s3" | "local" | "memory"` decides which storage class the app creates, and three modules repeat that if/elif. What is the simplest good fix in Python?
+    options: ["A deep class hierarchy of storage factories", "A dict mapping each name to its class plus one `make_storage(name)` function that raises a clear error for unknown names", "A global variable holding every storage object", "Copy the if/elif into a fourth module"]
+    answer: 1
+    explanation: A registry dict and one function is a complete factory. The choice lives in one place and new backends are one line.
+  - id: gq.lldpat.2
+    stem: A `User` has a required email and four optional fields with sensible defaults. How should callers create one?
+    options: ["With a UserBuilder with a method per field", "With a dataclass and keyword arguments, such as `User(email=..., admin=True)`", "With a factory per combination of fields", "By setting attributes one by one after `User()`"]
+    answer: 1
+    explanation: Keyword arguments with defaults already name each part at the call site. A builder adds code without adding safety here.
+  - id: gq.lldpat.3
+    stem: Your code expects `send(to, text)`, but the SMS vendor's client has `dispatch(msisdn=..., body=...)` and raises `VendorError`. Which pattern fits, and what should it do with `VendorError`?
+    options: ["Decorator; re-raise VendorError unchanged", "Adapter; implement `send` by calling `dispatch`, and translate VendorError into an error type your app owns", "Observer; subscribe to the vendor", "Builder; build the message in steps"]
+    answer: 1
+    explanation: An adapter translates the interface, including errors, so no vendor detail leaks into the rest of the code.
+  - id: gq.lldpat.4
+    stem: "`Logged(Cached(db))` and `Cached(Logged(db))` both work. What is different?"
+    options: ["Nothing", "In the first, every call is logged; in the second, only cache misses reach the logger", "The second does not cache", "Only the first keeps the same interface"]
+    answer: 1
+    explanation: Decorators keep the interface, so they stack in any order, but the order decides which calls each wrapper sees.
+  - id: gq.lldpat.5
+    stem: Which statement about Python's `@decorator` syntax is correct?
+    options: ["It is the only way to apply the decorator pattern", "It wraps one function at definition time; wrapper objects are the pattern's form for whole objects with several methods", "It changes a class's interface", "It can only be used on methods"]
+    answer: 1
+    explanation: The syntax and the pattern share an idea, wrapping to add behaviour, but at different scales.
+  - id: gq.lldpat.6
+    stem: A ranking function must be swappable per customer between "newest first", "most liked" and a weighted mix with configurable weights. What is the most idiomatic design?
+    options: ["A strategy: pass a function (or a callable object for the weighted one) into the ranker", "A state machine with one state per ranking", "A subclass of the ranker per customer", "An if/elif on the customer id inside the ranker"]
+    answer: 0
+    explanation: Interchangeable algorithms behind one call are a strategy, and in Python a function or callable object is usually all it needs.
+  - id: gq.lldpat.7
+    stem: After a user signs up you must send a welcome email, create a default workspace and record a metric, and more reactions are expected later. Which design keeps the sign-up code unchanged as reactions are added?
+    options: ["Call all three directly from `sign_up` and add more calls later", "Publish a `user_signed_up` event and let each reaction subscribe (observer)", "Make the user object a builder", "Wrap `sign_up` in three adapters"]
+    answer: 1
+    explanation: The publisher does not know its subscribers, so new reactions are added by subscribing, not by editing sign-up.
+  - id: gq.lldpat.8
+    stem: A bug lets a cancelled order be shipped because one code path forgot to check the status. What design prevents this class of bug?
+    options: ["More comments next to each status check", "One transition table (or state objects) listing every legal (state, action) move, with all status changes going through one method that refuses anything else", "Storing the status as a string", "Adding an observer for shipping"]
+    answer: 1
+    explanation: With a single source of truth for transitions, an illegal move cannot slip through a forgotten check.
