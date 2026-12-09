@@ -1,0 +1,15 @@
+id: course.devops.cicd
+title: CI/CD with GitHub Actions
+track: devops
+level: intermediate
+summary: Design GitHub Actions workflows with the right triggers, job graph and test matrix, use caches, artifacts, secrets and environments safely, and ship versioned releases from tags.
+chapters:
+  - id: chapter.devops.cicd.workflows
+    title: Workflows in depth
+    lessons:
+      - lesson.devops.actions-triggers-jobs-matrix
+      - lesson.devops.actions-cache-secrets-environments
+  - id: chapter.devops.cicd.releases
+    title: Releases
+    lessons:
+      - lesson.devops.actions-release-workflow

@@ -1,0 +1,50 @@
+id: assessment.gate.pai.cost
+kind: stage_gate
+title: Stage check - Cost and latency
+intro: >
+  Eight questions on this stage: measuring cost and latency per request, caching, batching and routing,
+  and timeouts, rate limits and budgets. Pass mark: 6 of 8 (75%). You can retake it at any time; your latest
+  attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.paicost.1
+    stem: Your report shows mean latency 1.9 s, p50 1.7 s and p95 5.0 s. Which statement is right?
+    options: ["Almost every user waits about 1.9 s", "Half of requests take 1.7 s or less, and 1 in 20 takes about 5 s or more", "The p95 is an error in the data", "The mean is the best number for an SLO"]
+    answer: 1
+    explanation: Percentiles describe the distribution. The slow tail is what p95 shows and what the mean hides.
+  - id: gq.paicost.2
+    stem: Where should the cost of a request come from?
+    options: ["Characters in the reply times a guess", "Token counts in each call's usage, summed over every call and retry in the request, times current prices", "The provider's monthly invoice divided by days", "The latency"]
+    answer: 1
+    explanation: Usage gives the billed tokens per call. A request's cost is the sum over all its calls.
+  - id: gq.paicost.3
+    stem: Setup A costs $4 per 1,000 requests and resolves 90%. Setup B costs $3 per 1,000 and resolves 60%. Which is cheaper per resolved request?
+    options: ["B, it costs less", "A: about $4.44 per 1,000 resolved against $5.00 for B", "They are the same", "It cannot be worked out"]
+    answer: 1
+    explanation: 4 / 0.9 is about 4.44 and 3 / 0.6 is 5.00. Compare costs per useful outcome.
+  - id: gq.paicost.4
+    stem: Prompt caching never shows any `cache_read_input_tokens`. The system prompt starts with the current date and time. Why?
+    options: ["Caching is broken", "The prefix changes on every call, so it never matches a cached one; move changing text after the fixed part", "The prompt is too short to be dangerous", "Dates cannot be cached"]
+    answer: 1
+    explanation: Provider caches match the start of the prompt exactly. Anything that changes must come after the cached part.
+  - id: gq.paicost.5
+    stem: Which request is the worst fit for an exact-match response cache?
+    options: ["What are your opening hours?", "What is your refund policy?", "What is the status of my order?", "Which countries do you ship to?"]
+    answer: 2
+    explanation: Order status depends on the user and changes over time. A cached answer would be wrong or would leak another user's data.
+  - id: gq.paicost.6
+    stem: You route questions to a small model and escalate unsure ones to a large model. What must you check before shipping?
+    options: ["Only that the bill went down", "The eval suite pass rate and the cost per resolved request against the old setup", "That the small model is newer", "Nothing; smaller is always fine for easy questions"]
+    answer: 1
+    explanation: Routing changes quality as well as cost. Measure both on the same eval suite.
+  - id: gq.paicost.7
+    stem: A user request has a 10 second deadline. After 9 seconds of retrieval and a first model call, what should happen to a second model call?
+    options: ["Start it with the default timeout", "Give it at most the 1 second left, or skip it and return a clear message", "Retry the first call", "Raise the deadline"]
+    answer: 1
+    explanation: The deadline is for the whole request. Later steps get only what is left.
+  - id: gq.paicost.8
+    stem: Which combination protects a feature from a bug that calls the model in a loop?
+    options: ["A longer timeout", "A per-feature rate limit plus a daily budget with alerts at 50% and 80% and an action at 100%", "More retries", "A bigger model"]
+    answer: 1
+    explanation: The rate limit slows the loop, the alerts bring a person in early, and the budget action stops the spending.

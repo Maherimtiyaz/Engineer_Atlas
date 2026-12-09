@@ -1,0 +1,50 @@
+id: assessment.gate.mle.data
+kind: stage_gate
+title: Stage check - NumPy, Pandas and EDA
+intro: >
+  Eight questions on this stage: NumPy axes, broadcasting and vectorisation, cleaning, grouping and joining
+  with Pandas, and EDA and preprocessing without leakage. Pass mark: 6 of 8 (75%). You can retake it at any
+  time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.mledata.1
+    stem: X has shape (1000, 8), one row per example. Which expression gives the mean of each feature?
+    options: ["`X.mean(axis=1)`", "`X.mean(axis=0)`", "`X.mean()`", "`X[0].mean()`"]
+    answer: 1
+    explanation: Reducing over axis 0 runs down the rows and leaves one value per column, shape (8,).
+  - id: gq.mledata.2
+    stem: A has shape (10, 3) and r has shape (10,). You want to subtract r[i] from every value in row i. What works?
+    options: ["`A - r`", "`A - r.reshape(10, 1)`", "`A - r.T`", "`A - r.reshape(1, 10)`"]
+    answer: 1
+    explanation: Broadcasting compares shapes from the right. (10, 3) and (10,) do not line up, but (10, 3) and (10, 1) do.
+  - id: gq.mledata.3
+    stem: Which line keeps only the rows of DataFrame df where price is above 100 and city is Pune?
+    options: ["`df[df.price > 100 and df.city == \"Pune\"]`", "`df[(df.price > 100) & (df.city == \"Pune\")]`", "`df.loc[df.price > 100, \"Pune\"]`", "`df.filter(price > 100, city=\"Pune\")`"]
+    answer: 1
+    explanation: Combine boolean Series with `&` and wrap each condition in brackets. Python's `and` does not work element by element.
+  - id: gq.mledata.4
+    stem: You left-join 500 orders to a customers table on customer_id and get 530 rows. What should you suspect?
+    options: ["Left joins always add rows", "Some customer_id values appear more than once in the customers table", "30 orders had no customer", "The orders were sorted"]
+    answer: 1
+    explanation: Each order is repeated once per matching customer row. Unmatched orders are kept as one row with NaN, so they do not add rows. `validate="many_to_one"` catches this.
+  - id: gq.mledata.5
+    stem: An `amount` column loaded as text instead of numbers. What is the most likely cause?
+    options: ["The CSV is too large", "Some cells hold non-numeric text such as \"unknown\" or \"1,200\"", "Pandas always loads numbers as text", "The column has missing values"]
+    answer: 1
+    explanation: One stray value forces the whole column to text. Find it, then fix it with `na_values`, `thousands` or `pd.to_numeric(..., errors="coerce")`.
+  - id: gq.mledata.6
+    stem: Which order of steps avoids leaking test information?
+    options: ["Scale all rows, then split", "Split, fit the scaler on the training rows, then transform both train and test", "Split, fit the scaler on the test rows, then transform both", "Fit the scaler on train and test separately"]
+    answer: 1
+    explanation: Everything a preprocessing step learns must come from training rows. Test rows are only transformed with what was learned.
+  - id: gq.mledata.7
+    stem: A size column has the values S, M and L, and an area column ranges from 30 to 300. For a model that uses distances or gradient descent, what is a reasonable preprocessing choice?
+    options: ["Leave both as they are", "Encode size (one-hot, or 0/1/2 because the sizes have a real order) and scale area", "Drop size and area", "Convert area to text"]
+    answer: 1
+    explanation: Models need numbers. Ordered categories may be numbered; unordered ones should be one-hot encoded. Scaling stops large-range columns from dominating.
+  - id: gq.mledata.8
+    stem: During EDA a feature has a correlation of 0.0 with the target. What can you conclude?
+    options: ["The feature is useless and must be dropped", "There is no straight-line relationship, but there may still be a curved or group-level one, so plot it before deciding", "The data is broken", "The target is constant"]
+    answer: 1
+    explanation: Correlation measures linear relationships only. A scatter plot or group medians can reveal patterns it misses.

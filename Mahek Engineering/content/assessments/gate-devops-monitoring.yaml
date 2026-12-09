@@ -1,0 +1,54 @@
+id: assessment.gate.devops.monitoring
+kind: stage_gate
+title: Stage check - Monitoring and logging
+intro: >
+  Eight questions on this stage: metric types and PromQL, scraping, structured logs and log aggregation,
+  redaction, SLOs, error budgets, burn-rate alerts and on-call.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.devmon.1
+    stem: You want to graph how long image uploads take, including the slowest 5%. Which metric type do you use?
+    options: ["A counter of uploads", "A gauge set to the last upload time", "A histogram of upload durations", "A log line per upload only"]
+    answer: 2
+    explanation: A histogram keeps counts per duration bucket, so PromQL can estimate percentiles over any time range.
+  - id: gq.devmon.2
+    stem: "`up{job=\"worker\"}` has been 0 for two minutes. What does that tell you?"
+    options: ["Prometheus could not scrape the worker's /metrics, so it is down or unreachable", "The worker processed zero jobs", "The worker's queue is empty", "Prometheus itself is down"]
+    answer: 0
+    explanation: Prometheus records `up` for every scrape it attempts. 0 means the scrape failed.
+  - id: gq.devmon.3
+    stem: "Which PromQL gives the share of failed jobs over the last 5 minutes?"
+    options:
+      - "`jobs_processed_total{outcome=\"failed\"}`"
+      - "`sum(rate(jobs_processed_total{outcome=\"failed\"}[5m])) / sum(rate(jobs_processed_total[5m]))`"
+      - "`rate(jobs_processed_total[5m])`"
+      - "`sum(jobs_processed_total) / 5`"
+    answer: 1
+    explanation: Divide the failure rate by the total rate. Raw counters only grow and must go through rate() first.
+  - id: gq.devmon.4
+    stem: A teammate wants to add a `user_id` label to the request counter. What is the problem?
+    options: ["Labels must be numbers", "Counters cannot have labels", "There is no problem", "Each distinct user creates a new series, so the number of series grows with the user count and overloads Prometheus"]
+    answer: 3
+    explanation: Keep label values to small fixed sets such as route, method and status. Put ids in logs.
+  - id: gq.devmon.5
+    stem: "A redaction filter replaces tokens in `record.msg`. Logs still show `auth header Bearer abc.def`. Why?"
+    options: ["The regular expression is wrong", "The code called `log.info(\"auth header %s\", token)`, so the token was in the arguments, not in `record.msg`", "JSON cannot be redacted", "The filter ran after the line was written"]
+    answer: 1
+    explanation: Redact the final message from `record.getMessage()`, and extra fields too, and test all three ways a secret can arrive.
+  - id: gq.devmon.6
+    stem: An SLO is 99.5% of requests succeeding over 30 days, with 2,000,000 requests in that time. How many failures does the error budget allow?
+    options: ["1,000", "5,000", "10,000", "100,000"]
+    answer: 2
+    explanation: The budget is 0.5% of 2,000,000 = 10,000 failed requests.
+  - id: gq.devmon.7
+    stem: The SLO is 99.9% and the error ratio over the last hour is 3%. What is the burn rate, and should someone be paged under a 14.4 threshold?
+    options: ["3, no", "14.4, only just", "30, yes", "300, no"]
+    answer: 2
+    explanation: 0.03 / 0.001 = 30, more than twice the paging threshold. At that pace a 30-day budget is gone in 24 hours.
+  - id: gq.devmon.8
+    stem: Which alert should page a person at night?
+    options: ["The error budget burning more than 14x too fast over both the last hour and the last 5 minutes", "CPU above 80% on one machine for 5 minutes", "A single 500 response", "Disk 60% full"]
+    answer: 0
+    explanation: Page on symptoms that put users and the SLO at risk now. The others are causes or slow trends that belong in tickets or dashboards.

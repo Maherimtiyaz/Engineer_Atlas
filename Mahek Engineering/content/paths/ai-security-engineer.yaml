@@ -1,0 +1,46 @@
+id: path.ai-security-engineer
+title: AI Security Engineer
+summary: "Find and fix security problems in web apps and AI systems: web security, the OWASP Top 10, prompt injection and secure agents, ending in a red-team report."
+diagnostic: assessment.diagnostic.ai-security-engineer
+stages:
+  - id: stage.sec.web
+    title: Web security fundamentals
+    gate: assessment.gate.sec.web
+    topics: [Web security, Authentication, Authorization]
+    items:
+      - {type: lesson, ref: lesson.backend.auth-jobs.passwords-and-tokens}
+      - {type: lesson, ref: lesson.backend.auth-jobs.authorization}
+      - {type: lesson, ref: lesson.sec.web-cookies-sessions}
+      - {type: lesson, ref: lesson.sec.web-cors-csrf}
+      - {type: lesson, ref: lesson.sec.web-headers-csp}
+  - id: stage.sec.owasp
+    title: OWASP Top 10 hands-on
+    gate: assessment.gate.sec.owasp
+    topics: [OWASP Top 10]
+    items:
+      - {type: lesson, ref: lesson.sec.owasp-injection-access-control}
+      - {type: lesson, ref: lesson.sec.owasp-xss-misconfiguration}
+      - {type: lesson, ref: lesson.sec.owasp-ssrf-logging}
+  - id: stage.sec.llm
+    title: LLM risks and prompt injection
+    gate: assessment.gate.sec.llm
+    topics: [AI security, Prompt injection]
+    items:
+      - {type: lesson, ref: lesson.sec.llm-prompt-injection}
+      - {type: lesson, ref: lesson.sec.llm-output-handling}
+      - {type: lesson, ref: lesson.sec.llm-data-disclosure-agency}
+  - id: stage.sec.agents
+    title: Secure agents and tools
+    gate: assessment.gate.sec.agents
+    topics: [AI agents, Tool calling, Guardrails]
+    items:
+      - {type: lesson, ref: lesson.ai.agents.agent-loop}
+      - {type: lesson, ref: lesson.sec.agent-least-privilege-tools}
+      - {type: lesson, ref: lesson.sec.agent-approval-sandbox}
+      - {type: lesson, ref: lesson.sec.agent-audit-threat-model}
+  - id: stage.sec.capstone
+    title: "Capstone: red-team report"
+    topics: [Security-focused AI projects]
+    capstone: true
+    items:
+      - {type: project, ref: project.security.red-team-llm-app}

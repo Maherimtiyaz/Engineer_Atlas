@@ -1,0 +1,15 @@
+id: course.devops.docker
+title: Docker and containers
+track: devops
+level: intermediate
+summary: Build small, tested images with multi-stage Dockerfiles, keep data in volumes, connect containers on networks, and run an app with PostgreSQL under Docker Compose.
+chapters:
+  - id: chapter.devops.docker.images
+    title: Images, layers and multi-stage builds
+    lessons:
+      - lesson.devops.docker-images-multistage
+  - id: chapter.devops.docker.multi-container
+    title: Volumes, networks and Compose
+    lessons:
+      - lesson.devops.docker-volumes-networks
+      - lesson.devops.docker-compose-postgres

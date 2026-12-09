@@ -1,0 +1,18 @@
+id: course.devops.linux
+title: Linux for operations
+track: devops
+level: beginner
+summary: Run programs as supervised services, reach and troubleshoot servers with SSH, curl, ss and dig, and keep disks and logs under control.
+chapters:
+  - id: chapter.devops.linux.services
+    title: Services and supervision
+    lessons:
+      - lesson.devops.services-and-supervision
+  - id: chapter.devops.linux.network
+    title: SSH and network troubleshooting
+    lessons:
+      - lesson.devops.ssh-and-network-tools
+  - id: chapter.devops.linux.storage
+    title: Disks, file systems and logs
+    lessons:
+      - lesson.devops.disks-filesystems-logs

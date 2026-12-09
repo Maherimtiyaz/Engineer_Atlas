@@ -1,0 +1,50 @@
+id: assessment.gate.devops.linux
+kind: stage_gate
+title: Stage check - Linux for operations
+intro: >
+  Eight questions on this stage: permissions, pipes and processes, services under systemd, SSH keys,
+  network troubleshooting, disks and logs.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.devlinux.1
+    stem: A deploy script must be readable and writable by its owner, readable by the group, and not accessible to anyone else. Which command sets that?
+    options: ["chmod 777 deploy.sh", "chmod 600 deploy.sh", "chmod 640 deploy.sh", "chmod 644 deploy.sh"]
+    answer: 2
+    explanation: 6 is read and write for the owner, 4 is read for the group, 0 is nothing for others.
+  - id: gq.devlinux.2
+    stem: Which pipeline prints how many lines of app.log contain ERROR?
+    options: ["`grep ERROR app.log | wc -l`", "`cat app.log > grep ERROR`", "`wc -l app.log | grep ERROR`", "`grep app.log ERROR`"]
+    answer: 0
+    explanation: grep keeps the matching lines and wc -l counts them. `grep -c ERROR app.log` does the same in one command.
+  - id: gq.devlinux.3
+    stem: "A worker runs under systemd with `Restart=on-failure`. It crashes with exit code 1 at 03:00. What happens next?"
+    options: ["It stays stopped until someone logs in", "systemd waits RestartSec and starts it again, and the crash output is in `journalctl -u` for that unit", "The server reboots", "systemd removes the unit file"]
+    answer: 1
+    explanation: on-failure restarts after a non-zero exit or a crash by signal. The journal keeps what the program printed before it died.
+  - id: gq.devlinux.4
+    stem: "`systemctl stop worker` takes 90 seconds and the log shows the process was killed. What is the most likely problem in the program?"
+    options: ["It does not handle SIGTERM, or handles it but never exits, so systemd waits for the stop timeout and then sends SIGKILL", "It prints too much", "It runs as a non-root user", "Its unit file lacks a Description"]
+    answer: 0
+    explanation: A well-behaved service catches SIGTERM, finishes its current work and exits promptly.
+  - id: gq.devlinux.5
+    stem: You want a CI system to log in to a server over SSH. What should the server's `~/.ssh/authorized_keys` contain?
+    options: ["The CI system's private key", "The server's own host key", "The CI system's public key; the private key stays in the CI secret store", "A password"]
+    answer: 2
+    explanation: The server only ever needs public keys. Private keys stay with whoever logs in, protected as secrets.
+  - id: gq.devlinux.6
+    stem: "From your laptop, `curl https://api.example.com/health` waits and finally exits with code 28. `dig +short api.example.com` returns an address. What does that suggest?"
+    options: ["The name does not exist", "The name resolves, but the connection or the response does not arrive in time: a firewall dropping packets, or a hung server", "The server returned 404", "Your SSH key is wrong"]
+    answer: 1
+    explanation: 28 is curl's timeout. A refused connection (7) would be quick; a DNS failure (6) would show before any connection.
+  - id: gq.devlinux.7
+    stem: "`df -h` shows / at 100%, but `du -sh /*` adds up to much less. You recently deleted a huge log file. What should you check?"
+    options: ["`lsof +L1`, for deleted files that a running process still holds open", "`free -h`", "`chmod -R 777 /var/log`", "`ss -ltn`"]
+    answer: 0
+    explanation: du cannot see deleted files, but their space is not freed until the process closes them. Restarting that process frees it.
+  - id: gq.devlinux.8
+    stem: Which setup stops an application's log file from filling the disk?
+    options: ["Deleting the log by hand when the disk is full", "A logrotate rule with size or daily rotation, a rotate count and compression (or logging to the journal, which has its own limits)", "Making the log file read-only", "Moving the log to /tmp"]
+    answer: 1
+    explanation: Rotation keeps a bounded number of old copies and removes the oldest automatically.

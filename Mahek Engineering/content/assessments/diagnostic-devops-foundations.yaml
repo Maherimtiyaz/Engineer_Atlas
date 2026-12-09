@@ -1,0 +1,137 @@
+id: assessment.diagnostic.devops-foundations
+kind: diagnostic
+path: path.devops-foundations
+title: DevOps Foundations - diagnostic
+intro: About 25 minutes. Linux, Docker, CI/CD, cloud basics and monitoring; skip what you clearly know.
+questions:
+  - id: dq.devops.1
+    stage: stage.devops.linux
+    stem: What does `ss -ltnp` show?
+    options: ["Open files", "The routing table", "Listening TCP sockets with port numbers and the processes that own them", "Disk usage per folder"]
+    answer: 2
+    explanation: -l listening, -t TCP, -n numeric ports, -p process. You see other users' processes only as root.
+  - id: dq.devops.2
+    stage: stage.devops.linux
+    stem: Which unit file setting makes systemd start a crashed service again?
+    options: ["`Restart=on-failure`", "`WantedBy=multi-user.target`", "`After=network-online.target`", "`User=app`"]
+    answer: 0
+    explanation: WantedBy decides start at boot, After orders start-up, User picks the account.
+  - id: dq.devops.3
+    stage: stage.devops.linux
+    stem: You deleted a large log file but the disk is still full. What is the most likely reason?
+    options: ["The disk needs to be defragmented", "rm keeps a copy in /tmp", "Log files cannot be deleted", "A running process still has the deleted file open, so its space is not freed yet"]
+    answer: 3
+    explanation: "`lsof +L1` finds such files; restarting the process frees the space."
+  - id: dq.devops.4
+    stage: stage.devops.docker
+    stem: What is the difference between an image and a container?
+    options: ["None", "An image is a read-only template made of layers; a container is a running (or stopped) instance of it with its own writable layer", "A container is a compressed image", "Images run on Linux, containers on Windows"]
+    answer: 1
+    explanation: Many containers can run from one image; each gets its own writable layer, which is removed with the container.
+  - id: dq.devops.5
+    stage: stage.devops.docker
+    stem: Why use a named volume for a PostgreSQL container's data folder?
+    options: ["It makes queries faster", "The data survives when the container is removed and recreated, for example on an upgrade", "PostgreSQL refuses to start without one", "It encrypts the data"]
+    answer: 1
+    explanation: Without it, data lives in the container's writable layer or an unnamed volume that nothing reattaches.
+  - id: dq.devops.6
+    stage: stage.devops.docker
+    stem: In a Compose file, how does the web service reach the database service called db?
+    options: ["Through localhost", "Only through a published port on the host", "Through the host name db, resolved on the project's network", "It cannot; services are isolated"]
+    answer: 2
+    explanation: Compose puts all services on one network where each service name resolves to its container.
+  - id: dq.devops.7
+    stage: stage.devops.cicd
+    stem: "What does `needs: test` on a job do in GitHub Actions?"
+    options: ["Starts the job only after the test job succeeds, and skips it if test fails", "Runs the job inside the test job", "Copies the test job's files", "Retries the test job"]
+    answer: 0
+    explanation: Without needs, jobs in a workflow run in parallel.
+  - id: dq.devops.8
+    stage: stage.devops.cicd
+    stem: Where should a deployment token used by a workflow be stored?
+    options: ["In the workflow YAML", "In the README", "In a committed .env file", "In a GitHub secret, ideally an environment secret, passed to the one step that needs it"]
+    answer: 3
+    explanation: Secrets are encrypted, masked in logs and withheld from pull requests from forks.
+  - id: dq.devops.9
+    stage: stage.devops.cicd
+    stem: What is a common, safe way to start a production release with GitHub Actions?
+    options: ["Every commit to any branch deploys", "Editing files directly on the server", "Pushing a version tag such as v1.4.0 starts a workflow that tests, publishes a versioned image and creates a release", "Running the workflow from a fork"]
+    answer: 2
+    explanation: Tags mark the exact commit and version being released, and the workflow makes every release the same.
+  - id: dq.devops.10
+    stage: stage.devops.cloud
+    stem: Why run two copies of a service in two availability zones instead of one zone?
+    options: ["A failure of one zone (power, network) leaves the other copy serving traffic", "It halves the bill", "Zones are required by law", "It makes each request faster"]
+    answer: 0
+    explanation: Zones in a region are separate data centres with independent power and networking.
+  - id: dq.devops.11
+    stage: stage.devops.cloud
+    stem: What does least privilege mean for a cloud service account used by a deployment?
+    options: ["It gets administrator rights to avoid errors", "It gets only the permissions that deployment needs, on only the resources it touches", "It has no permissions at all", "It shares a password with a person"]
+    answer: 1
+    explanation: A leaked credential with narrow permissions does far less damage than an administrator key.
+  - id: dq.devops.12
+    stage: stage.devops.cloud
+    stem: What is infrastructure as code?
+    options: ["Writing application code on a cloud VM", "A programming language", "Clicking through the cloud console carefully", "Describing servers, networks and other resources in files kept in version control, and creating or changing them with a tool from those files"]
+    answer: 3
+    explanation: Changes are reviewed like code, repeatable, and the files show what exists.
+  - id: dq.devops.13
+    stage: stage.devops.monitoring
+    stem: What is the difference between a log and a metric?
+    options: ["A log records individual events with details; a metric is a number measured over time, such as requests per second or error rate", "They are the same", "Metrics are only for databases", "Logs are only for errors"]
+    answer: 0
+    explanation: Metrics show trends cheaply and drive alerts; logs explain what happened in a single case.
+  - id: dq.devops.14
+    stage: stage.devops.monitoring
+    stem: Why log in JSON with fields such as level, request_id and route instead of free text?
+    options: ["JSON is smaller", "Free text is not allowed", "Log tools can filter and group by field, for example every line of one request", "It hides errors"]
+    answer: 2
+    explanation: Structured logs turn searching into queries instead of fragile text matching.
+  - id: dq.devops.15
+    stage: stage.devops.monitoring
+    stem: Which alert is most useful to wake someone up?
+    options: ["CPU above 50% for one minute", "Any single error in the logs", "Disk usage changed", "Users are affected: for example the error rate of the API above 5% for 10 minutes"]
+    answer: 3
+    explanation: Page on symptoms users feel, held long enough to avoid noise; send causes such as high CPU to a dashboard or a ticket.
+coding:
+  - id: dc.devops.1
+    stage: stage.devops.linux
+    title: A port and HTTP check
+    prompt: >
+      Write `check_service.py HOST PORT PATH` that first checks whether a TCP connection to HOST:PORT opens
+      within 2 seconds (`socket.create_connection`), then requests `http://HOST:PORT/PATH` with
+      `urllib.request` and prints one of `ok`, `refused`, `timeout`, `dns-failure` or `http-error CODE`,
+      exiting with 0 only for a 2xx status. Test it against `python3 -m http.server`.
+    solved_when: Your script reports `ok` for a running server, `http-error 404` for a missing path, `refused` for a closed port and `dns-failure` for a name that does not resolve, with the right exit codes.
+  - id: dc.devops.2
+    stage: stage.devops.docker
+    title: A multi-stage Dockerfile
+    prompt: >
+      Containerise a small Python app that has one runtime dependency and pytest tests. Write a Dockerfile with
+      a dependency stage, a test stage that runs pytest and a runtime stage that runs as a non-root user and
+      contains neither pytest nor the tests.
+    solved_when: "`docker build --target test .` fails when a test fails, the runtime image runs the app, and `docker run --rm IMAGE python -c 'import pytest'` fails with ModuleNotFoundError."
+  - id: dc.devops.3
+    stage: stage.devops.cicd
+    title: A CI workflow with a matrix
+    prompt: >
+      Write a GitHub Actions workflow that runs on pushes to main and on pull requests, lints first, then
+      tests on two Python versions with a matrix, and builds a Docker image only on pushes to main.
+    solved_when: actionlint reports no problems, the image job has both `needs` and an `if` on the event, and you can state how many jobs one push creates.
+  - id: dc.devops.4
+    stage: stage.devops.cloud
+    title: Settings from the environment
+    prompt: >
+      Write `settings.py` with a function that reads `DATABASE_URL` (required), `APP_ENV` (default `dev`) and
+      `PORT` (default 8000, must be an integer between 1 and 65535) from environment variables, so the same
+      container image can run unchanged on a laptop and in the cloud. Add pytest tests using `monkeypatch`.
+    solved_when: A missing DATABASE_URL or a bad PORT raises a clear error at startup, the defaults apply when variables are unset, and all tests pass.
+  - id: dc.devops.5
+    stage: stage.devops.monitoring
+    title: Error rate from a log
+    prompt: >
+      Given a log file with one JSON object per line, each with `route`, `status` and `duration_ms`, write a
+      Python script that prints, per route, the number of requests, the share of 5xx responses and the
+      slowest duration, and exits with 1 if any route's 5xx share is above a limit given on the command line.
+    solved_when: Your script skips malformed lines with a warning, prints correct numbers for a small sample you write by hand, and its exit code changes when you lower the limit below the worst route's error share.

@@ -1,0 +1,50 @@
+id: assessment.gate.devops.cicd
+kind: stage_gate
+title: Stage check - CI/CD and GitHub Actions
+intro: >
+  Eight questions on this stage: what CI is for, triggers, the job graph, matrices, caching, secrets,
+  environments and tag-driven releases.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.devcicd.1
+    stem: A team's tests pass on developers' laptops but sometimes fail in CI. What is CI showing them?
+    options: ["That CI is broken and should be turned off", "That GitHub is slow", "That the tests depend on something about the laptops (installed packages, files, services, order) that a clean machine does not have", "Nothing useful"]
+    answer: 2
+    explanation: CI starts from a fresh checkout every time, which exposes hidden dependencies. Pin versions and make tests self-contained.
+  - id: gq.devcicd.2
+    stem: Which trigger adds a "Run workflow" button with typed inputs?
+    options: ["workflow_dispatch", "schedule", "pull_request", "push with paths"]
+    answer: 0
+    explanation: Inputs are read in the workflow as `inputs.NAME`.
+  - id: gq.devcicd.3
+    stem: "A matrix has `python-version: [\"3.12\", \"3.13\"]` and `os: [ubuntu-latest, macos-latest, windows-latest]`, with no include or exclude. How many jobs run?"
+    options: ["2", "3", "5", "6"]
+    answer: 3
+    explanation: Every combination runs once, so 2 times 3.
+  - id: gq.devcicd.4
+    stem: The deploy job should run only after both lint and test succeed, and only for pushes to main. Which fits?
+    options: ["`if: always()`", "`needs: [lint, test]` and `if: github.ref == 'refs/heads/main' && github.event_name == 'push'`", "`needs: deploy` in lint and test", "A separate workflow with no conditions"]
+    answer: 1
+    explanation: "`needs` orders jobs and skips the deploy if either fails; `if` adds the branch and event condition."
+  - id: gq.devcicd.5
+    stem: What should a pip cache key be built from?
+    options: ["The date, so it refreshes daily", "The runner OS, the Python version and a hash of the requirements files, so it changes exactly when the dependencies change", "The commit SHA", "A fixed string"]
+    answer: 1
+    explanation: A key from the commit SHA would miss on every commit; a fixed key would never pick up new dependencies.
+  - id: gq.devcicd.6
+    stem: A step prints a secret by mistake and the log shows `***`. Is everything fine?
+    options: ["Yes, masking makes printing secrets safe", "Yes, logs are private to everyone", "No; treat it as a mistake to fix, and rotate the secret if it may have been exposed in any other form, because masking only hides exact matches", "No, GitHub deletes the secret automatically"]
+    answer: 2
+    explanation: Masking is a safety net. Never print secrets; pass them through env only to the step that uses them.
+  - id: gq.devcicd.7
+    stem: A pull request from a fork changes a workflow to send `secrets.DEPLOY_TOKEN` to an outside server. What happens on a normal `pull_request` run?
+    options: ["Workflows run for pull requests from forks do not receive repository secrets, so there is nothing to send", "The token is sent", "GitHub deletes the fork", "The workflow is not allowed to run any steps"]
+    answer: 0
+    explanation: This is why deployment secrets live in protected environments and are used only on trusted events such as pushes to main or tags.
+  - id: gq.devcicd.8
+    stem: Production runs image tag 2.3.0, and 2.4.0 has a serious bug. With a tag-driven release workflow that publishes immutable version tags, what is the fastest safe rollback?
+    options: ["Rebuild 2.3.0 from memory", "Delete the 2.4.0 tag and hope", "Push a new image under the 2.4.0 tag", "Deploy the existing 2.3.0 image again, then fix forward with 2.4.1"]
+    answer: 3
+    explanation: The old image is still in the registry, unchanged. Overwriting a version tag would make it impossible to know what is running.

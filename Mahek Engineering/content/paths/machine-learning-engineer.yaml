@@ -1,0 +1,51 @@
+id: path.machine-learning-engineer
+title: Machine Learning Engineer
+summary: From the maths and data skills behind ML to classical models, deep learning with PyTorch, and NLP with Transformers.
+diagnostic: assessment.diagnostic.machine-learning-engineer
+stages:
+  - id: stage.mle.math
+    title: Maths and statistics
+    gate: assessment.gate.mle.math
+    topics: [Mathematics for ML, Statistics and probability]
+    items:
+      - {type: lesson, ref: lesson.mle.vectors-matrices-numpy}
+      - {type: lesson, ref: lesson.mle.derivatives-gradient-descent}
+      - {type: lesson, ref: lesson.mle.probability-sampling-splits}
+  - id: stage.mle.data
+    title: NumPy, Pandas and EDA
+    gate: assessment.gate.mle.data
+    topics: [NumPy, Pandas, Data analysis, Exploratory data analysis, Data preprocessing]
+    items:
+      - {type: lesson, ref: lesson.mle.numpy-arrays-vectorisation}
+      - {type: lesson, ref: lesson.mle.pandas-clean-group-join}
+      - {type: lesson, ref: lesson.mle.eda-and-preprocessing}
+  - id: stage.mle.classical
+    title: Classical machine learning
+    gate: assessment.gate.mle.classical
+    topics: [Feature engineering, Supervised learning, Unsupervised learning, Model evaluation]
+    items:
+      - {type: lesson, ref: lesson.mle.linear-logistic-regression}
+      - {type: lesson, ref: lesson.mle.pipelines-cv-leakage}
+      - {type: lesson, ref: lesson.mle.trees-forests-kmeans}
+  - id: stage.mle.deep
+    title: Deep learning and PyTorch
+    gate: assessment.gate.mle.deep
+    topics: [Deep learning, Neural networks, PyTorch]
+    items:
+      - {type: lesson, ref: lesson.mle.numpy-neural-net-backprop}
+      - {type: lesson, ref: lesson.mle.pytorch-training-loop}
+      - {type: lesson, ref: lesson.mle.training-practice-early-stopping}
+  - id: stage.mle.nlp
+    title: NLP and Transformers
+    gate: assessment.gate.mle.nlp
+    topics: [NLP, Transformers, Generative AI]
+    items:
+      - {type: lesson, ref: lesson.mle.text-preprocessing-tfidf}
+      - {type: lesson, ref: lesson.mle.embeddings-attention}
+      - {type: lesson, ref: lesson.mle.generating-text-sampling}
+  - id: stage.mle.capstone
+    title: Capstone ML project
+    topics: [Machine learning projects]
+    capstone: true
+    items:
+      - {type: project, ref: project.ml.house-prices}

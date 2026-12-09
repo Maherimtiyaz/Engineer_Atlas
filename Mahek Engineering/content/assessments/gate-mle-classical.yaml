@@ -1,0 +1,54 @@
+id: assessment.gate.mle.classical
+kind: stage_gate
+title: Stage check - Classical machine learning
+intro: >
+  Eight questions on this stage: the scikit-learn workflow, linear and logistic regression, metrics, pipelines
+  and feature engineering, cross-validation, data leakage, trees, random forests and k-means.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.mleclass.1
+    stem: A house-price model has test MAE 41,000. A DummyRegressor that always predicts the mean has test MAE 40,000. What should you conclude?
+    options: ["The model is good because MAE is small compared with house prices", "The model is worse than predicting the average, so it has learned nothing useful yet", "MAE is the wrong metric for regression", "The baseline must have leaked the test set"]
+    answer: 1
+    explanation: A model only earns its place by beating the baseline. Here it does not, whatever the absolute numbers look like.
+  - id: gq.mleclass.2
+    stem: A screening test must miss as few sick patients as possible, even if it flags some healthy ones. Which metric for the "sick" class matters most?
+    options: ["Precision", "Recall", "Accuracy", "R2"]
+    answer: 1
+    explanation: Recall is the share of truly sick patients the model finds. Missed sick patients are false negatives, which recall counts.
+  - id: gq.mleclass.3
+    stem: Which code prevents the scaler from learning anything from the test folds during cross-validation?
+    options:
+      - "`X = StandardScaler().fit_transform(X)` then `cross_val_score(LogisticRegression(), X, y, cv=5)`"
+      - "`cross_val_score(make_pipeline(StandardScaler(), LogisticRegression()), X, y, cv=5)`"
+      - "`StandardScaler().fit(X_test)` before cross-validation"
+      - "Scaling after cross-validation has finished"
+    answer: 1
+    explanation: Inside a pipeline the scaler is refitted on each fold's training rows only, so the test fold stays unseen.
+  - id: gq.mleclass.4
+    stem: Model A has 5-fold accuracy 0.871 +/- 0.03 and model B 0.865 +/- 0.03, on the same folds. What is the fairest reading?
+    options: ["A is clearly better", "The difference is much smaller than the fold-to-fold spread, so the evidence does not separate them; prefer the simpler or cheaper one", "B is better because its mean is lower", "Cross-validation cannot compare models"]
+    answer: 1
+    explanation: A gap of 0.006 inside a spread of 0.03 could come from the split alone.
+  - id: gq.mleclass.5
+    stem: A loan model uses the feature "number of missed payments in the 6 months after the loan was approved". Cross-validation looks excellent. What is the problem?
+    options: ["Too many features", "Target leakage: the feature describes the future the model is meant to predict, so it is not available at decision time", "The feature needs one-hot encoding", "Nothing, it is a strong feature"]
+    answer: 1
+    explanation: Only use information that exists at the moment the prediction is made.
+  - id: gq.mleclass.6
+    stem: As max_depth of a decision tree grows from 2 to unlimited, training accuracy rises to 1.00 while test accuracy rises, peaks and then falls. What is happening at large depths?
+    options: ["Underfitting", "Overfitting: the tree is fitting the noise in the training rows", "Data leakage", "The test set is too large"]
+    answer: 1
+    explanation: Choose the depth (or leaf size) with cross-validation at the point where held-out accuracy is best.
+  - id: gq.mleclass.7
+    stem: Which change would you expect to reduce the overfitting of a single unlimited-depth decision tree the most?
+    options: ["Train it on the test set too", "Replace it with a random forest of a few hundred trees, each on a bootstrap sample with random feature choices", "Scale the features", "Remove the random_state"]
+    answer: 1
+    explanation: Averaging many different trees cancels much of each tree's noise. Trees do not need scaled features.
+  - id: gq.mleclass.8
+    stem: You run k-means on customers with columns "age" (20 to 70) and "yearly spend" (1,000 to 500,000) without scaling. What will happen?
+    options: ["Both columns count equally", "Distances, and so the clusters, will be decided almost entirely by yearly spend", "k-means will refuse to run", "Age will dominate because it comes first"]
+    answer: 1
+    explanation: k-means compares Euclidean distances, so the column with the largest range wins. Scale first, for example with StandardScaler.

@@ -1,0 +1,18 @@
+id: course.sec.agents
+title: Secure agents and tools
+track: ai-engineering
+level: advanced
+summary: Make agent tools safe when the model is fooled - narrow tools with strict arguments, approval for risky actions, timeouts and sandboxes, audit logs, a threat model and an attack suite that prepares the red-team capstone.
+chapters:
+  - id: chapter.sec.agents.tools
+    title: Least-privilege tools
+    lessons:
+      - lesson.sec.agent-least-privilege-tools
+  - id: chapter.sec.agents.approval-sandbox
+    title: Approval, timeouts and sandboxes
+    lessons:
+      - lesson.sec.agent-approval-sandbox
+  - id: chapter.sec.agents.audit-threats
+    title: Audit logs, threat models and attack suites
+    lessons:
+      - lesson.sec.agent-audit-threat-model

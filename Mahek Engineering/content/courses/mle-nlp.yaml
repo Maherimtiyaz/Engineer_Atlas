@@ -1,0 +1,18 @@
+id: course.mle.nlp
+title: NLP and Transformers
+track: ai-ml
+level: intermediate
+summary: Turn text into features for a classic classifier, build attention and a Transformer block in NumPy, and generate text token by token with greedy decoding, temperature and top-k sampling.
+chapters:
+  - id: chapter.mle.nlp.text
+    title: Text as features
+    lessons:
+      - lesson.mle.text-preprocessing-tfidf
+  - id: chapter.mle.nlp.transformers
+    title: Embeddings, attention and Transformers
+    lessons:
+      - lesson.mle.embeddings-attention
+  - id: chapter.mle.nlp.generation
+    title: Pre-trained models and text generation
+    lessons:
+      - lesson.mle.generating-text-sampling

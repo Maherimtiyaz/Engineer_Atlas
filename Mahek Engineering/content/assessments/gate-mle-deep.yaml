@@ -1,0 +1,54 @@
+id: assessment.gate.mle.deep
+kind: stage_gate
+title: Stage check - Deep learning and PyTorch
+intro: >
+  Eight questions on this stage: a neural network and backpropagation from scratch, PyTorch tensors, autograd,
+  nn.Module and the training loop, and training practice - batches, learning rate, validation and early stopping.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.mledeep.1
+    stem: In a layer `h = X @ W + b`, X has shape (64, 20) and h must have shape (64, 128). What shape is W?
+    options: ["(64, 128)", "(20, 128)", "(128, 20)", "(64, 20)"]
+    answer: 1
+    explanation: (64, 20) @ (20, 128) gives (64, 128). The bias has shape (128,) or (1, 128) and is broadcast over the rows.
+  - id: gq.mledeep.2
+    stem: What does backpropagation compute?
+    options: ["The network's predictions", "The gradient of the loss with respect to every parameter, by applying the chain rule from the loss back to the inputs", "The best learning rate", "The validation accuracy"]
+    answer: 1
+    explanation: The optimiser then uses those gradients to update the parameters.
+  - id: gq.mledeep.3
+    stem: Your hand-written gradient for one weight is 0.0420, and the finite-difference estimate (loss(w+eps) - loss(w-eps)) / (2*eps) is 0.0210. What is the most likely explanation?
+    options: ["Finite differences are unreliable, trust backprop", "The backward pass has a bug, for example a missing or doubled factor", "The learning rate is too high", "The model is overfitting"]
+    answer: 1
+    explanation: A correct backward pass matches the numeric estimate to several digits. An exact factor of 2 often means a derivative was counted twice or a 1/2 was dropped.
+  - id: gq.mledeep.4
+    stem: Put the training loop in the right order.
+    options:
+      - "backward, zero_grad, forward, step, loss"
+      - "forward, loss, zero_grad, backward, step"
+      - "zero_grad, step, forward, loss, backward"
+      - "forward, step, loss, backward, zero_grad"
+    answer: 1
+    explanation: Compute predictions and loss, clear old gradients, backpropagate, then update. zero_grad may also come first, but it must come before backward.
+  - id: gq.mledeep.5
+    stem: "`x = torch.tensor(2.0, requires_grad=True); y = x ** 3; y.backward()`. What is `x.grad`?"
+    options: ["8.0", "12.0", "6.0", "3.0"]
+    answer: 1
+    explanation: dy/dx = 3x^2 = 12 at x = 2. Autograd computes it from the recorded operations.
+  - id: gq.mledeep.6
+    stem: A model ends in `nn.Sigmoid()` and is trained with `nn.BCEWithLogitsLoss()`. What is wrong?
+    options: ["Nothing", "The sigmoid is applied twice, because BCEWithLogitsLoss already applies one to its input; remove it from the model", "BCEWithLogitsLoss only works on GPUs", "The model needs a softmax as well"]
+    answer: 1
+    explanation: The "with logits" loss expects raw scores. Apply a sigmoid yourself only when you want probabilities at prediction time.
+  - id: gq.mledeep.7
+    stem: With Adam at lr=1e-3 validation loss is lowest at epoch 7. Training continues to epoch 200, training loss reaches almost 0 and validation loss climbs steeply. Which weights should you ship?
+    options: ["Epoch 200, because training loss is lowest", "Epoch 7, saved by early stopping, because it had the lowest validation loss", "Any epoch, they are equivalent", "Epoch 1, because it has seen the least data"]
+    answer: 1
+    explanation: Validation loss estimates performance on new data. After epoch 7 the network is memorising the training rows.
+  - id: gq.mledeep.8
+    stem: You report the test accuracy of the epoch with the best TEST accuracy out of 50 epochs. Why is that number too optimistic?
+    options: ["It is not; test accuracy is always honest", "You used the test set to choose the model, so it is no longer unseen data; choose with a validation set and measure the test set once", "Accuracy is never a good metric", "50 epochs is too few"]
+    answer: 1
+    explanation: Picking the best of many tries on a set fits that set. That is what the validation set is for.

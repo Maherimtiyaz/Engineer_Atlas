@@ -1,0 +1,18 @@
+id: course.pai.cost
+title: Cost and latency in production
+track: ai-engineering
+level: intermediate
+summary: Measure what each AI request costs and how long it takes, cut both with caching, batching and smaller models, and cap them with timeouts, rate limits and budgets that alert.
+chapters:
+  - id: chapter.pai.cost.measure
+    title: Measuring cost and latency
+    lessons:
+      - lesson.pai.cost-latency-metrics
+  - id: chapter.pai.cost.reduce
+    title: Spending less per request
+    lessons:
+      - lesson.pai.caching-batching-routing
+  - id: chapter.pai.cost.limits
+    title: Limits and alerts
+    lessons:
+      - lesson.pai.timeouts-limits-budgets

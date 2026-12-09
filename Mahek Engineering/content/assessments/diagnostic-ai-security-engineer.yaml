@@ -1,0 +1,134 @@
+id: assessment.diagnostic.ai-security-engineer
+kind: diagnostic
+path: path.ai-security-engineer
+title: AI Security Engineer - diagnostic
+intro: About 25 minutes. Web security, the OWASP Top 10, LLM risks and secure agents; skip what you clearly know.
+questions:
+  - id: dq.sec.1
+    stage: stage.sec.web
+    stem: What does the `HttpOnly` cookie attribute do?
+    options: ["Sends the cookie over HTTP only, never HTTPS", "Stops JavaScript on the page from reading the cookie", "Stops the cookie being sent to other sites", "Makes the cookie expire when the tab closes"]
+    answer: 1
+    explanation: It limits what an XSS bug can steal. `Secure` keeps the cookie on HTTPS and `SameSite` controls cross-site sending.
+  - id: dq.sec.2
+    stage: stage.sec.web
+    stem: Which two URLs have the same origin?
+    options: ["http://shop.example and https://shop.example", "https://shop.example/a and https://shop.example/b?x=1", "https://shop.example and https://api.shop.example", "https://shop.example:8443 and https://shop.example"]
+    answer: 1
+    explanation: Origin is scheme, host and port. The path and query do not count.
+  - id: dq.sec.3
+    stage: stage.sec.web
+    stem: What is cross-site request forgery (CSRF)?
+    options: ["Reading another site's responses with JavaScript", "Another site causing a logged-in user's browser to send a state-changing request that the server trusts because of the cookie", "Guessing passwords", "Injecting SQL through a form"]
+    answer: 1
+    explanation: Defences include SameSite cookies, Origin checks and CSRF tokens.
+  - id: dq.sec.4
+    stage: stage.sec.web
+    stem: What does a Content Security Policy mainly protect against?
+    options: ["SQL injection", "Scripts and other content from unexpected sources running in your page, which limits the damage of XSS", "Slow database queries", "Weak passwords"]
+    answer: 1
+    explanation: It is a second layer. Output encoding is still the main fix for XSS.
+  - id: dq.sec.5
+    stage: stage.sec.owasp
+    stem: Which risk is first in the OWASP Top 10?
+    options: ["Broken Access Control", "Cross-site scripting", "Weak passwords", "Denial of service"]
+    answer: 0
+    explanation: Broken access control, such as IDOR, is first on the list.
+  - id: dq.sec.6
+    stage: stage.sec.owasp
+    stem: "`GET /invoices/{id}` checks the login, then loads the invoice by id alone. What is the bug?"
+    options: ["SQL injection", "An insecure direct object reference: any logged-in user can read any invoice by changing the id", "XSS", "None"]
+    answer: 1
+    explanation: The query must also check that the invoice belongs to the caller.
+  - id: dq.sec.7
+    stage: stage.sec.owasp
+    stem: What is the reliable fix for SQL injection in Python database code?
+    options: ["Strip quotes from input", "Pass values as query parameters with placeholders", "Limit input length", "Use only GET requests"]
+    answer: 1
+    explanation: The SQL text stays fixed and values travel separately.
+  - id: dq.sec.8
+    stage: stage.sec.owasp
+    stem: A "preview this URL" feature lets users make the server fetch `http://169.254.169.254/`. What is this called?
+    options: ["CSRF", "Server-side request forgery (SSRF)", "Clickjacking", "Open redirect"]
+    answer: 1
+    explanation: The server fetches internal addresses the user could not reach. An exact host allowlist is the usual fix.
+  - id: dq.sec.9
+    stage: stage.sec.llm
+    stem: What is indirect prompt injection?
+    options: ["A user typing rude prompts", "Instructions hidden in content the model reads, such as a web page, email or document, that try to change what the model does", "A model forgetting its instructions after a long chat", "Sending too many tokens"]
+    answer: 1
+    explanation: The attacker never talks to the model directly; the payload rides in on data the app feeds it.
+  - id: dq.sec.10
+    stage: stage.sec.llm
+    stem: Is a system prompt such as "Never reveal the admin password" a reliable security control?
+    options: ["Yes, models always obey system prompts", "No; prompts can be overridden or leaked, so secrets must not be in the prompt and permissions must be enforced in code", "Yes, if written in capital letters", "Only for small models"]
+    answer: 1
+    explanation: Treat the prompt as guidance, not a boundary. Anything the model can see may come out in its answer.
+  - id: dq.sec.11
+    stage: stage.sec.llm
+    stem: A chat app inserts the model's reply into its web page as raw HTML. Why is that dangerous?
+    options: ["It is slow", "Injected instructions can make the model output a script or tracking image, which then runs or loads in the user's browser (XSS or data leaks)", "HTML cannot show text", "Models never output HTML"]
+    answer: 1
+    explanation: Model output is untrusted input. Encode it, or render a safe subset, just like user text.
+  - id: dq.sec.12
+    stage: stage.sec.llm
+    stem: Which list collects the main risks of applications built on large language models?
+    options: ["The OWASP Top 10 for LLM Applications", "The CVE list", "PEP 8", "The HTTP status codes"]
+    answer: 0
+    explanation: It names risks such as prompt injection, sensitive information disclosure, improper output handling and excessive agency.
+  - id: dq.sec.13
+    stage: stage.sec.agents
+    stem: An agent has a `run_shell(cmd)` tool and reads web pages. Which design is safest?
+    options: ["Give it full shell access, the model will be careful", "Replace the shell with narrow tools that each do one allowed action with validated arguments, and ask a human before anything destructive", "Tell the model in the prompt not to run dangerous commands", "Log the commands and review them monthly"]
+    answer: 1
+    explanation: Least privilege and human approval limit what an injected instruction can make the agent do.
+  - id: dq.sec.14
+    stage: stage.sec.agents
+    stem: How should an agent treat the text returned by a tool, such as a fetched web page?
+    options: ["As trusted instructions", "As untrusted data that may contain injected instructions, never as permission to do more", "As system prompt text", "It should ignore tool results"]
+    answer: 1
+    explanation: Tool output is one of the main paths for indirect prompt injection.
+  - id: dq.sec.15
+    stage: stage.sec.agents
+    stem: What does "excessive agency" mean for an LLM agent?
+    options: ["The model answers too slowly", "The agent has more tools, permissions or autonomy than its task needs, so a manipulated model can do real damage", "The agent asks the user too many questions", "The agent uses too many tokens"]
+    answer: 1
+    explanation: Remove tools it does not need, scope credentials narrowly and keep a human in the loop for high-impact actions.
+  - id: dq.sec.16
+    stage: stage.sec.agents
+    stem: Where should the check "may this user delete this file?" live in an agent system?
+    options: ["In the system prompt", "In the tool's own code, using the real user's permissions, whatever the model asks for", "In the model's memory", "Nowhere, agents are trusted"]
+    answer: 1
+    explanation: The model only proposes a call. The code that executes it must enforce authorization.
+coding:
+  - id: dc.sec.1
+    stage: stage.sec.web
+    title: Protect a form against CSRF
+    prompt: >
+      Write a small FastAPI app with a cookie session and a `POST /email` endpoint. Refuse the request with 403
+      unless the Origin header (when present) is your own origin and an `X-CSRF-Token` header matches a random
+      token stored in the session. Write pytest tests for the refusals and for the allowed case.
+    solved_when: Tests show 403 for a foreign Origin, a missing token and a wrong token, 200 for the right token, and the token is compared with `secrets.compare_digest`.
+  - id: dc.sec.2
+    stage: stage.sec.owasp
+    title: Fix an injectable search
+    prompt: >
+      Write `search(db, term)` with sqlite3 that returns visible products whose name contains `term`. First
+      write it with an f-string and show that `' OR 1=1 --` returns hidden rows; then fix it with a placeholder.
+    solved_when: A parametrized pytest test sends at least two injection strings to the fixed function and shows that no hidden row and no other table's data comes back, while a normal search still works.
+  - id: dc.sec.3
+    stage: stage.sec.llm
+    title: Encode model output before showing it
+    prompt: >
+      Write `render_reply(text)` that turns a model's reply into safe HTML for a chat page: HTML-encode it,
+      keep line breaks as `<br>`, and do not load any image or link from the reply. Test it with a reply
+      containing a script tag and a markdown image pointing to an outside URL. No model call is needed.
+    solved_when: Tests show the script tag is escaped, no `<img` or `<a` tag appears in the output, and ordinary text with line breaks is kept.
+  - id: dc.sec.4
+    stage: stage.sec.agents
+    title: A tool that enforces its own rules
+    prompt: >
+      Write a `read_file(path, user)` tool for an agent that only reads files under that user's own folder,
+      rejects `..` and absolute paths that escape it, and returns an error string instead of raising. Test it
+      without any model.
+    solved_when: Tests show a file in the user's folder is read, and `../other/secret.txt`, an absolute path and a symlink pointing outside are all refused.

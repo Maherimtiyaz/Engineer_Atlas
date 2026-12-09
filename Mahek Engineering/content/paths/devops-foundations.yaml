@@ -1,0 +1,51 @@
+id: path.devops-foundations
+title: DevOps Foundations
+summary: "The operations side of shipping software: Linux, containers, CI/CD with GitHub Actions, cloud basics, and monitoring and logging."
+diagnostic: assessment.diagnostic.devops-foundations
+stages:
+  - id: stage.devops.linux
+    title: Linux for operations
+    gate: assessment.gate.devops.linux
+    topics: [Linux, Shell fundamentals]
+    items:
+      - {type: lesson, ref: lesson.sef.shell.navigation-files-permissions}
+      - {type: lesson, ref: lesson.sef.shell.pipes-redirection-search}
+      - {type: lesson, ref: lesson.sef.shell.processes-env-scripts}
+      - {type: lesson, ref: lesson.devops.services-and-supervision}
+      - {type: lesson, ref: lesson.devops.ssh-and-network-tools}
+      - {type: lesson, ref: lesson.devops.disks-filesystems-logs}
+  - id: stage.devops.docker
+    title: Docker and containers
+    gate: assessment.gate.devops.docker
+    topics: [Docker, Containers]
+    items:
+      - {type: lesson, ref: lesson.backend.deploy.containerise-fastapi}
+      - {type: lesson, ref: lesson.devops.docker-images-multistage}
+      - {type: lesson, ref: lesson.devops.docker-volumes-networks}
+      - {type: lesson, ref: lesson.devops.docker-compose-postgres}
+  - id: stage.devops.cicd
+    title: CI/CD and GitHub Actions
+    gate: assessment.gate.devops.cicd
+    topics: [CI/CD, GitHub Actions]
+    items:
+      - {type: lesson, ref: lesson.backend.deploy.ci-github-actions}
+      - {type: lesson, ref: lesson.devops.actions-triggers-jobs-matrix}
+      - {type: lesson, ref: lesson.devops.actions-cache-secrets-environments}
+      - {type: lesson, ref: lesson.devops.actions-release-workflow}
+  - id: stage.devops.cloud
+    title: Cloud basics
+    gate: assessment.gate.devops.cloud
+    topics: [Cloud fundamentals, Deployment]
+    items:
+      - {type: lesson, ref: lesson.devops.cloud-building-blocks}
+      - {type: lesson, ref: lesson.devops.cloud-iam-networking}
+      - {type: lesson, ref: lesson.devops.cloud-deploy-iac}
+  - id: stage.devops.monitoring
+    title: Monitoring and logging
+    gate: assessment.gate.devops.monitoring
+    topics: [Monitoring, Logging]
+    items:
+      - {type: lesson, ref: lesson.backend.deploy.logs-health-metrics}
+      - {type: lesson, ref: lesson.devops.prometheus-metrics}
+      - {type: lesson, ref: lesson.devops.log-aggregation}
+      - {type: lesson, ref: lesson.devops.slos-alerts-oncall}

@@ -1,0 +1,47 @@
+id: path.production-ai-engineer
+title: Production AI Engineer
+summary: "Run AI features in production: serve models and LLM apps, operate them with MLOps and LLMOps, guard them with evals, and control cost and latency."
+diagnostic: assessment.diagnostic.production-ai-engineer
+stages:
+  - id: stage.pai.serving
+    title: Serving models and LLM apps
+    gate: assessment.gate.pai.serving
+    topics: [Model serving, Deployment]
+    items:
+      - {type: lesson, ref: lesson.pai.serve-model-fastapi}
+      - {type: lesson, ref: lesson.pai.batching-and-concurrency}
+      - {type: lesson, ref: lesson.pai.llm-streaming-fallbacks}
+      - {type: lesson, ref: lesson.backend.deploy.containerise-fastapi}
+  - id: stage.pai.ops
+    title: MLOps and LLMOps
+    gate: assessment.gate.pai.ops
+    topics: [MLOps, LLMOps]
+    items:
+      - {type: lesson, ref: lesson.pai.reproducible-training}
+      - {type: lesson, ref: lesson.pai.experiment-tracking-mlflow}
+      - {type: lesson, ref: lesson.backend.deploy.ci-github-actions}
+      - {type: lesson, ref: lesson.pai.prompt-versions-canary}
+  - id: stage.pai.guardrails
+    title: Evals and guardrails
+    gate: assessment.gate.pai.guardrails
+    topics: [AI evaluations, Guardrails]
+    items:
+      - {type: lesson, ref: lesson.ai.evals.eval-sets-and-graders}
+      - {type: lesson, ref: lesson.pai.release-gates}
+      - {type: lesson, ref: lesson.pai.guardrail-checks}
+      - {type: lesson, ref: lesson.pai.human-review-feedback}
+  - id: stage.pai.cost
+    title: Cost and latency
+    gate: assessment.gate.pai.cost
+    topics: [Cost and latency, Observability]
+    items:
+      - {type: lesson, ref: lesson.ai.evals.logging-and-tracing}
+      - {type: lesson, ref: lesson.pai.cost-latency-metrics}
+      - {type: lesson, ref: lesson.pai.caching-batching-routing}
+      - {type: lesson, ref: lesson.pai.timeouts-limits-budgets}
+  - id: stage.pai.capstone
+    title: "Capstone: ship it"
+    topics: [Production engineering projects]
+    capstone: true
+    items:
+      - {type: project, ref: project.production.ship-it}

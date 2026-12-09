@@ -1,0 +1,15 @@
+id: course.mle.deep
+title: Deep learning and PyTorch
+track: ai-ml
+level: intermediate
+summary: Build a neural network and its backward pass in NumPy, then train networks in PyTorch with batches, a validation set and early stopping.
+chapters:
+  - id: chapter.mle.deep.from-scratch
+    title: A neural network from scratch
+    lessons:
+      - lesson.mle.numpy-neural-net-backprop
+  - id: chapter.mle.deep.pytorch
+    title: PyTorch and training practice
+    lessons:
+      - lesson.mle.pytorch-training-loop
+      - lesson.mle.training-practice-early-stopping

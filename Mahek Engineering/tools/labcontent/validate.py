@@ -302,6 +302,10 @@ def collect_errors(c: Content) -> list[str]:
             elif not present and part not in na:
                 errors.append(f"lesson '{lid}': template part '{part}' is missing "
                               "(fill it or list it in not_applicable)")
+        for key in ("objectives", "topics"):
+            if any(not isinstance(x, str) for x in le.get(key) or []):
+                errors.append(f"lesson '{lid}': every item in '{key}' must be text "
+                              "(quote an item that contains ': ')")
         if le.get("visual") and not le.get("visual_alt"):
             errors.append(f"lesson '{lid}': a 'visual' needs 'visual_alt' (a text description for screen readers)")
         if le.get("type") and le.get("type") not in LESSON_TYPES:

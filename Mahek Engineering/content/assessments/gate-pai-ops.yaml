@@ -1,0 +1,50 @@
+id: assessment.gate.pai.ops
+kind: stage_gate
+title: Stage check - MLOps and LLMOps
+intro: >
+  Eight questions on this stage: reproducible training, versioning data and models, experiment tracking and a
+  model registry, and releasing prompt changes with versions, regression checks and canaries. Pass mark: 6 of
+  8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.paiops.1
+    stem: A colleague retrains "the same model" and gets a different accuracy. Which record would let you find out why?
+    options: ["The model file only", "A manifest with the data hash, parameters, seeds, library versions and metrics of each run", "The name of the person who trained it", "The size of the model file"]
+    answer: 1
+    explanation: You can only explain a difference when you know every input of both runs.
+  - id: gq.paiops.2
+    stem: Which change does NOT make training more reproducible?
+    options: ["Passing `random_state` to the split and the model", "Hashing the data file and recording the hash", "Pinning library versions", "Training on whatever data is in the folder at the time, without recording it"]
+    answer: 3
+    explanation: Unrecorded data is the most common reason a model cannot be rebuilt.
+  - id: gq.paiops.3
+    stem: The version id of a model is a hash of its data hash, parameters and library version. The data changes but the metrics do not. What happens to the version?
+    options: ["It stays the same, because the metrics did not change", "It changes, because the model was built from different inputs", "It is deleted", "It depends on the time of day"]
+    answer: 1
+    explanation: A version identifies what made the model; metrics on one test set cannot tell all models apart.
+  - id: gq.paiops.4
+    stem: In MLflow, what does `mlflow.register_model(...)` add that a logged run does not have?
+    options: ["The run's metrics", "A named model with numbered versions (and aliases) that serving code can load by name", "A faster model", "The training data"]
+    answer: 1
+    explanation: Runs record experiments; the registry records the models you choose to use.
+  - id: gq.paiops.5
+    stem: Serving loads `models:/fraud@champion`. How do you roll back to the previous version?
+    options: ["Retrain the previous version", "Point the champion alias at the previous version, then reload or restart the service", "Delete the current version's run", "Edit the model file by hand"]
+    answer: 1
+    explanation: An alias is a movable label, so promotion and rollback are single, recorded changes.
+  - id: gq.paiops.6
+    stem: Which is the safest way to change a prompt that is already in production?
+    options: ["Edit the text of the current version in place", "Add a new version, run the regression check against the baseline in CI, then canary it to a small share of users", "Ship it to everyone and watch the logs", "Ask the model to rewrite its own prompt"]
+    answer: 1
+    explanation: A new version keeps history honest, CI catches known regressions, and the canary limits damage from unknown ones.
+  - id: gq.paiops.7
+    stem: The candidate prompt passes 9 of 10 eval cases and the stable prompt passed 9 of 10. What else must the CI check look at?
+    options: ["Nothing; the totals are equal", "Whether the candidate fails any case the stable version passed", "Only the length of the prompt", "Which developer wrote it"]
+    answer: 1
+    explanation: "Equal totals can hide a swap: one case fixed and another broken. Compare case by case against the baseline."
+  - id: gq.paiops.8
+    stem: Why assign canary users with a hash of the user id instead of a random number per request?
+    options: ["Hashes are cheaper to compute", "Each user stays on one version, so their experience is consistent and results per version are not mixed", "Random numbers are not allowed in Python", "It makes the canary larger"]
+    answer: 1
+    explanation: A stable bucket per user keeps the comparison clean and the experience consistent.

@@ -1,20 +1,21 @@
-# Popular Topics: the 10 categories and topic lists from the Phase 0 brief, §4 (wording unchanged).
+# Popular Topics: the 10 categories and topic lists from the Phase 0 brief, §4. Topics added later for the
+# Production AI Engineer and AI Security Engineer paths are appended at the end of their category's list.
 tracks:
   - id: python
     title: Python
     topics: [Python foundations, Advanced Python, OOP, Decorators, Generators, Iterators, Async programming, Type hints, Testing, Packaging]
   - id: ai-engineering
     title: AI Engineering
-    topics: [LLM fundamentals, Tokens and context windows, Prompt engineering, Structured outputs, Model APIs, Embeddings, Vector databases, RAG, Advanced RAG, Tool calling, AI agents, MCP, LangChain, LangGraph, Multi-agent systems, Memory, AI evaluations, Observability]
+    topics: [LLM fundamentals, Tokens and context windows, Prompt engineering, Structured outputs, Model APIs, Embeddings, Vector databases, RAG, Advanced RAG, Tool calling, AI agents, MCP, LangChain, LangGraph, Multi-agent systems, Memory, AI evaluations, Observability, Model serving, LLMOps, Guardrails, Cost and latency, Prompt injection, AI security]
   - id: ai-ml
     title: AI and Machine Learning
-    topics: [Mathematics for ML, Statistics and probability, NumPy, Pandas, Data analysis, Exploratory data analysis, Data preprocessing, Feature engineering, Supervised learning, Unsupervised learning, Model evaluation, Deep learning, Neural networks, PyTorch, NLP, Transformers, Generative AI]
+    topics: [Mathematics for ML, Statistics and probability, NumPy, Pandas, Data analysis, Exploratory data analysis, Data preprocessing, Feature engineering, Supervised learning, Unsupervised learning, Model evaluation, Deep learning, Neural networks, PyTorch, NLP, Transformers, Generative AI, MLOps]
   - id: devops
     title: DevOps and Tools
     topics: [Linux, Git and GitHub, Shell fundamentals, Docker, Containers, CI/CD, GitHub Actions, Cloud fundamentals, Monitoring, Logging, Deployment]
   - id: backend
     title: Backend Engineering
-    topics: [FastAPI, REST APIs, Authentication, Authorization, PostgreSQL, Redis, Background jobs, API testing, Backend architecture]
+    topics: [FastAPI, REST APIs, Authentication, Authorization, PostgreSQL, Redis, Background jobs, API testing, Backend architecture, Web security, OWASP Top 10]
   - id: databases
     title: Databases
     topics: [SQL, PostgreSQL, Database design, Normalization, Indexing, Transactions, ACID, Query optimization, Redis, Vector databases]

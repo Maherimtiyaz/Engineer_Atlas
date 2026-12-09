@@ -1,0 +1,15 @@
+id: course.sec.web
+title: Web security fundamentals
+track: backend
+level: intermediate
+summary: How browsers and servers trust each other, and how that trust is attacked and defended - cookies and sessions, login weaknesses, the same-origin policy, CORS, CSRF, security headers and CSP.
+chapters:
+  - id: chapter.sec.web.sessions
+    title: Cookies, sessions and logins
+    lessons:
+      - lesson.sec.web-cookies-sessions
+  - id: chapter.sec.web.browser
+    title: Browser rules and response headers
+    lessons:
+      - lesson.sec.web-cors-csrf
+      - lesson.sec.web-headers-csp

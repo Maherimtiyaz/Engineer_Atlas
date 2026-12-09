@@ -1,0 +1,54 @@
+id: assessment.gate.pai.serving
+kind: stage_gate
+title: Stage check - Serving models and LLM apps
+intro: >
+  Eight questions on this stage: loading a model once and validating its input, batching and concurrency
+  limits, and serving an LLM feature with streaming, timeouts and fallbacks. Pass mark: 6 of 8 (75%). You can
+  retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.paiserve.1
+    stem: A model service loads its 2 GB model file inside the `/predict` function. What will you see under load?
+    options: ["Nothing different; the operating system caches it", "Slow responses and growing memory, because every request repeats the load", "Better accuracy", "A 422 on every request"]
+    answer: 1
+    explanation: Load the model once in the lifespan at startup and share it between requests.
+  - id: gq.paiserve.2
+    stem: Which input model best protects a house-price model from bad requests?
+    options:
+      - "`area: float` with no limits, and unknown fields ignored"
+      - "`area: float = Field(gt=0, le=10000)` with `extra=\"forbid\"`"
+      - "`area: str`, converted to a number inside the model code"
+      - "No input model; read `await request.json()` directly"
+    answer: 1
+    explanation: Ranges catch impossible values and forbidding extra fields turns typos into clear 422 errors.
+  - id: gq.paiserve.3
+    stem: A new container has started but is still loading its model. What should `/ready` return?
+    options: ["200, because the process is running", "503, so the load balancer does not send it traffic yet", "404", "A prediction from a default model"]
+    answer: 1
+    explanation: Liveness says the process is up; readiness says it can serve. Traffic should wait for readiness.
+  - id: gq.paiserve.4
+    stem: An `async def` endpoint calls `model.predict(rows)`, which takes 300 ms of CPU. What is the fix?
+    options: ["Add `await` in front of `model.predict`", "Call it with `await run_in_threadpool(model.predict, rows)`, or make the endpoint a plain `def`", "Use a bigger batch", "Nothing; async code never blocks"]
+    answer: 1
+    explanation: Blocking calls inside `async def` freeze the event loop. Running them in a thread keeps other requests moving.
+  - id: gq.paiserve.5
+    stem: A model server uses `asyncio.Semaphore(4)` and waits at most 0.5 s for a slot. Under a spike, what happens to the extra requests?
+    options: ["They all run at once anyway", "They wait briefly, and those that still get no slot receive 503 with Retry-After", "They are silently dropped with no response", "They are queued forever"]
+    answer: 1
+    explanation: Bounded concurrency plus a short wait protects the model and tells clients when to try again.
+  - id: gq.paiserve.6
+    stem: Which failure from the primary model should make an LLM feature try its fallback model?
+    options: ["400: the prompt is longer than the model accepts", "401: the API key is wrong", "529 overloaded, or no first token within the deadline", "422 from your own endpoint's validation"]
+    answer: 2
+    explanation: Fall back on failures another model might not share. Request and configuration errors fail everywhere and must be fixed.
+  - id: gq.paiserve.7
+    stem: A streamed answer has already sent 200 and some text when the model stalls. How should the server report it?
+    options: ["Change the status code to 504", "Send an error event inside the stream and end it", "Keep the connection open until the model resumes", "Restart the stream with another model and resend the text"]
+    answer: 1
+    explanation: The status code went out before the first byte. After that, failures travel inside the stream.
+  - id: gq.paiserve.8
+    stem: How can you test the fallback logic of an LLM endpoint without an API key or network?
+    options: ["You cannot; fallbacks need the real provider", "Give the HTTP client an `httpx2.MockTransport` whose handler returns 529s, slow responses or streamed lines for each model", "Set the timeout to zero", "Comment out the fallback code"]
+    answer: 1
+    explanation: A fake transport lets the real code run while the test controls exactly how each model behaves.

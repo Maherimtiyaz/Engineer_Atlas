@@ -1,0 +1,82 @@
+id: assessment.gate.sec.owasp
+kind: stage_gate
+title: Stage check - OWASP Top 10 hands-on
+intro: >
+  Eight questions on this stage: SQL injection, broken access control, cross-site scripting, security
+  misconfiguration, SSRF and security logging, and the tests that prove each fix.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.secowasp.1
+    stem: Which sqlite3 call is safe when `name` comes from a request?
+    options:
+      - "`db.execute(f\"SELECT * FROM products WHERE name = '{name}'\")`"
+      - "`db.execute(\"SELECT * FROM products WHERE name = ?\", (name,))`"
+      - "`db.execute(\"SELECT * FROM products WHERE name = '\" + name.replace(\"'\", \"\") + \"'\")`"
+      - "`db.execute(\"SELECT * FROM products WHERE name = '%s'\" % name)`"
+    answer: 1
+    explanation: Only the placeholder keeps the value out of the SQL text. Stripping quotes by hand misses other tricks.
+  - id: gq.secowasp.2
+    stem: An endpoint must sort by a column the client chooses. Placeholders cannot name columns. What is the safe approach?
+    options:
+      - "Put the column name in an f-string after removing spaces"
+      - "Map the client's choice through a fixed dict of allowed column names in your code and reject anything else"
+      - "Quote the column name with double quotes"
+      - "Let the database report an error for bad names"
+    answer: 1
+    explanation: When something cannot be a parameter, choose it from a fixed list. Input never reaches the SQL text.
+  - id: gq.secowasp.3
+    stem: "`PATCH /me` writes every key of the JSON body to the users table. A customer sends `{\"role\": \"admin\"}`. What is the bug and the fix?"
+    options:
+      - "XSS; escape the output"
+      - "Mass assignment (broken access control); accept an explicit model with only the fields a user may change and forbid extra fields"
+      - "SSRF; add an allowlist"
+      - "Nothing; customers may choose their role"
+    answer: 1
+    explanation: A Pydantic model with `extra="forbid"` rejects the request with 422, and a test proves it.
+  - id: gq.secowasp.4
+    stem: Which test best proves an IDOR fix on `GET /orders/{id}`?
+    options:
+      - "Ada reads her own order and gets 200"
+      - "Ada asks for Bob's order and gets 404 (or 403), and Bob can still read it"
+      - "A request with no token gets 401"
+      - "The endpoint returns JSON"
+    answer: 1
+    explanation: The bug is about the wrong user. Only a test that acts as the wrong user catches it coming back.
+  - id: gq.secowasp.5
+    stem: User reviews are shown on an HTML page. Which change fixes stored XSS?
+    options:
+      - "Reject reviews containing the word script"
+      - "HTML-encode each review where it is written into the page, for example with `html.escape` or auto-escaping templates"
+      - "Store reviews in base64"
+      - "Serve the page over HTTPS"
+    answer: 1
+    explanation: Blocklists are bypassed with other tags and attributes. Encoding on output makes the browser show the text instead of parsing it.
+  - id: gq.secowasp.6
+    stem: Which is a security misconfiguration?
+    options:
+      - "Production runs with `debug=True`, so crashes return tracebacks to clients"
+      - "Passwords are hashed with Argon2"
+      - "Queries use placeholders"
+      - "Every response has a CSP header"
+    answer: 0
+    explanation: Debug output leaks code, paths and sometimes data. Make the app refuse unsafe production settings at startup.
+  - id: gq.secowasp.7
+    stem: A preview endpoint checks `"images.shop.example" in url` before fetching. Which URL gets past this check and still makes the server fetch an internal address?
+    options:
+      - "`https://images.shop.example/cat.png`"
+      - "`https://images.shop.example@169.254.169.254/`"
+      - "`ftp://example.org/`"
+      - "`https://cdn.partner.example/x`"
+    answer: 1
+    explanation: Everything before `@` is user info; the real host is 169.254.169.254. Parse the URL and compare the parsed host with an exact allowlist.
+  - id: gq.secowasp.8
+    stem: Which security log line is written well?
+    options:
+      - "`login_failed user=ada password=hunter2`"
+      - "`ssrf_blocked client=203.0.113.9 user=7 url='http://localhost/admin'`"
+      - "`something went wrong`"
+      - "`session_created cookie=k3J9...full value...`"
+    answer: 1
+    explanation: A stable event name, who and from where, and the refused input quoted. Never passwords, tokens or cookies.

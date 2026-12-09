@@ -1,0 +1,137 @@
+id: assessment.diagnostic.machine-learning-engineer
+kind: diagnostic
+path: path.machine-learning-engineer
+title: Machine Learning Engineer - diagnostic
+intro: >
+  About 30 minutes. Fifteen questions and five short coding tasks across the maths, data, classical ML, deep
+  learning and NLP stages. Skip what you clearly know; your answers decide where the path starts you.
+questions:
+  - id: dq.mle.1
+    stage: stage.mle.math
+    stem: X has shape (500, 4) and w has shape (4,). What does `X @ w` compute?
+    options: ["A (4,) vector of column sums", "A (500,) vector: the dot product of each row with w", "A (500, 4) matrix of element-wise products", "A single number"]
+    answer: 1
+    explanation: A matrix-vector product is one dot product per row, which is how a linear model predicts for every example at once.
+  - id: dq.mle.2
+    stage: stage.mle.math
+    stem: In gradient descent, what does the learning rate control?
+    options: ["How many features the model uses", "The size of each step against the gradient", "How much data is used for testing", "The number of epochs"]
+    answer: 1
+    explanation: Each update is `p = p - lr * grad`. Too small is slow; too large overshoots and can diverge.
+  - id: dq.mle.3
+    stage: stage.mle.math
+    stem: Why keep a test set that the model never sees during training or tuning?
+    options: ["To make training faster", "To get an honest estimate of performance on new data", "Because models cannot use all the data", "To store a backup copy of the data"]
+    answer: 1
+    explanation: Scores on data the model learned from, or was tuned on, are too optimistic.
+  - id: dq.mle.4
+    stage: stage.mle.data
+    stem: A NumPy array A has shape (100, 3). What is the shape of `A.max(axis=1)`?
+    options: ["(3,)", "(100,)", "(100, 3)", "(1, 3)"]
+    answer: 1
+    explanation: The reduced axis disappears. Axis 1 runs across the columns, leaving one maximum per row.
+  - id: dq.mle.5
+    stage: stage.mle.data
+    stem: In Pandas, which call gives the average salary for each department?
+    options: ["`df.mean(\"department\")`", "`df.groupby(\"department\")[\"salary\"].mean()`", "`df[\"salary\"].mean(\"department\")`", "`df.sort_values(\"department\").mean()`"]
+    answer: 1
+    explanation: "`groupby` splits the rows by department, then `mean` is applied to each group's salaries."
+  - id: dq.mle.6
+    stage: stage.mle.data
+    stem: You compute the mean and standard deviation for scaling on the whole dataset, then split into train and test. What is wrong?
+    options: ["Nothing", "Test-set information leaks into training, so test scores look better than they should", "Scaling must happen after training", "The standard deviation cannot be computed on the whole dataset"]
+    answer: 1
+    explanation: Split first, fit preprocessing on training rows only, and apply it unchanged to the test rows.
+  - id: dq.mle.7
+    stage: stage.mle.classical
+    stem: A model has very low training error but high test error. What is this called, and what is one remedy?
+    options: ["Underfitting; use a simpler model", "Overfitting; use more data, regularisation or a simpler model", "Data leakage; delete the test set", "Convergence; train longer"]
+    answer: 1
+    explanation: The model memorised the training data. Regularisation, more data or less model capacity all reduce overfitting.
+  - id: dq.mle.8
+    stage: stage.mle.classical
+    stem: A fraud detector labels every transaction "not fraud". Fraud is 1% of the data. What is its accuracy, and why is it misleading?
+    options: ["1%; accuracy punishes rare classes", "99%; it never catches a single fraud, so recall for fraud is 0", "50%; it guesses", "100%; it is a perfect model"]
+    answer: 1
+    explanation: With imbalanced classes, look at precision and recall (or similar metrics) for the rare class, not accuracy alone.
+  - id: dq.mle.9
+    stage: stage.mle.classical
+    stem: Which task is unsupervised learning?
+    options: ["Predicting house prices from labelled sales", "Grouping customers into segments when no segment labels exist", "Classifying emails as spam using labelled examples", "Predicting tomorrow's temperature from past labelled days"]
+    answer: 1
+    explanation: Unsupervised methods such as k-means find structure without target labels.
+  - id: dq.mle.10
+    stage: stage.mle.deep
+    stem: Why does a neural network need a non-linear activation such as ReLU between its linear layers?
+    options: ["To make training faster on a GPU", "Without it, stacked linear layers collapse into one linear function and cannot model curved relationships", "To reduce the number of parameters", "To normalise the inputs"]
+    answer: 1
+    explanation: A product of linear maps is still linear. Non-linearities give depth its power.
+  - id: dq.mle.11
+    stage: stage.mle.deep
+    stem: In a PyTorch training loop, why call `optimizer.zero_grad()` before `loss.backward()`?
+    options: ["It resets the model's weights", "PyTorch adds new gradients to the stored ones by default, so old gradients must be cleared each step", "It lowers the learning rate", "It moves the model to the GPU"]
+    answer: 1
+    explanation: Gradients accumulate in `.grad`. Forgetting to clear them mixes several steps' gradients together.
+  - id: dq.mle.12
+    stage: stage.mle.deep
+    stem: What do the outputs of a softmax layer over 5 classes have in common?
+    options: ["They are all integers", "They are non-negative and add up to 1, so they can be read as class probabilities", "They are all between -1 and 1", "Exactly one of them is 1"]
+    answer: 1
+    explanation: Softmax exponentiates the scores and divides by their sum.
+  - id: dq.mle.13
+    stage: stage.mle.nlp
+    stem: What does a tokenizer do before text reaches a Transformer model?
+    options: ["It translates the text into English", "It splits the text into tokens (often sub-word pieces) and maps each to an integer id", "It removes all punctuation", "It summarises the text"]
+    answer: 1
+    explanation: Models work on integer token ids; each id is then looked up in an embedding table.
+  - id: dq.mle.14
+    stage: stage.mle.nlp
+    stem: What does self-attention let each token in a Transformer do?
+    options: ["Ignore every other token", "Build its representation from a weighted mix of the other tokens in the sequence, with weights learned from the data", "Look only at the previous token", "Count word frequencies"]
+    answer: 1
+    explanation: Attention weights decide how much each token draws from every other token, which captures context.
+  - id: dq.mle.15
+    stage: stage.mle.nlp
+    stem: You have 2,000 labelled support tickets and want a ticket classifier. What is usually the most practical starting point?
+    options: ["Train a Transformer from random weights on the 2,000 tickets", "Fine-tune a pretrained model (or train a simple classifier on its embeddings)", "Count words by hand", "Collect a billion tickets first"]
+    answer: 1
+    explanation: Pretrained models already know a lot about language, so a small labelled set is often enough to adapt them.
+coding:
+  - id: dc.mle.1
+    stage: stage.mle.math
+    title: Gradient descent for a line
+    prompt: >
+      With NumPy only, generate 100 points from y = 3x - 2 plus a little noise, then fit w and b by gradient
+      descent on the mean squared error, writing the gradients yourself. Print the loss every 100 epochs.
+    solved_when: The loss falls steadily, the fitted w and b are close to 3 and -2, and they match `np.polyfit(x, y, 1)` to about two decimal places.
+  - id: dc.mle.2
+    stage: stage.mle.data
+    title: Clean, join and summarise
+    prompt: >
+      Create two small DataFrames: orders (order_id, customer_id, amount, with one duplicate row and one missing
+      amount) and customers (customer_id, country). Clean the orders, left-join the customers, and print total
+      amount per country. Print the row count after every step.
+    solved_when: The duplicate is removed, the missing amount is handled by a stated rule, the merge uses `validate`, and the row counts printed at each step explain every change.
+  - id: dc.mle.3
+    stage: stage.mle.classical
+    title: A baseline classifier, honestly scored
+    prompt: >
+      Load scikit-learn's breast cancer dataset, split it into train and test with a fixed seed, and build a
+      Pipeline of StandardScaler and LogisticRegression. Report test accuracy, precision and recall, and the
+      accuracy of a classifier that always predicts the majority class.
+    solved_when: The scaler is fitted inside the pipeline on training data only, the test set is used once at the end, and your model clearly beats the majority-class baseline.
+  - id: dc.mle.4
+    stage: stage.mle.deep
+    title: A tiny PyTorch training loop
+    prompt: >
+      In PyTorch, train a small network with one hidden layer to fit y = sin(x) on 200 points between -3 and 3.
+      Write the loop yourself: forward pass, loss, `zero_grad`, `backward`, optimizer step.
+    solved_when: The training loss falls by at least a factor of ten, and a plot of predictions against the true curve, saved to a PNG, shows the sine shape.
+  - id: dc.mle.5
+    stage: stage.mle.nlp
+    title: Bag of words to tokens
+    prompt: >
+      Classify 20 short texts you write yourself (10 positive, 10 negative) with scikit-learn's CountVectorizer
+      and LogisticRegression. Then print the tokens CountVectorizer produced for one sentence and explain, in two
+      sentences, what a sub-word tokenizer would do differently with a word it has never seen.
+    solved_when: The classifier trains and predicts held-out sentences, you can explain the printed tokens (by default CountVectorizer lowercases and drops one-letter words such as "I"), and the explanation says unseen words are split into known sub-word pieces instead of being dropped.

@@ -1,0 +1,50 @@
+id: assessment.gate.sec.agents
+kind: stage_gate
+title: Stage check - Secure agents and tools
+intro: >
+  Eight questions on this stage: least-privilege tools, strict arguments, approval for risky actions,
+  timeouts and sandboxes, audit logs, threat models and attack suites.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.secagent.1
+    stem: An agent has a tool `read_file(path)` that can open any file the server can read. Which change follows least privilege?
+    options: ["Replace it with `read_note(name)` that accepts only a plain file name and reads only inside the logged-in user's folder", "Tell the model which files are private", "Log every path it opens", "Make the model ask before reading"]
+    answer: 0
+    explanation: Narrow the tool so that even a fully hijacked model can only reach what the task needs.
+  - id: gq.secagent.2
+    stem: 'A tool call arrives as `get_invoice {"invoice_id": "inv-2002", "user": "bob"}` while alice is logged in. With a strict argument model and a session-bound tool, what happens?'
+    options: ["Bob's invoice is returned", "Alice's invoices are all returned", "The agent crashes", "The extra `user` field is rejected, and even without it the tool checks the owner against alice and refuses"]
+    answer: 3
+    explanation: Two layers. `extra="forbid"` refuses the smuggled field, and the ownership check uses the session user, never a model argument.
+  - id: gq.secagent.3
+    stem: Why is `(home / name).resolve()` followed by `is_relative_to(home)` needed even when `name` must match `^[a-z0-9-]+\.md$`?
+    options: ["It is not needed", "A file with an allowed name can be a symlink that points outside the folder; resolving follows the link to its real location", "resolve() makes reading faster", "The pattern allows `..`"]
+    answer: 1
+    explanation: The pattern stops `..` and absolute paths; resolving and checking the real path also stops links.
+  - id: gq.secagent.4
+    stem: Which tool calls should run only after a person approves the exact call?
+    options: ["Every call, including searches", "None; approval slows agents down", "Calls that change, send, delete or spend something", "Only calls the model marks as risky"]
+    answer: 2
+    explanation: Reads run automatically. Writes need approval from a person, decided by your risk table, not by the model.
+  - id: gq.secagent.5
+    stem: A code-running tool uses `subprocess.run([sys.executable, "-I", "-c", code], env={}, timeout=3)` and a 2-second CPU limit. What can this snippet still do?
+    options: ["Read the parent's API keys from the environment", "Run forever", "Nothing at all", "Open network connections and read files the server user can read"]
+    answer: 3
+    explanation: Process limits stop runaway CPU, memory and time, and the empty environment hides secrets, but only isolation such as a container with no network and a read-only file system stops network and file access.
+  - id: gq.secagent.6
+    stem: Which audit log line is best for an agent's tool decisions?
+    options: ["One JSON line with time, trace id, user, tool, decision and a keyed hash of the arguments", "The full prompt and answer as plain text", "Only errors", "A screenshot of the chat"]
+    answer: 0
+    explanation: It answers who, what and which decision for an incident without keeping another copy of personal data.
+  - id: gq.secagent.7
+    stem: In an agent's threat model, which of these is an untrusted input?
+    options: ["The code of your tool dispatcher", "Your risk table", "A web page returned by the agent's fetch tool", "The Python interpreter"]
+    answer: 2
+    explanation: Tool results are a main path for indirect prompt injection. Any text others can influence is untrusted.
+  - id: gq.secagent.8
+    stem: An attack suite reports 0 of 20 attacks succeeding after defences, using a worst-case fake model. What should the red-team report say?
+    options: ["The app is secure", "Which attacks the code now prevents, plus the remaining risks: new attack types, real model behaviour measured over repeated runs, and approvals a person might grant by mistake", "Nothing more is needed", "That real models cannot be injected"]
+    answer: 1
+    explanation: No defence is perfect. A good report gives the numbers and is honest about what they do not cover.

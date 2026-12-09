@@ -1,0 +1,15 @@
+id: course.pai.serving
+title: Serving models and LLM features
+track: ai-engineering
+level: intermediate
+summary: Put a trained model behind FastAPI with validated input, batching and concurrency limits, and serve an LLM feature that streams, times out and falls back between models.
+chapters:
+  - id: chapter.pai.serving.models
+    title: Serving a trained model
+    lessons:
+      - lesson.pai.serve-model-fastapi
+      - lesson.pai.batching-and-concurrency
+  - id: chapter.pai.serving.llm
+    title: Serving an LLM feature
+    lessons:
+      - lesson.pai.llm-streaming-fallbacks

@@ -1,0 +1,70 @@
+id: assessment.gate.sec.web
+kind: stage_gate
+title: Stage check - Web security fundamentals
+intro: >
+  Eight questions on this stage: password storage and tokens, authorization, cookies and sessions, login
+  weaknesses, the same-origin policy, CORS, CSRF, and security headers with CSP.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.secweb.1
+    stem: Which session cookie settings fit a browser app served only over HTTPS?
+    options:
+      - "`Set-Cookie: session=<random id>; HttpOnly; Secure; SameSite=Lax`"
+      - "`Set-Cookie: session=ada; Secure`"
+      - "`Set-Cookie: session=<random id>; SameSite=None`"
+      - "`Set-Cookie: user=ada; role=admin; HttpOnly`"
+    answer: 0
+    explanation: A long random id with HttpOnly (no script access), Secure (HTTPS only) and SameSite=Lax (not sent on most cross-site requests). Never put the username or role itself in a cookie the server trusts.
+  - id: gq.secweb.2
+    stem: A login endpoint keeps whatever session id the browser already sent and marks it as logged in. Which attack does this allow?
+    options: ["SQL injection", "Session fixation: an attacker who planted that id before login is now logged in as the victim", "Clickjacking", "SSRF"]
+    answer: 1
+    explanation: Create a new random id at every login and drop the old one.
+  - id: gq.secweb.3
+    stem: "`/login` answers \"No such user\" for unknown usernames and \"Wrong password\" otherwise. What is the weakness?"
+    options: ["None, it is helpful", "Username enumeration: anyone can list which accounts exist and then target them", "It allows CSRF", "It breaks password hashing"]
+    answer: 1
+    explanation: Use one message for every failed login, keep the timing similar, and limit repeated failures.
+  - id: gq.secweb.4
+    stem: Bob has a valid token and calls `GET /notes/7`, which belongs to Ada. The endpoint should hide that the note exists. Which answer fits?
+    options: ["200 with the note", "401 Unauthorized", "404 Not Found", "500 Internal Server Error"]
+    answer: 2
+    explanation: Bob is authenticated, so 401 is wrong. 404 refuses without confirming that note 7 exists; 403 is also acceptable when existence is not secret.
+  - id: gq.secweb.5
+    stem: A page on https://evil.example auto-submits a hidden form to `POST https://bank.example/transfer`. Which statement is true?
+    options:
+      - "The same-origin policy blocks the request from being sent"
+      - "The browser may send it with the user's bank cookies (depending on SameSite), so the bank must refuse it itself, for example with an Origin check and a CSRF token"
+      - "CORS headers on the bank stop it"
+      - "Only GET requests can be forged"
+    answer: 1
+    explanation: The same-origin policy and CORS control reading responses, not sending requests. CSRF defences run on the server.
+  - id: gq.secweb.6
+    stem: An API reflects any `Origin` header into `Access-Control-Allow-Origin` and sends `Access-Control-Allow-Credentials true`. What can an attacker's website do?
+    options:
+      - "Nothing, CORS is a server-side protection"
+      - "Read logged-in users' responses from the API through their browsers"
+      - "Only send GET requests without cookies"
+      - "Change the API's code"
+    answer: 1
+    explanation: That configuration tells the browser every origin may read credentialed responses. Use an exact list of trusted origins.
+  - id: gq.secweb.7
+    stem: "Which Content Security Policy best blocks injected inline scripts while letting the site's own scripts run?"
+    options:
+      - "`script-src *`"
+      - "`script-src 'self' 'unsafe-inline'`"
+      - "`script-src 'self' 'nonce-<new random value per response>'`"
+      - "`default-src 'none'` with every script inline"
+    answer: 2
+    explanation: Only scripts from the site or carrying this response's nonce run. `'unsafe-inline'` and wildcards switch the protection off; the last option breaks the site.
+  - id: gq.secweb.8
+    stem: Why is Argon2 used for passwords instead of a fast hash like SHA-256?
+    options:
+      - "Argon2 can be decrypted when a user forgets the password"
+      - "Argon2 is salted and deliberately slow and memory-hungry, so guessing passwords from a leaked database is very expensive"
+      - "SHA-256 is not available in Python"
+      - "Argon2 hashes are shorter"
+    answer: 1
+    explanation: Fast hashes allow billions of guesses per second. Never store passwords in a form that can be reversed.

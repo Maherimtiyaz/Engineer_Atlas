@@ -1,0 +1,18 @@
+id: course.mle.classical
+title: Classical machine learning with scikit-learn
+track: ai-ml
+level: intermediate
+summary: The scikit-learn workflow from baseline to pipeline - linear and logistic regression, feature engineering, cross-validation, data leakage, trees, random forests and k-means.
+chapters:
+  - id: chapter.mle.classical.workflow
+    title: The workflow and linear models
+    lessons:
+      - lesson.mle.linear-logistic-regression
+  - id: chapter.mle.classical.evaluation
+    title: Pipelines, features and honest evaluation
+    lessons:
+      - lesson.mle.pipelines-cv-leakage
+  - id: chapter.mle.classical.trees-clustering
+    title: Trees, forests and clustering
+    lessons:
+      - lesson.mle.trees-forests-kmeans

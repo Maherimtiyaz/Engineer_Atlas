@@ -1,0 +1,49 @@
+id: assessment.gate.pai.guardrails
+kind: stage_gate
+title: Stage check - Evals and guardrails
+intro: >
+  Eight questions on this stage: release suites and gates, input and output guardrails, and human review
+  with feedback loops. Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.paiguard.1
+    stem: A new prompt raises the overall eval pass rate from 88% to 91%, but one critical safety case now fails in 2 of 3 runs. What should the release gate do?
+    options: ["Ship, because the total went up", "Block, because a critical case failed", "Ship, and fix the case next week", "Rerun until all three runs pass"]
+    answer: 1
+    explanation: Critical cases are a separate rule from the total. A higher total does not excuse a failed safety case.
+  - id: gq.paiguard.2
+    stem: Why does a release gate compare each case with a saved baseline as well as checking the pass rate?
+    options: ["To make the report longer", "The pass rate can stay the same while some cases break and others are fixed; the comparison names the cases that broke", "Baselines make the model faster", "It is only needed for the first release"]
+    answer: 1
+    explanation: Regressions are hidden inside totals. A per-case comparison shows exactly what the change broke.
+  - id: gq.paiguard.3
+    stem: "Which check belongs before the model call rather than after it?"
+    options: ["The reply matches the Pydantic schema", "The order id in the reply belongs to the user", "The message is not empty, not too long and on a supported topic", "The reply makes no forbidden promise"]
+    answer: 2
+    explanation: Input checks run first and can refuse without paying for a model call. The others need the model's reply.
+  - id: gq.paiguard.4
+    stem: The model's reply is not valid JSON. What should the output guardrail do?
+    options: ["Show the raw text to the user", "Return a fixed safe reply and mark the request for a person (or retry once with the error)", "Crash the request with a 500", "Guess the missing fields"]
+    answer: 1
+    explanation: A failed check must never reach the user as if it were an answer. A safe fallback keeps the feature predictable.
+  - id: gq.paiguard.5
+    stem: Why should personal data such as card numbers be redacted before text is sent to the model or logged?
+    options: ["Models cannot read numbers", "So sensitive data is not copied into provider requests, logs and traces where it does not need to be", "It makes replies shorter", "Redaction improves accuracy"]
+    answer: 1
+    explanation: Every copy of personal data is a place it can leak from. Redact it as early as possible.
+  - id: gq.paiguard.6
+    stem: A topic filter that blocks the word "sue" refuses "I have an issue with my order". What is the best fix?
+    options: ["Delete the filter", "Add the sentence as a must-pass test, then match whole words, keeping the tests for must-block inputs", "Tell users not to write issue", "Raise the input length limit"]
+    answer: 1
+    explanation: Tests on both sides let you fix a false positive without letting real off-topic requests through.
+  - id: gq.paiguard.7
+    stem: Which replies should go to a human review queue?
+    options: ["None; guardrails are enough", "All of them", "Replies flagged by a guardrail or with low confidence, plus a small random sample of normal replies", "Only replies users complain about"]
+    answer: 2
+    explanation: Flags catch known problems, and the sample measures the failures no check knows about, without reviewing everything.
+  - id: gq.paiguard.8
+    stem: What should happen to reviewer edits and thumbs-down ratings?
+    options: ["Delete them after 24 hours", "Turn them into eval cases so every later release is tested against those real failures", "Use them only for monthly reports", "Send them to the model as extra context on every request"]
+    answer: 1
+    explanation: That is the feedback loop. Real failures become permanent tests in the release suite.

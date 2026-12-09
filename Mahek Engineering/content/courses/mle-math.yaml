@@ -1,0 +1,18 @@
+id: course.mle.math
+title: Maths and statistics for ML
+track: ai-ml
+level: beginner
+summary: The linear algebra, calculus and probability that machine learning code relies on, each worked by hand and then in NumPy.
+chapters:
+  - id: chapter.mle.math.linear-algebra
+    title: Vectors and matrices
+    lessons:
+      - lesson.mle.vectors-matrices-numpy
+  - id: chapter.mle.math.calculus
+    title: Derivatives and gradient descent
+    lessons:
+      - lesson.mle.derivatives-gradient-descent
+  - id: chapter.mle.math.probability
+    title: Probability and sampling
+    lessons:
+      - lesson.mle.probability-sampling-splits

@@ -1,0 +1,135 @@
+id: assessment.diagnostic.production-ai-engineer
+kind: diagnostic
+path: path.production-ai-engineer
+title: Production AI Engineer - diagnostic
+intro: >
+  About 30 minutes. Sixteen questions and four short coding tasks across serving, MLOps and LLMOps, evals and
+  guardrails, and cost and latency. Skip what you clearly know; your answers decide where the path starts you.
+questions:
+  - id: dq.pai.1
+    stage: stage.pai.serving
+    stem: Where should a FastAPI model service load its model file?
+    options: ["Inside every request handler", "Once, in the app's lifespan at startup, shared by all requests", "In the client", "In a background thread that reloads it every second"]
+    answer: 1
+    explanation: Loading is slow and memory-hungry. Do it once and reuse the loaded model.
+  - id: dq.pai.2
+    stage: stage.pai.serving
+    stem: Why is one `predict` call on a batch of 1,000 rows much faster than 1,000 single-row calls?
+    options: ["The batch skips rows", "Fixed per-call overhead is paid once and the maths runs as one vectorised operation", "Batches use a smaller model", "It is not faster"]
+    answer: 1
+    explanation: Per-call overhead dominates small inputs; batching amortises it.
+  - id: dq.pai.3
+    stage: stage.pai.serving
+    stem: A model server is full. What should it answer to a request it cannot start soon?
+    options: ["Keep it waiting as long as it takes", "503 with a Retry-After header, quickly", "200 with an empty body", "400 Bad Request"]
+    answer: 1
+    explanation: Failing fast lets clients back off instead of every request timing out together.
+  - id: dq.pai.4
+    stage: stage.pai.serving
+    stem: An LLM endpoint streams its answer. When must it decide between 200 and 503?
+    options: ["After the whole answer is sent", "Before the first byte of the stream, because the status code goes out first", "Whenever the model fails", "Never; streams have no status code"]
+    answer: 1
+    explanation: Choose the model, or fail with 503, before streaming starts; after that, report errors inside the stream.
+  - id: dq.pai.5
+    stage: stage.pai.ops
+    stem: What makes two training runs on the same data give the same model?
+    options: ["Running them on the same day", "Fixed seeds for every random step, the same code, parameters and library versions", "A faster computer", "Training for longer"]
+    answer: 1
+    explanation: Reproducibility means every input of the run is fixed and recorded.
+  - id: dq.pai.6
+    stage: stage.pai.ops
+    stem: Why record a hash of the training data with every model?
+    options: ["To encrypt the data", "So you can tell exactly which data built the model, even if the file name stayed the same", "Hashes make training faster", "It is required by scikit-learn"]
+    answer: 1
+    explanation: The same file name can hold different data at different times; the hash cannot.
+  - id: dq.pai.7
+    stage: stage.pai.ops
+    stem: In a model registry, what is an alias such as `champion` for?
+    options: ["A nickname shown in the UI only", "A movable label on one version that serving loads, so promotion and rollback are one change", "A backup copy of the model", "The name of the training dataset"]
+    answer: 1
+    explanation: Serving follows the alias, so moving it changes which version is used.
+  - id: dq.pai.8
+    stage: stage.pai.ops
+    stem: What is a canary release of a new prompt version?
+    options: ["Releasing it to everyone at night", "Sending a small, fixed share of users to it first and comparing results before going further", "Testing it only on the developer's laptop", "Deleting the old version"]
+    answer: 1
+    explanation: A canary limits the damage of problems the eval suite did not catch.
+  - id: dq.pai.9
+    stage: stage.pai.guardrails
+    stem: Where should a check that refuses empty or far-too-long input go?
+    options: ["After the model call", "Before any model call, so bad input costs nothing and gets a clear message", "In the browser only", "Nowhere; the model handles it"]
+    answer: 1
+    explanation: Input guardrails run first and are cheap, and a server-side check cannot be skipped by the client.
+  - id: dq.pai.10
+    stage: stage.pai.guardrails
+    stem: The model must return JSON with an `order_id` and a `refund_amount`. What should the code do with each reply?
+    options: ["Trust it", "Validate it against a schema and business rules, and use a safe fallback reply when it fails", "Print it", "Ask the model if it is valid"]
+    answer: 1
+    explanation: Model output is untrusted input. Validate structure and rules before acting on it.
+  - id: dq.pai.11
+    stage: stage.pai.guardrails
+    stem: A prompt change raises the overall eval pass rate but fails one case marked critical. What should a release gate do?
+    options: ["Ship it, because the pass rate went up", "Block it, because critical cases must always pass", "Ship it to half the users", "Delete the critical case"]
+    answer: 1
+    explanation: Gates encode rules decided in advance; a critical case is one no average can make up for.
+  - id: dq.pai.12
+    stage: stage.pai.guardrails
+    stem: What is a good use of answers that a human reviewer rejected or edited?
+    options: ["Delete them", "Turn them into new eval cases so the same mistake is tested on every later change", "Show them to all users", "Use them to raise the model's temperature"]
+    answer: 1
+    explanation: Review findings are the cheapest source of realistic, hard eval cases.
+  - id: dq.pai.13
+    stage: stage.pai.cost
+    stem: A request uses 1,000 input tokens and 500 output tokens. Prices in this example are $3 per million input tokens and $15 per million output tokens. What does it cost?
+    options: ["$0.0045", "$0.0105", "$0.018", "$10.50"]
+    answer: 1
+    explanation: 1,000 x 3 / 1,000,000 = $0.003 and 500 x 15 / 1,000,000 = $0.0075, so $0.0105 in total.
+  - id: dq.pai.14
+    stage: stage.pai.cost
+    stem: Latency has mean 1.9 s and p95 5.0 s. What does p95 tell you that the mean hides?
+    options: ["Nothing", "One request in twenty takes 5 s or longer, which is what slow users experience", "The fastest request", "The average of the slowest 5%"]
+    answer: 1
+    explanation: Averages hide the tail; percentiles show it.
+  - id: dq.pai.15
+    stage: stage.pai.cost
+    stem: Many users send the identical question to a feature with a fixed prompt and model. What cuts cost most directly?
+    options: ["A larger model", "Caching the answer for identical requests for a limited time", "Raising max_tokens", "Removing timeouts"]
+    answer: 1
+    explanation: A cache hit costs no tokens and returns at once; keep entries short-lived and keyed on everything that affects the answer.
+  - id: dq.pai.16
+    stage: stage.pai.cost
+    stem: One user's script calls your LLM endpoint 50 times a second. Which control fits?
+    options: ["A per-user rate limit, for example a token bucket, that answers 429 when exceeded", "A bigger server", "Turning off streaming", "A longer timeout"]
+    answer: 0
+    explanation: Rate limits keep one caller from using everyone's capacity and budget.
+coding:
+  - id: dc.pai.1
+    stage: stage.pai.serving
+    title: Serve a model with validated input
+    prompt: >
+      Train any small scikit-learn model, save it, and serve it with FastAPI: load it once in a lifespan, accept
+      input through a Pydantic model with ranges and `extra="forbid"`, and add `/health` and `/ready`.
+    solved_when: A TestClient test shows one valid prediction, a 422 for an out-of-range value, a 422 for an unknown field, and `/ready` returning 200 after startup.
+  - id: dc.pai.2
+    stage: stage.pai.ops
+    title: Reproducible training with a manifest
+    prompt: >
+      Write a training script that hashes its data file, seeds every random step, and saves the model in a folder
+      named after a hash of the data hash, parameters and library version, with a JSON manifest beside it.
+    solved_when: Two runs give the same version and metrics, and changing one value in the data gives a new version.
+  - id: dc.pai.3
+    stage: stage.pai.guardrails
+    title: Validate model output
+    prompt: >
+      Write `parse_reply(text)` that turns a model's JSON reply into a Pydantic model with `order_id` (a string
+      starting with "ord_") and `refund_amount` (between 0 and 500), and returns a fixed safe reply when the JSON
+      is broken or a rule fails.
+    solved_when: Pytest cases cover a valid reply, broken JSON, a missing field, a wrong order id prefix and an amount over 500, and all pass.
+  - id: dc.pai.4
+    stage: stage.pai.cost
+    title: Count cost per request
+    prompt: >
+      Write `request_cost(input_tokens, output_tokens, prices)` that returns the cost in whole millionths of a
+      dollar (an integer), with prices given per million tokens, and a function that sums the cost per feature
+      from a list of logged calls.
+    solved_when: Tests check a hand-calculated example, zero tokens, and a total over several features, with no floating-point rounding surprises.

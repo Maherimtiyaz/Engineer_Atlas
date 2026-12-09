@@ -1,0 +1,15 @@
+id: course.devops.cloud
+title: Cloud basics
+track: devops
+level: beginner
+summary: The building blocks every cloud provider sells, how access and private networks keep them safe, and how a container is deployed and described as code.
+chapters:
+  - id: chapter.devops.cloud.basics
+    title: Building blocks and access
+    lessons:
+      - lesson.devops.cloud-building-blocks
+      - lesson.devops.cloud-iam-networking
+  - id: chapter.devops.cloud.deploy
+    title: Deploy and describe as code
+    lessons:
+      - lesson.devops.cloud-deploy-iac

@@ -1,0 +1,50 @@
+id: assessment.gate.devops.cloud
+kind: stage_gate
+title: Stage check - Cloud basics
+intro: >
+  Eight questions on this stage: regions and zones, compute and storage choices, cost, IAM and least
+  privilege, private networks and firewall rules, deploying a container and infrastructure as code.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.devcloud.1
+    stem: Your API runs as two copies in one zone, with the database in the same zone. What does adding a second zone protect against?
+    options: ["A bug in the latest deploy", "A region-wide outage", "The loss of one data centre (power, network or cooling) taking the whole service down", "Running out of the error budget"]
+    answer: 2
+    explanation: Zones fail independently of each other, so copies in two zones survive one zone failing. A bad deploy or a region-wide problem hits both copies.
+  - id: gq.devcloud.2
+    stem: Which choice fits an endpoint called a few hundred times a day, each call taking under a second?
+    options: ["A function (serverless), which costs nothing while idle", "Three always-on VMs", "A dedicated physical server", "A managed database"]
+    answer: 0
+    explanation: Low, bursty traffic suits functions; steady heavy traffic is usually cheaper on always-on compute. Check with an estimate, not by habit.
+  - id: gq.devcloud.3
+    stem: Four test VMs were left running for a month at an assumed 0.04 per hour each (730 hours in a month). What do they add to the bill?
+    options: ["About 1.17", "About 29.20", "About 116.80", "Nothing, because they served no traffic"]
+    answer: 2
+    explanation: 4 x 0.04 x 730 = 116.80. You pay for resources while they exist, used or not.
+  - id: gq.devcloud.4
+    stem: "A policy allows `storage:GetObject` on `bucket/uploads/*` and nothing else. Which request is allowed?"
+    options: ["`storage:PutObject` on `bucket/uploads/a.png`", "`storage:GetObject` on `bucket/billing/nov.csv`", "`storage:DeleteObject` on `bucket/uploads/a.png`", "`storage:GetObject` on `bucket/uploads/a.png`"]
+    answer: 3
+    explanation: Anything not explicitly allowed is denied. Only the read inside the allowed prefix matches.
+  - id: gq.devcloud.5
+    stem: A developer wants to put a cloud access key in the app's Docker image so it can upload files. What is the better design?
+    options: ["Put the key in an environment variable in the Dockerfile instead", "Run the service with a role that allows only the upload; the platform provides short-lived credentials", "Commit the key to a private repository", "Make the bucket public"]
+    answer: 1
+    explanation: Roles remove long-lived keys from images and code, and least privilege limits the damage if credentials leak.
+  - id: gq.devcloud.6
+    stem: "Which firewall rule for the PostgreSQL database follows least privilege, if the API runs in 10.0.1.0/24?"
+    options: ["Allow 5432 from 10.0.1.0/24", "Allow 5432 from 0.0.0.0/0", "Allow all ports from 10.0.0.0/16", "Allow 5432 from 10.0.1.0/24 and 22 from 0.0.0.0/0"]
+    answer: 0
+    explanation: Only the API's subnet, only the database port. Everything else stays closed.
+  - id: gq.devcloud.7
+    stem: The new image fails its readiness check during a rolling deploy. Production still runs `notes-api:9b7e004`. What is the fastest safe rollback?
+    options: ["Rebuild the old code and push it as `latest`", "Delete the service and recreate it by hand", "Restart the load balancer", "Deploy the previous tag `notes-api:9b7e004` again"]
+    answer: 3
+    explanation: Commit-tagged images make rollback a redeploy of a known tag. No rebuild means no new surprises.
+  - id: gq.devcloud.8
+    stem: "`plan` reports `update public` on a bucket that nobody changed in the infrastructure code. What happened?"
+    options: ["The tool is broken", "The bucket was deleted", "Drift - someone changed the bucket outside the code, and apply would set it back to what the code says", "The state file is from another project"]
+    answer: 2
+    explanation: The plan compares desired with real state. Undo the change with apply, or if it was wanted, put it in the code and review it.

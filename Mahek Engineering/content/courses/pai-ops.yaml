@@ -1,0 +1,15 @@
+id: course.pai.ops
+title: MLOps and LLMOps
+track: ai-engineering
+level: intermediate
+summary: Make training reproducible, version data and models, track experiments and a model registry with MLflow, and release prompt changes with versions, CI regression checks and canary rollouts.
+chapters:
+  - id: chapter.pai.ops.mlops
+    title: Reproducible models and experiment tracking
+    lessons:
+      - lesson.pai.reproducible-training
+      - lesson.pai.experiment-tracking-mlflow
+  - id: chapter.pai.ops.llmops
+    title: Releasing prompt changes
+    lessons:
+      - lesson.pai.prompt-versions-canary

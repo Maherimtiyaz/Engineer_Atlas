@@ -1,0 +1,18 @@
+id: course.pai.guardrails
+title: Evals and guardrails in production
+track: ai-engineering
+level: intermediate
+summary: Gate every release on an eval suite, guard model input and output with tested checks, and feed human review and user feedback back into the evals.
+chapters:
+  - id: chapter.pai.guardrails.gates
+    title: Release gates
+    lessons:
+      - lesson.pai.release-gates
+  - id: chapter.pai.guardrails.checks
+    title: Input and output guardrails
+    lessons:
+      - lesson.pai.guardrail-checks
+  - id: chapter.pai.guardrails.review
+    title: Human review and feedback
+    lessons:
+      - lesson.pai.human-review-feedback

@@ -233,10 +233,24 @@ model; see M6).**
     from that code or is labelled as an assumption.
   - Low-Level Design: Objects and modelling; SOLID principles; Design patterns; Class diagrams and modelling;
     Design exercises (parking lot, ticket booking, vending machine), all in runnable, tested Python.
-  The Lab now has 6 of the 10 planned paths. Known issue: the e2e check that the first Python run takes under 4 s
+  Known issue: the e2e check that the first Python run takes under 4 s
   is borderline on a loaded 4-core machine (3.0 to 4.0 s measured both before and after this content).
-- Still planned: the other 4 paths (Machine Learning Engineer, Production AI Engineer, DevOps Foundations, AI
-  Security Engineer); then intermediate and advanced content.
+- [x] The last four paths (2026-12-09), each stage with lessons, an 8-question stage check, and a diagnostic per path:
+  - Machine Learning Engineer: Maths for ML; NumPy, Pandas and data analysis; Classical ML with scikit-learn;
+    Deep learning with PyTorch; NLP and language models (15 new lessons); the capstone stage keeps its project.
+  - Production AI Engineer: Model serving; MLOps and LLMOps; Evaluation, monitoring and guardrails; Cost and
+    latency (12 new lessons, reusing the deploy, CI and evals lessons where they fit); capstone project.
+  - DevOps Foundations: Linux for operations; Docker; CI/CD with GitHub Actions; Cloud basics; Monitoring and
+    logging (15 new lessons, reusing the shell, containerise, CI and observability lessons).
+  - AI Security Engineer: Web security fundamentals; OWASP Top 10 hands-on; LLM security; Agent security
+    (12 new lessons, reusing the auth and agent-loop lessons); capstone project.
+  Walkthrough code was run here (scikit-learn, PyTorch on CPU, MLflow, FastAPI, Docker, Prometheus, actionlint).
+  Not run, and said so in the lessons: real model API calls (mocked; no key), Hugging Face model downloads
+  (blocked), cloud CLI and infrastructure-as-code commands (no account), systemctl/journalctl (no systemd), GitHub
+  Actions on GitHub itself, and browser-only behaviour stated from the specifications. Cloud prices and SLO inputs are
+  labelled assumptions. The validator now rejects a lesson objective or topic that YAML parsed as a mapping.
+  All 10 planned paths are now built.
+- Still planned: intermediate and advanced content.
 
 ## 3. MVP
 M1 + M2 + M3 + M4 + M5a: static, $0/month. See `PRODUCT_REQUIREMENTS.md` §5.

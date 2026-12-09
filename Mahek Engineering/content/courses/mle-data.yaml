@@ -1,0 +1,18 @@
+id: course.mle.data
+title: NumPy, Pandas and EDA
+track: ai-ml
+level: beginner
+summary: Work with arrays without loops, load and clean tables with Pandas, then explore a dataset and turn it into model-ready numbers without leaking the test set.
+chapters:
+  - id: chapter.mle.data.numpy
+    title: NumPy arrays
+    lessons:
+      - lesson.mle.numpy-arrays-vectorisation
+  - id: chapter.mle.data.pandas
+    title: Pandas tables
+    lessons:
+      - lesson.mle.pandas-clean-group-join
+  - id: chapter.mle.data.eda
+    title: EDA and preprocessing
+    lessons:
+      - lesson.mle.eda-and-preprocessing

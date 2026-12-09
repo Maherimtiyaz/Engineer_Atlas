@@ -1,0 +1,58 @@
+id: assessment.gate.mle.nlp
+kind: stage_gate
+title: Stage check - NLP and Transformers
+intro: >
+  Eight questions on this stage: text preprocessing, bag-of-words and TF-IDF, embeddings, scaled dot-product
+  attention, the Transformer block, and generating text with greedy decoding, temperature and top-k sampling.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.mlenlp.1
+    stem: You fit a TfidfVectorizer on the whole dataset, then split it into train and test sets. What is wrong?
+    options:
+      - "Nothing; the vectoriser only counts words"
+      - "The vocabulary and IDF weights were learned from the test text too, so the test score is optimistic (leakage)"
+      - "TF-IDF must always be fitted on the test set"
+      - "The split removes the vocabulary"
+    answer: 1
+    explanation: Document frequencies are statistics learned from data. Put the vectoriser in a Pipeline and fit it on the training split only.
+  - id: gq.mlenlp.2
+    stem: In a support-ticket dataset the word "please" appears in almost every ticket. How does TF-IDF weight it compared with "refund", which appears in a few?
+    options: ["Higher, because it is frequent", "Lower, because a word found in most documents carries little information about any one of them", "Exactly the same", "It is removed from the vocabulary automatically"]
+    answer: 1
+    explanation: The inverse document frequency shrinks as more documents contain the word.
+  - id: gq.mlenlp.3
+    stem: A sentiment classifier was trained after removing stop words with a list that contains "not". What problem should you expect?
+    options: ["Training becomes slower", "'good' and 'not good' become the same features, so negated reviews are misclassified", "The vocabulary gets larger", "None; stop words never matter"]
+    answer: 1
+    explanation: Cleaning steps change meaning. Check each one against the task instead of applying a standard list blindly.
+  - id: gq.mlenlp.4
+    stem: Compared with a TF-IDF column per word, what does a learned embedding give each token?
+    options: ["A single integer count", "A dense vector learned in training, so tokens used in similar contexts get similar vectors", "The token's position in the sentence", "Its dictionary definition"]
+    answer: 1
+    explanation: An embedding is a row in a learned table, looked up by token id. Similar usage leads to nearby vectors.
+  - id: gq.mlenlp.5
+    stem: "For a sequence of 1,000 tokens, what is the shape of the attention weight matrix in one head?"
+    options: ["(1000,)", "(1000, 1000)", "(1000, d_model)", "(d_model, d_model)"]
+    answer: 1
+    explanation: Every query is scored against every key. This square matrix is why attention memory and time grow with the square of the context length.
+  - id: gq.mlenlp.6
+    stem: You remove the division by the square root of d_k from attention with d_k = 512. What happens to the softmax weights?
+    options: ["Nothing changes", "They become nearly one-hot, because raw dot products are large, which makes gradients very small", "They all become equal", "They stop summing to 1"]
+    answer: 1
+    explanation: Raw dot products of 512-dimensional random vectors have a standard deviation around 22; dividing by the square root of 512 brings it back to about 1.
+  - id: gq.mlenlp.7
+    stem: Which describes one pre-norm Transformer block?
+    options:
+      - "LayerNorm, attention, add the input back; then LayerNorm, feed-forward layer, add back again"
+      - "A convolution followed by pooling"
+      - "Attention only, with no other layers"
+      - "A lookup in the embedding table"
+    answer: 0
+    explanation: Attention lets tokens share information, the feed-forward layer processes each token on its own, and residual additions keep the input signal.
+  - id: gq.mlenlp.8
+    stem: Your test of a text-generation feature fails because the output differs between runs. The code calls generate with sampling at temperature 0.8. What is the simplest way to make the test repeatable?
+    options: ["Raise the temperature to 2", "Use greedy decoding, or fix the random seed, for the test", "Increase max_new_tokens", "Use a larger model"]
+    answer: 1
+    explanation: Sampling draws at random. Greedy decoding has no randomness, and a fixed seed repeats the same draws.

@@ -1,0 +1,18 @@
+id: course.sec.owasp
+title: OWASP Top 10 hands-on
+track: backend
+level: intermediate
+summary: Write a tiny deliberately vulnerable FastAPI app, attack it on your own machine, fix each bug and prove every fix with a test - SQL injection, broken access control, XSS, misconfiguration, SSRF and security logging.
+chapters:
+  - id: chapter.sec.owasp.injection-access
+    title: Injection and access control
+    lessons:
+      - lesson.sec.owasp-injection-access-control
+  - id: chapter.sec.owasp.xss-config
+    title: XSS and misconfiguration
+    lessons:
+      - lesson.sec.owasp-xss-misconfiguration
+  - id: chapter.sec.owasp.ssrf-logging
+    title: SSRF and security logging
+    lessons:
+      - lesson.sec.owasp-ssrf-logging

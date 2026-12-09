@@ -87,3 +87,9 @@ def test_visual_needs_a_text_alternative(content_dir: Path) -> None:
     new = 'visual: "A -> B"\nnot_applicable: [real_world,'
     f.write_text(f.read_text().replace("not_applicable: [real_world, visual,", new))
     assert any("needs 'visual_alt'" in e for e in errors_for(content_dir))
+
+
+def test_objective_parsed_as_a_mapping_is_rejected(content_dir: Path) -> None:
+    f = content_dir / "lessons" / "lesson.a.md"
+    f.write_text(f.read_text().replace("objectives: [Learn it]", "objectives:\n  - Clean data: drop duplicates"))
+    assert any("every item in 'objectives' must be text" in e for e in errors_for(content_dir))

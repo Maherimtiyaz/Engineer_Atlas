@@ -1,0 +1,50 @@
+id: assessment.gate.devops.docker
+kind: stage_gate
+title: Stage check - Docker and containers
+intro: >
+  Eight questions on this stage: Dockerfiles and layer caching, multi-stage builds, volumes, networks
+  and Docker Compose.
+  Pass mark: 6 of 8 (75%). You can retake it at any time; your latest attempt counts.
+pass_rule:
+  min_score: 0.75
+questions:
+  - id: gq.devdocker.1
+    stem: Every small code change makes `docker build` reinstall all dependencies. The Dockerfile starts with `COPY . .` followed by `RUN pip install -r requirements.txt`. What is the fix?
+    options: ["Use a bigger base image", "Add --no-cache to the build", "Copy requirements.txt and install first, then copy the rest of the code, so the install layer stays cached", "Install dependencies at container start"]
+    answer: 2
+    explanation: A layer is rebuilt when the files it copies change. Copying everything first ties the install to every code change.
+  - id: gq.devdocker.2
+    stem: What is the main benefit of a multi-stage build for a Python service?
+    options: ["Build and test tools stay in earlier stages, so the shipped image holds only the runtime environment and the app", "The build runs on several machines", "It removes the need for a base image", "It makes containers start in parallel"]
+    answer: 0
+    explanation: Smaller images download faster and give an attacker fewer tools.
+  - id: gq.devdocker.3
+    stem: A Dockerfile has stages deps, test and runtime, and runtime does not copy anything from test. How do you make CI run the tests?
+    options: ["`docker build .` always runs every stage", "Tests cannot run in Docker", "Add `RUN pytest` to the runtime stage after removing pytest", "Run `docker build --target test .` as its own step (or make runtime depend on test)"]
+    answer: 3
+    explanation: BuildKit skips stages the requested target does not need.
+  - id: gq.devdocker.4
+    stem: You remove a PostgreSQL container and start a new one with the same named volume mounted at the data folder. What do you find?
+    options: ["An empty database", "The data from before, because it lives in the volume, not in the container", "An error, because a volume can be used only once", "Only the tables, without rows"]
+    answer: 1
+    explanation: Named volumes outlive containers until you remove them with `docker volume rm` or `docker compose down -v`.
+  - id: gq.devdocker.5
+    stem: "The app container's DATABASE_URL uses `localhost:5432`, and PostgreSQL runs in another container on the same network. Why does the connection fail?"
+    options: ["PostgreSQL does not use port 5432 in Docker", "Inside the app container localhost is the app container itself; it must use the database container's name", "Networks block port 5432", "The URL needs https"]
+    answer: 1
+    explanation: On a user-defined network, Docker's DNS resolves container or service names such as db.
+  - id: gq.devdocker.6
+    stem: Which `ports` entry lets only programs on the host itself reach the app on port 8080?
+    options: ["\"8080:8000\"", "\"0.0.0.0:8080:8000\"", "\"127.0.0.1:8080:8000\"", "\"8000:8080\""]
+    answer: 2
+    explanation: Binding the published port to the loopback address keeps it off the network. The format is host-address:host-port:container-port.
+  - id: gq.devdocker.7
+    stem: "In Compose, the web service has `depends_on` the db service with `condition: service_healthy`. What must db have for this to work?"
+    options: ["A healthcheck, such as pg_isready, that passes once the database accepts connections", "A published port", "A bind mount", "restart: always"]
+    answer: 0
+    explanation: Without a healthcheck there is no healthy state to wait for.
+  - id: gq.devdocker.8
+    stem: You want to stop the local stack for the night and keep the database. Which command?
+    options: ["docker compose down -v", "docker volume prune", "docker system prune --volumes", "docker compose down"]
+    answer: 3
+    explanation: "`down` removes containers and networks but keeps named volumes. The other three delete volume data."

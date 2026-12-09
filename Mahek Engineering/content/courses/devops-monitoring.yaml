@@ -1,0 +1,15 @@
+id: course.devops.monitoring
+title: Monitoring and logging
+track: devops
+level: intermediate
+summary: Scrape and query metrics with Prometheus, collect and protect logs from many services, and turn SLOs into alerts that are worth waking up for.
+chapters:
+  - id: chapter.devops.monitoring.signals
+    title: Metrics and logs
+    lessons:
+      - lesson.devops.prometheus-metrics
+      - lesson.devops.log-aggregation
+  - id: chapter.devops.monitoring.alerts
+    title: SLOs and alerts
+    lessons:
+      - lesson.devops.slos-alerts-oncall
