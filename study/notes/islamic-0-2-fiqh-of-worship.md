@@ -208,3 +208,52 @@ Date: 2026-12-09
 ## Questions for a teacher
 -
 ```
+
+## 2026-12-10
+
+```
+# 0.2 Fiqh of worship — Day 5: ghusl (the full bath)
+Date: 2026-12-10
+
+## The evidence
+- "If you are in a state of janābah, purify yourselves" (al-Māʾidah 5:6);
+  see also al-Nisāʾ 4:43, and al-Baqarah 2:222 on menstruation.
+- How the Prophet ﷺ performed ghusl, described by ʿĀʾishah (Bukhārī 248).
+
+## What makes ghusl obligatory (agreed in outline)
+- Janābah: sexual intercourse, or emission of semen with pleasure.
+- The end of menstruation (ḥayḍ) and of postnatal bleeding (nifās).
+- Washing the dead is a communal obligation (covered later).
+- On a new Muslim's ghusl, the schools differ (obligatory or
+  recommended): see your primer.
+
+## Integrals: the schools count differently
+- Ḥanafī: rinsing the mouth, rinsing the nose, washing the whole body.
+- Shāfiʿī: intention, and washing the whole body (skin and hair).
+- Mālikī: intention, washing the whole body, rubbing (dalk) and
+  continuity, with water reaching the roots of the hair.
+- Ḥanbalī: washing the whole body, the mouth and nose included, with
+  intention as a condition.
+- Mine (from my primer): ______
+
+## The sunnah way (Bukhārī 248), in order
+1. Intention; wash the hands.  2. Wash the private parts.
+3. Wuḍūʾ as for prayer.  4. Pour water over the head three times,
+   reaching the roots of the hair.  5. Wash the rest of the body,
+   starting with the right side.
+- My primer's sunnahs: ______
+
+## What it means in practice
+- Prayer, and (for most schools) touching the muṣḥaf, need purity from
+  major ḥadath. Your primer lists what is forbidden before ghusl: ______
+
+## Definitions
+- ghusl: full ritual bath   - janābah: major ritual impurity
+- ḥayḍ: menstruation   - nifās: postnatal bleeding   - ḥadath akbar: major ḥadath
+
+## Tajwīd (alongside)
+- What lesson 14 covered: ______
+
+## Questions for a teacher
+-
+```

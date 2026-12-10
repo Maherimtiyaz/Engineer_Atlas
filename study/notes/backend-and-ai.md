@@ -49,3 +49,7 @@ Compiled from the daily plans. Add your own notes under each day.
 1. Why do the duplicate-title and limit rules belong in the service, not in storage or the routes?
 2. Why do tags help Claude tell instructions from data, and why aren't they a complete defence?
 3. What broke today, and how did I find the cause?
+
+## 2026-12-10 (Week 2 Day 1, continued)
+
+Same three questions as 2026-12-09 (same tasks).

@@ -5,7 +5,7 @@
     "site": "https://maherimtiyaz.github.io/Islamic_Studies_Atlas/",
     "daily_minutes": 90,
     "topic": "b_worship",
-    "day": 5,
+    "day": 6,
     "completed": [
       "fa_aqidah"
     ],
@@ -84,30 +84,30 @@
           "id": "W2D1",
           "title": "Service layer between routes and storage",
           "status": "not_started",
-          "evidence": null,
-          "next_step": "Write service.py until tests/test_service.py and tests/test_notes.py pass (study/projects/notes-api/week2)",
-          "plans_without_progress": 0,
-          "updated": "2026-12-09",
+          "evidence": "none reported since the 2026-12-09 plan",
+          "next_step": "Smallest first step: get_note and delete_note in service.py, run tests/test_service.py",
+          "plans_without_progress": 1,
+          "updated": "2026-12-10",
           "planned": "2026-12-09"
         },
         "ai": {
           "id": "W2D1",
           "title": "Prompt tutorial ch. 4: separating data and instructions",
           "status": "not_started",
-          "evidence": null,
-          "next_step": "Write build_prompt() until tests pass; run summarize.py with and without tags (study/projects/ai-prompts/week2)",
-          "plans_without_progress": 0,
-          "updated": "2026-12-09",
+          "evidence": "none reported since the 2026-12-09 plan",
+          "next_step": "Write build_prompt() until tests pass; then summarize.py with and without tags",
+          "plans_without_progress": 1,
+          "updated": "2026-12-10",
           "planned": "2026-12-09"
         },
         "dsa": {
           "id": "LC128",
           "title": "128 Longest Consecutive Sequence",
           "status": "not_started",
-          "evidence": null,
+          "evidence": "none reported since the 2026-12-09 plan",
           "next_step": "Solve LC 128",
-          "plans_without_progress": 0,
-          "updated": "2026-12-09",
+          "plans_without_progress": 1,
+          "updated": "2026-12-10",
           "planned": "2026-12-09"
         }
       },
@@ -210,6 +210,11 @@
       "date": "2026-12-09",
       "islamic": "b_worship day 4 (nullifiers of wuḍūʾ; masḥ ʿalā al-khuffayn)",
       "ai": "first plan under ENGINEERING_MODE. Planned W2D1: backend service layer (not_started), ai data vs instructions (not_started), dsa LC128 (not_started). No evidence reported for W1D7."
+    },
+    {
+      "date": "2026-12-10",
+      "islamic": "b_worship day 5 (ghusl)",
+      "ai": "W2D1 repeated, no evidence: backend not_started (1 plan without progress), ai not_started (1), dsa LC128 not_started (1). Asked on the Status line."
     }
   ]
 }
