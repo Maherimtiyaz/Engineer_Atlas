@@ -1,6 +1,84 @@
 {
  "days": [
   {
+   "date": "2026-12-10",
+   "summary": "Most-upvoted papers on Hugging Face Daily Papers.",
+   "items": [
+    {
+     "kind": "paper",
+     "title": "PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?",
+     "url": "https://huggingface.co/papers/2612.13820",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "multimodal",
+     "note": "A benchmark of 31 vision-language models on facial and physiological cues shows that physiological state estimation fails while a modified 2B VLM with skin-color averaging and frame comparison improves heart rate, respiration, and exercise recognition."
+    },
+    {
+     "kind": "paper",
+     "title": "Coding2Anything",
+     "url": "https://huggingface.co/papers/2612.11844",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "Coding agents are extending code generation beyond software development into media production, interactive world building, and physical control. Across these settings, generated code specifies how a result is produced by defining which operations domain tools …"
+    },
+    {
+     "kind": "paper",
+     "title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
+     "url": "https://huggingface.co/papers/2612.11463",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "We introduce CausalViT, a native causal vision encoder that scales to millions of visual tokens under constant history memory while preserving fine-grained spatial semantics. At its core lies a 3:1 hybrid spatiotemporal backbone pairing intra-frame bidirection…"
+    },
+    {
+     "kind": "paper",
+     "title": "WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales",
+     "url": "https://huggingface.co/papers/2612.15097",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "safety",
+     "note": "In this report, we present WeMM-Embedding-Omni, a family of universal omnimodal embedding models that advances the WeMM-Embedding series across modalities, tasks, and scales. The family spans model sizes from 0.9B to 35B-A3B with flexible output dimensions and…"
+    },
+    {
+     "kind": "paper",
+     "title": "OpticsLab: Can LLM Agents Run Laboratory Experiments?",
+     "url": "https://huggingface.co/papers/2612.13082",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "An interactive benchmark simulates tabletop optics with realistic imperfections to test whether large language model agents can perform laboratory experiments, revealing that even top models solve only about half of tasks under strict calibration and fail on c…"
+    },
+    {
+     "kind": "paper",
+     "title": "TWMI-Bench: Benchmarking Active Visual Agents across Multiple Images",
+     "url": "https://huggingface.co/papers/2612.13699",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "A benchmark for Think-with-Multiple-Images assesses multimodal large language models on coordinating visual operations across images, revealing large gaps in accuracy and tool-use efficiency."
+    },
+    {
+     "kind": "paper",
+     "title": "SAMTok-v2: A Flexible-Prompt Object Tokenizer with Dense Grounded Data at Scale",
+     "url": "https://huggingface.co/papers/2612.14240",
+     "source": "Hugging Face Papers",
+     "level": "Advanced",
+     "topic": "peft",
+     "note": "SAMTok-v2 enhances multimodal large language models with a flexible-prompt object tokenizer, dense grounded annotations, and multi-teacher distillation to jointly improve region understanding and mask generation across segmentation, captioning, and VQA tasks."
+    },
+    {
+     "kind": "paper",
+     "title": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications",
+     "url": "https://huggingface.co/papers/2612.13254",
+     "source": "Hugging Face Papers",
+     "level": "Intermediate",
+     "topic": "agents",
+     "note": "Coding agents are increasingly expected to build software from scratch, working from a natural language description of the program and making every design decision themselves. A benchmark in this setting should leave the design to the agent and use unit tests …"
+    }
+   ]
+  },
+  {
    "date": "2026-12-09",
    "summary": "Most-upvoted papers on Hugging Face Daily Papers.",
    "items": [
